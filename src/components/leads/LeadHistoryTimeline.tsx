@@ -342,7 +342,7 @@ export function LeadHistoryTimeline({
             <button
               onClick={() => setOnlyTasks((v) => !v)}
               className={cn(
-                "flex items-center gap-1 px-2 py-1 rounded-full text-[9px] font-bold uppercase tracking-wide border transition-colors",
+                "flex items-center gap-1 px-2 py-1 rounded-full text-[9px] font-normal uppercase tracking-wide border transition-colors",
                 onlyTasks
                   ? "bg-amber-100 text-amber-800 border-amber-300"
                   : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100"
@@ -365,7 +365,7 @@ export function LeadHistoryTimeline({
                 <div key={group.dateLabel} className="relative">
                   {/* Date header */}
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 shrink-0">
+                    <span className="text-[9px] font-normal uppercase tracking-widest text-slate-400 shrink-0">
                       {group.dateLabel}
                     </span>
                     <div className="flex-1 h-px bg-slate-100" />
@@ -398,7 +398,7 @@ export function LeadHistoryTimeline({
                                     {getEventIcon(event.type)}
                                   </div>
                                 </TooltipTrigger>
-                                <TooltipContent side="right" className="font-semibold px-2 py-0.5 text-[10px]">
+                                <TooltipContent side="right" className="font-normal px-2 py-0.5 text-[10px]">
                                   {getEventTypeName(event.type)}
                                 </TooltipContent>
                               </Tooltip>
@@ -411,7 +411,7 @@ export function LeadHistoryTimeline({
                               <div className="flex items-start justify-between mb-1 gap-1">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <span className={cn(
-                                    "text-[10px] font-bold truncate",
+                                    "text-[10px] font-normal truncate",
                                     event.type === 'overdue' ? "text-rose-600" : "text-slate-900"
                                   )}>
                                     {event.type === 'overdue'
@@ -421,7 +421,7 @@ export function LeadHistoryTimeline({
                                         : event.authorName}
                                   </span>
                                   <span className={cn(
-                                    "text-[8px] uppercase tracking-wider font-semibold shrink-0 bg-slate-100 px-1.5 py-0.5 rounded",
+                                    "text-[8px] uppercase tracking-wider font-normal shrink-0 bg-slate-100 px-1.5 py-0.5 rounded",
                                     event.type === 'overdue' ? "text-rose-600 bg-rose-50 border-rose-100 border" : "text-slate-500"
                                   )}>
                                     {getEventTypeName(event.type)}
@@ -471,7 +471,7 @@ export function LeadHistoryTimeline({
                                     autoFocus
                                   />
                                   <div>
-                                    <p className="text-[9px] uppercase text-slate-500 font-bold tracking-wide mb-1">Срочность и важность</p>
+                                    <p className="text-[9px] uppercase text-slate-500 font-normal tracking-wide mb-1">Срочность и важность</p>
                                     <EisenhowerChips
                                       urgent={editEisenhowerUrgent}
                                       important={editEisenhowerImportant}
@@ -480,7 +480,7 @@ export function LeadHistoryTimeline({
                                     />
                                   </div>
                                   <div className="flex items-center gap-1.5">
-                                    <span className="text-[9px] uppercase text-slate-500 font-bold tracking-wide shrink-0">Срок:</span>
+                                    <span className="text-[9px] uppercase text-slate-500 font-normal tracking-wide shrink-0">Срок:</span>
                                     <input
                                       type="datetime-local"
                                       value={editDeadline}
@@ -501,7 +501,7 @@ export function LeadHistoryTimeline({
                                 <div className="text-[11px] text-slate-700 leading-snug">
                                   {event.type === 'stage_change' ? (
                                     <span>
-                                      → <span className="font-semibold text-slate-900">{
+                                      → <span className="font-normal text-slate-900">{
                                         LEAD_STAGES.find(s => s.id === event.payload.toStage)?.name
                                         || event.payload.toStageName
                                         || event.payload.toStage
@@ -509,7 +509,7 @@ export function LeadHistoryTimeline({
                                     </span>
                                   ) : event.type === 'assign' ? (
                                     <span>
-                                      Менеджер: <span className="font-semibold text-slate-900">{event.payload.managerName}</span>
+                                      Менеджер: <span className="font-normal text-slate-900">{event.payload.managerName}</span>
                                     </span>
                                   ) : event.type === 'created' ? (
                                     <span>Лид поступил в систему</span>
@@ -581,7 +581,7 @@ export function LeadHistoryTimeline({
             </div>
             <button
               onClick={() => { setInputType("task"); if (!taskDeadline) setTaskDeadline(getDefaultDeadline()) }}
-              className="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-wide border border-slate-200 bg-slate-50 text-slate-500 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-colors"
+              className="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-lg text-[9px] font-normal uppercase tracking-wide border border-slate-200 bg-slate-50 text-slate-500 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-colors"
             >
               <Plus className="size-3" />
               Задача
@@ -601,7 +601,7 @@ export function LeadHistoryTimeline({
               <Button
                 size="sm"
                 onClick={handleAddEvent}
-                className="shrink-0 h-7 px-3 text-[9px] font-bold uppercase tracking-wide bg-amber-500 text-white hover:bg-amber-600 rounded-lg"
+                className="shrink-0 h-7 px-3 text-[9px] font-normal uppercase tracking-wide bg-amber-500 text-white hover:bg-amber-600 rounded-lg"
               >
                 <Send className="size-3 mr-1" />
                 Задача
@@ -626,7 +626,7 @@ export function LeadHistoryTimeline({
                 </Select>
               )}
               <div className="flex items-center gap-1">
-                <span className="text-[8px] uppercase text-slate-400 font-bold">Срок:</span>
+                <span className="text-[8px] uppercase text-slate-400 font-normal">Срок:</span>
                 <input
                   type="datetime-local"
                   value={taskDeadline}

@@ -26,11 +26,11 @@ import { LEAD_STAGE_COLUMN, LEAD_STAGES } from '@/data/leads-mock'
 // ─── Style tokens ──────────────────────────────────────────────────────────────
 
 const PANEL = 'rounded-2xl border border-[color:var(--hub-card-border)] bg-[rgba(0,0,0,0.22)] overflow-hidden'
-const SECTION_LABEL = 'text-[11px] font-bold uppercase tracking-widest text-[color:var(--hub-desc)]'
+const SECTION_LABEL = 'text-[11px] font-normal uppercase tracking-widest text-[color:var(--hub-desc)]'
 const MUTED = 'text-[color:var(--hub-desc)]'
 const FIELD = 'w-full rounded-xl border border-[color:var(--hub-card-border)] bg-[rgba(0,0,0,0.35)] px-4 py-3 text-sm text-[color:var(--app-text)] placeholder:text-[color:var(--shell-search-ph)] outline-none focus:border-[color:var(--hub-card-border-hover)] transition-all'
 const NUMBER_FIELD = `${FIELD} appearance-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`
-const FLABEL = 'block text-xs font-semibold uppercase tracking-wide text-[color:var(--hub-stat-label)] mb-2'
+const FLABEL = 'block text-xs font-normal uppercase tracking-wide text-[color:var(--hub-stat-label)] mb-2'
 
 const SELECT_TRIGGER = 'h-11 rounded-xl border border-[color:var(--hub-card-border)] bg-[rgba(0,0,0,0.35)] text-[color:var(--app-text)] shadow-none focus:ring-1 focus:ring-[color:var(--hub-card-border)] focus:border-[color:var(--hub-card-border-hover)] [&>span]:text-[color:var(--app-text)]'
 const SELECT_CONTENT = 'border-[color:var(--hub-card-border)] bg-[rgba(9,36,28,0.98)] text-[color:var(--app-text)] backdrop-blur-sm'
@@ -53,7 +53,7 @@ function KpiCard({ label, value, sub, subTooltip, icon, trend }: {
         )}
       </div>
       <div>
-        <p className="text-3xl font-bold text-[color:var(--app-text)] tabular-nums">{value}</p>
+        <p className="text-3xl font-normal text-[color:var(--app-text)] tabular-nums">{value}</p>
         <p className="text-sm text-[color:var(--hub-stat-label)] mt-1">{label}</p>
         {sub && (subTooltip ? (
           <Tooltip>
@@ -101,7 +101,7 @@ function UtmBuilder() {
     <div className={cn(PANEL, 'p-6 space-y-5')}>
       <div className="flex items-center gap-2.5">
         <Link className="size-4 text-[color:var(--hub-stat-label)]" />
-        <p className="text-base font-semibold text-[color:var(--app-text)]">UTM-генератор</p>
+        <p className="text-base font-normal text-[color:var(--app-text)]">UTM-генератор</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
@@ -178,7 +178,7 @@ function CampaignDialog({ open, campaign, onClose, onSave }: {
     <Dialog open={open} onOpenChange={v => !v && onClose()}>
       <DialogContent showCloseButton={false} className="max-w-lg rounded-2xl border border-[color:var(--hub-card-border)] bg-[linear-gradient(180deg,rgba(9,36,28,0.99),rgba(6,20,16,0.98))] p-0 shadow-2xl">
         <div className="flex items-center justify-between border-b border-[color:var(--hub-tile-icon-border)] px-6 py-5">
-          <h2 className="text-lg font-semibold text-[color:var(--app-text)]">
+          <h2 className="text-lg font-normal text-[color:var(--app-text)]">
             {campaign ? 'Редактировать кампанию' : 'Новая кампания'}
           </h2>
         </div>
@@ -217,7 +217,7 @@ function CampaignDialog({ open, campaign, onClose, onSave }: {
             </div>
           </div>
           <div className="rounded-xl border border-[color:var(--hub-tile-icon-border)] bg-[rgba(0,0,0,0.25)] p-4 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--hub-stat-label)]">UTM-метки (необязательно)</p>
+            <p className="text-xs font-normal uppercase tracking-wide text-[color:var(--hub-stat-label)]">UTM-метки (необязательно)</p>
             <div className="grid grid-cols-3 gap-3">
               <div>
                 <label className="text-[11px] text-[color:var(--hub-stat-label)] mb-1.5 block">utm_source</label>
@@ -240,7 +240,7 @@ function CampaignDialog({ open, campaign, onClose, onSave }: {
             Отмена
           </button>
           <button type="button" onClick={save} disabled={!form.name.trim()}
-            className="rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-40 transition-colors">
+            className="rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-normal text-white hover:bg-emerald-500 disabled:opacity-40 transition-colors">
             {campaign ? 'Сохранить' : 'Создать'}
           </button>
         </div>
@@ -269,13 +269,13 @@ function FunnelRow({ name, count, pct, targetLabel, isRejection }: {
             isTarget ? 'font-medium text-emerald-300' : isRejection ? 'text-red-300/80' : 'text-[color:var(--theme-accent-link-dim)]',
           )}>{name}</span>
           {targetLabel && (
-            <span className="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <span className="shrink-0 rounded-full border border-emerald-500/40 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-normal text-emerald-300">
               {targetLabel}
             </span>
           )}
         </div>
         <span className={cn(
-          'shrink-0 text-xs tabular-nums font-bold',
+          'shrink-0 text-xs tabular-nums font-normal',
           isTarget ? 'text-emerald-300' : isRejection ? 'text-red-300/80' : 'text-[color:var(--app-text)]',
         )}>
           {count}{' '}
@@ -436,7 +436,7 @@ export function LeadAnalyticsTab() {
               <thead>
                 <tr className="border-b border-[color:var(--hub-tile-icon-border)]">
                   {['Кампания', 'Канал', 'Показы', 'Клики', 'CTR', 'Лиды', 'CPL', 'Бюджет', 'Статус', ''].map((h, i) => (
-                    <th key={i} className={cn('px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-[color:var(--hub-stat-label)]', i >= 2 && i <= 7 ? 'text-right' : 'text-left')}>
+                    <th key={i} className={cn('px-5 py-4 text-[11px] font-normal uppercase tracking-wider text-[color:var(--hub-stat-label)]', i >= 2 && i <= 7 ? 'text-right' : 'text-left')}>
                       {h}
                     </th>
                   ))}
@@ -450,14 +450,14 @@ export function LeadAnalyticsTab() {
                   return (
                     <tr key={c.id} className="group hover:bg-[var(--hub-action-hover)] transition-colors">
                       <td className="px-5 py-4">
-                        <p className="text-[15px] font-semibold text-[color:var(--app-text)] max-w-[200px] truncate">{c.name}</p>
+                        <p className="text-[15px] font-normal text-[color:var(--app-text)] max-w-[200px] truncate">{c.name}</p>
                         {c.utmCampaign && <p className="text-xs text-[color:var(--theme-accent-icon-dim)] font-mono mt-0.5">utm={c.utmCampaign}</p>}
                       </td>
                       <td className="px-5 py-4 text-sm text-[color:var(--hub-body)]">{c.channel}</td>
                       <td className="px-5 py-4 text-right text-sm tabular-nums text-[color:var(--app-text-muted)]">{c.impressions.toLocaleString('ru-RU')}</td>
                       <td className="px-5 py-4 text-right text-sm tabular-nums text-[color:var(--app-text-muted)]">{c.clicks.toLocaleString('ru-RU')}</td>
                       <td className="px-5 py-4 text-right text-sm tabular-nums text-[color:var(--app-text-muted)]">{ctr}%</td>
-                      <td className="px-5 py-4 text-right text-base tabular-nums font-bold text-emerald-400">{c.leads}</td>
+                      <td className="px-5 py-4 text-right text-base tabular-nums font-normal text-emerald-400">{c.leads}</td>
                       <td className="px-5 py-4 text-right text-sm tabular-nums text-[color:var(--app-text-muted)]">{cpl > 0 ? formatDollars(cpl) : '—'}</td>
                       <td className="px-5 py-4 text-right min-w-[130px]">
                         <p className="text-sm tabular-nums text-[color:var(--app-text-muted)]">{formatDollarsCompact(c.spent)} / {formatDollarsCompact(c.budget)}</p>
@@ -466,7 +466,7 @@ export function LeadAnalyticsTab() {
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className={cn('rounded-full border px-3 py-1 text-xs font-semibold', STATUS_COLOR[c.status])}>
+                        <span className={cn('rounded-full border px-3 py-1 text-xs font-normal', STATUS_COLOR[c.status])}>
                           {STATUS_LABEL[c.status]}
                         </span>
                       </td>
@@ -544,14 +544,14 @@ export function LeadAnalyticsTab() {
           <div className={cn(PANEL, 'p-6 space-y-4')}>
             <div className="flex items-center gap-2">
               <BarChart2 className="size-4 text-[color:var(--hub-desc)]" />
-              <p className="text-sm font-semibold text-[color:var(--app-text)]">Источники лидов</p>
+              <p className="text-sm font-normal text-[color:var(--app-text)]">Источники лидов</p>
             </div>
             <div className="space-y-3">
               {sourceBreakdown.map(({ label, count, pct, color }) => (
                 <div key={label}>
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-sm text-[color:var(--theme-accent-link-dim)]">{label}</span>
-                    <span className="text-sm tabular-nums font-semibold text-[color:var(--app-text)]">
+                    <span className="text-sm tabular-nums font-normal text-[color:var(--app-text)]">
                       {count}{' '}
                       <span className="text-xs font-normal text-[color:var(--workspace-text-muted)]">({pct}%)</span>
                     </span>
@@ -568,7 +568,7 @@ export function LeadAnalyticsTab() {
           <div className={cn(PANEL, 'p-6 space-y-4')}>
             <div className="flex items-center gap-2">
               <TrendingUp className="size-4 text-[color:var(--hub-desc)]" />
-              <p className="text-sm font-semibold text-[color:var(--app-text)]">Поступление рекламных лидов</p>
+              <p className="text-sm font-normal text-[color:var(--app-text)]">Поступление рекламных лидов</p>
             </div>
             <div className="flex items-end gap-2" style={{ height: 80 }}>
               {weeklyTrend.map(({ label, count }, i) => {
@@ -602,7 +602,7 @@ export function LeadAnalyticsTab() {
           {/* Шапка с фильтрами */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[color:var(--app-text)]">Воронка рекламных лидов</p>
+              <p className="text-sm font-normal text-[color:var(--app-text)]">Воронка рекламных лидов</p>
               <p className="mt-0.5 text-xs text-[color:var(--theme-accent-icon-dim)]">{conversionFunnel.total} лидов в выборке</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -641,9 +641,9 @@ export function LeadAnalyticsTab() {
 
           {/* Старт */}
           <div className="flex items-center justify-between rounded-xl border border-[color:var(--hub-tile-icon-border)] bg-[var(--hub-action-hover)] px-4 py-3">
-            <span className="text-sm font-semibold text-[color:var(--app-text)]">Новый лид</span>
+            <span className="text-sm font-normal text-[color:var(--app-text)]">Новый лид</span>
             <div className="flex items-center gap-3">
-              <span className="text-xl font-bold tabular-nums text-[color:var(--app-text)]">{conversionFunnel.newLeadsCount}</span>
+              <span className="text-xl font-normal tabular-nums text-[color:var(--app-text)]">{conversionFunnel.newLeadsCount}</span>
               <span className="rounded-full border border-[color:var(--hub-card-border)] px-2.5 py-0.5 text-xs text-[color:var(--workspace-text-muted)]">100% · база</span>
             </div>
           </div>
@@ -651,13 +651,13 @@ export function LeadAnalyticsTab() {
           {/* Две колонки */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-red-400/60">Негативные</p>
+              <p className="mb-2 text-[11px] font-normal uppercase tracking-widest text-red-400/60">Негативные</p>
               {conversionFunnel.stages.filter(s => s.column === 'rejection').map(s => (
                 <FunnelRow key={s.id} {...s} isRejection={true} />
               ))}
             </div>
             <div className="space-y-1.5">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-emerald-400/60">В работе</p>
+              <p className="mb-2 text-[11px] font-normal uppercase tracking-widest text-emerald-400/60">В работе</p>
               {conversionFunnel.stages.filter(s => s.column === 'in_progress' && s.id !== 'new').map(s => (
                 <FunnelRow key={s.id} {...s} isRejection={false} />
               ))}
@@ -672,11 +672,11 @@ export function LeadAnalyticsTab() {
               return (
                 <div key={targetId} className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
                   <div>
-                    <p className="text-xs font-bold text-emerald-300">{s.targetLabel}</p>
+                    <p className="text-xs font-normal text-emerald-300">{s.targetLabel}</p>
                     <p className="mt-0.5 text-[11px] text-[color:var(--workspace-text-muted)]">{s.name}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-lg font-bold tabular-nums text-emerald-300">{s.count}</p>
+                    <p className="text-lg font-normal tabular-nums text-emerald-300">{s.count}</p>
                     <p className="text-[11px] text-emerald-400/60">{s.pct}% конверсия</p>
                   </div>
                 </div>
@@ -699,14 +699,14 @@ export function LeadAnalyticsTab() {
           <div className={PANEL}>
             <div className="divide-y divide-[color:var(--hub-action-hover)]">
               <div className="px-5 py-4 flex items-center gap-4">
-                <span className="inline-flex size-7 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-xs font-bold text-[color:var(--hub-badge-soon-fg)]">1</span>
-                <span className="text-[15px] font-semibold text-[color:var(--app-text)]">Анна Первичкина</span>
-                <span className="ml-auto text-base tabular-nums font-bold text-emerald-400">18%</span>
+                <span className="inline-flex size-7 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-xs font-normal text-[color:var(--hub-badge-soon-fg)]">1</span>
+                <span className="text-[15px] font-normal text-[color:var(--app-text)]">Анна Первичкина</span>
+                <span className="ml-auto text-base tabular-nums font-normal text-emerald-400">18%</span>
               </div>
               <div className="px-5 py-4 flex items-center gap-4">
-                <span className="inline-flex size-7 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-xs font-bold text-[color:var(--hub-badge-soon-fg)]">2</span>
-                <span className="text-[15px] font-semibold text-[color:var(--app-text)]">Борис Вторичкин</span>
-                <span className="ml-auto text-base tabular-nums font-bold text-[color:var(--hub-badge-soon-fg)]">12%</span>
+                <span className="inline-flex size-7 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-xs font-normal text-[color:var(--hub-badge-soon-fg)]">2</span>
+                <span className="text-[15px] font-normal text-[color:var(--app-text)]">Борис Вторичкин</span>
+                <span className="ml-auto text-base tabular-nums font-normal text-[color:var(--hub-badge-soon-fg)]">12%</span>
               </div>
             </div>
           </div>

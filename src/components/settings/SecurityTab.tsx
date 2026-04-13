@@ -56,21 +56,21 @@ export function SecurityTab() {
     <div className="space-y-6 max-w-xl">
       {/* Last login */}
       <div className="rounded-xl border border-[color:var(--hub-card-border)] bg-[rgba(0,0,0,0.3)] p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--hub-badge-soon-fg)] mb-4">
+        <p className="text-xs font-normal uppercase tracking-wide text-[color:var(--hub-badge-soon-fg)] mb-4">
           Последний вход
         </p>
         <div className="grid grid-cols-3 gap-4">
           <div>
             <p className="text-[color:var(--hub-stat-label)] text-xs mb-1">Дата</p>
-            <p className="text-[color:var(--app-text)] text-sm font-semibold">14 марта 2026, 09:41</p>
+            <p className="text-[color:var(--app-text)] text-sm font-normal">14 марта 2026, 09:41</p>
           </div>
           <div>
             <p className="text-[color:var(--hub-stat-label)] text-xs mb-1">Устройство</p>
-            <p className="text-[color:var(--app-text)] text-sm font-semibold">Chrome · Win 11</p>
+            <p className="text-[color:var(--app-text)] text-sm font-normal">Chrome · Win 11</p>
           </div>
           <div>
             <p className="text-[color:var(--hub-stat-label)] text-xs mb-1">IP-адрес</p>
-            <p className="text-[color:var(--app-text)] text-sm font-semibold">95.141.32.17</p>
+            <p className="text-[color:var(--app-text)] text-sm font-normal">95.141.32.17</p>
           </div>
         </div>
       </div>
@@ -78,7 +78,7 @@ export function SecurityTab() {
       {/* Active sessions */}
       <div className="rounded-xl border border-[color:var(--hub-card-border)] bg-[rgba(0,0,0,0.3)] overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[color:var(--hub-tile-icon-border)]">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--hub-badge-soon-fg)]">
+          <p className="text-xs font-normal uppercase tracking-wide text-[color:var(--hub-badge-soon-fg)]">
             Активные сессии
           </p>
           {sessions.length > 1 && (
@@ -102,9 +102,9 @@ export function SecurityTab() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <p className="text-sm font-semibold text-[color:var(--app-text)]">{s.device}</p>
+                  <p className="text-sm font-normal text-[color:var(--app-text)]">{s.device}</p>
                   {s.current && (
-                    <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400 uppercase tracking-wide">
+                    <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-normal text-emerald-400 uppercase tracking-wide">
                       Текущая
                     </span>
                   )}

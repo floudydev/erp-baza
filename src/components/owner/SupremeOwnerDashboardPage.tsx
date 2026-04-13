@@ -659,7 +659,7 @@ export function SupremeOwnerDashboardPage() {
               />
               <div className="space-y-3">
                 <div className="text-center">
-                  <p className="text-xl font-semibold text-slate-900 sm:text-2xl">Активность партнеров</p>
+                  <p className="text-xl font-normal text-slate-900 sm:text-2xl">Активность партнеров</p>
                   <p className="text-base text-slate-700">
                     Топ по лидам и распределение по активности за выбранный период.
                   </p>
@@ -772,7 +772,7 @@ export function SupremeOwnerDashboardPage() {
 
           <div className="space-y-3">
             <div className="text-center">
-              <p className="text-xl font-semibold text-slate-900 sm:text-2xl">Активность партнеров</p>
+              <p className="text-xl font-normal text-slate-900 sm:text-2xl">Активность партнеров</p>
               <p className="text-base text-slate-700">
                 Топ по лидам и распределение по активности за выбранный период.
               </p>
@@ -883,7 +883,7 @@ export function SupremeOwnerDashboardPage() {
                       className="size-4 shrink-0 rounded border-gray-300 text-primary focus:ring-primary"
                     />
                     <Avatar className="size-10 shrink-0">
-                      <AvatarFallback className="text-readable-sm bg-gradient-to-br from-emerald-500 to-amber-500 text-white font-semibold">
+                      <AvatarFallback className="text-readable-sm bg-gradient-to-br from-emerald-500 to-amber-500 text-white font-normal">
                         {partner.name.slice(0, 2).toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
@@ -971,7 +971,7 @@ function HierarchyPreview({
     <>
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between gap-2">
-          <CardTitle className="text-readable-sm font-semibold text-high-contrast">
+          <CardTitle className="text-readable-sm font-normal text-high-contrast">
             {"Расклад рефералов MLM"}
           </CardTitle>
           <span className="text-xs font-medium text-slate-600">3 линии города</span>
@@ -979,10 +979,10 @@ function HierarchyPreview({
       </CardHeader>
       <CardContent className="space-y-3 pt-1">
         <p className="text-readable-sm text-high-contrast">
-          {"Всего в структуре:"} <span className="font-bold">{partnersCount}</span>
+          {"Всего в структуре:"} <span className="font-normal">{partnersCount}</span>
         </p>
         <p className="text-readable-sm text-high-contrast">
-          {"Текущий фокус:"} <span className="font-bold">{selectedLabel}</span>
+          {"Текущий фокус:"} <span className="font-normal">{selectedLabel}</span>
         </p>
         <div className="space-y-2 rounded-md border border-slate-300/80 bg-[linear-gradient(165deg,#ffffff_0%,#f8fafc_62%,#f1f5f9_100%)] px-3 py-2">
           {masters.map((master) => (
@@ -1109,10 +1109,10 @@ function HierarchyBranchColumn({
     >
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="truncate text-lg font-semibold text-emerald-50">{branchRoot.label}</p>
+          <p className="truncate text-lg font-normal text-emerald-50">{branchRoot.label}</p>
           <p className="text-sm text-emerald-100/85">В линии: {branchPartnersCount} рефералов</p>
         </div>
-        <Badge className="border-emerald-100/45 bg-emerald-900/70 px-2.5 py-1 text-sm font-semibold text-emerald-50">
+        <Badge className="border-emerald-100/45 bg-emerald-900/70 px-2.5 py-1 text-sm font-normal text-emerald-50">
           {focusPartnerCount} рефералов
         </Badge>
       </div>
@@ -1139,26 +1139,26 @@ function HierarchyBranchColumn({
               isActiveBranch && "ring-2 ring-emerald-300/80"
             )}
           >
-            <span className="absolute right-3 top-2.5 text-lg font-semibold text-slate-800/30">{"\u2666"}</span>
+            <span className="absolute right-3 top-2.5 text-lg font-normal text-slate-800/30">{"\u2666"}</span>
             <div className="flex items-center gap-3">
               <Avatar className="size-11 border-2 border-white shadow">
                 {focusSummary?.avatarUrl ? (
                   <AvatarImage src={focusSummary.avatarUrl} alt={focusNode.label} />
                 ) : null}
-                <AvatarFallback className="bg-slate-700 text-base font-semibold text-white">
+                <AvatarFallback className="bg-slate-700 text-base font-normal text-white">
                   {focusNode.label.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <p className="truncate text-lg font-semibold text-slate-900">{focusNode.label}</p>
+                <p className="truncate text-lg font-normal text-slate-900">{focusNode.label}</p>
                 <p className="text-base text-slate-600">{getRoleLabel(focusNode.role)}</p>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-sm font-semibold text-blue-700">
+              <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-sm font-normal text-blue-700">
                 Реф. L1: {focusNode.childrenIds.length}
               </span>
-              <span className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-sm font-semibold text-violet-700">
+              <span className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-sm font-normal text-violet-700">
                 Реф. L2: {focusLevel2Count}
               </span>
             </div>
@@ -1194,10 +1194,10 @@ function HierarchyBranchColumn({
                   className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-300 bg-slate-50/97 px-3 py-2.5 text-left transition hover:bg-white"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-base font-semibold text-slate-900">{childNode.label}</p>
+                    <p className="truncate text-base font-normal text-slate-900">{childNode.label}</p>
                     <p className="text-sm text-slate-600">Прямые: {childNode.childrenIds.length}</p>
                   </div>
-                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-sm font-semibold text-emerald-700">
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-sm font-normal text-emerald-700">
                     {childPartnerCount} рефералов
                   </span>
                 </button>
@@ -1392,7 +1392,7 @@ function HierarchyTreeDialog({
         <DialogHeader className="shrink-0 border-b border-emerald-700/60 bg-emerald-900 px-6 py-4">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <DialogTitle className="text-4xl font-semibold text-emerald-50">
+              <DialogTitle className="text-4xl font-normal text-emerald-50">
                 Карточный стол MLM
               </DialogTitle>
               <DialogDescription className="text-xl text-emerald-100/90">
@@ -1423,7 +1423,7 @@ function HierarchyTreeDialog({
           >
             <div className="mx-auto flex h-full w-full max-w-[1800px] flex-col gap-4 p-4 lg:flex-row">
               <section className="min-h-0 flex-1 rounded-3xl border border-emerald-800/70 bg-emerald-950/35 p-4 shadow-inner shadow-black/20">
-                <div className="rounded-xl border border-emerald-700/70 bg-emerald-950/55 px-4 py-3 text-xl font-semibold text-emerald-50">
+                <div className="rounded-xl border border-emerald-700/70 bg-emerald-950/55 px-4 py-3 text-xl font-normal text-emerald-50">
                   {selectedNode
                     ? `Фокус ветки: ${selectedNode.label}. Нажимайте рефералов ниже, чтобы смотреть следующую глубину.`
                     : "Фокус ветки: Вы. Выбирайте карту и смотрите его рефералов справа."}
@@ -1483,12 +1483,12 @@ function HierarchyTreeDialog({
                         {rootSummary?.avatarUrl ? (
                           <AvatarImage src={rootSummary.avatarUrl} alt={rootNode?.label ?? "Вы"} />
                         ) : null}
-                        <AvatarFallback className="bg-slate-500 text-lg font-semibold text-white">
+                        <AvatarFallback className="bg-slate-500 text-lg font-normal text-white">
                           {(rootNode?.label ?? "Вы").slice(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
-                        <p className="truncate text-2xl font-semibold text-slate-900">
+                        <p className="truncate text-2xl font-normal text-slate-900">
                           {rootNode?.label ?? "Вы"}
                         </p>
                         <p className="text-base text-slate-600">Собственник</p>
@@ -1497,13 +1497,13 @@ function HierarchyTreeDialog({
                     <div className="mt-3 grid grid-cols-2 gap-2">
                       <div className="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2">
                         <p className="text-sm text-slate-600">Прямые</p>
-                        <p className="text-2xl font-semibold text-slate-900">
+                        <p className="text-2xl font-normal text-slate-900">
                           {rootPartners.length}
                         </p>
                       </div>
                       <div className="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2">
                         <p className="text-sm text-slate-600">Вся ветка</p>
-                        <p className="text-2xl font-semibold text-slate-900">
+                        <p className="text-2xl font-normal text-slate-900">
                           {Math.max(0, hierarchy.length - 1)}
                         </p>
                       </div>
@@ -1520,7 +1520,7 @@ function HierarchyTreeDialog({
                   </div>
 
                   <div>
-                    <p className="mb-2 text-base font-semibold uppercase tracking-wide text-slate-700">
+                    <p className="mb-2 text-base font-normal uppercase tracking-wide text-slate-700">
                       Рефералы 1 линии
                     </p>
                     <div className="space-y-2">
@@ -1554,7 +1554,7 @@ function HierarchyTreeDialog({
 
                   {selectedNode && (
                     <div className="rounded-2xl border border-slate-300 bg-white/90 p-3">
-                      <p className="truncate text-2xl font-semibold text-slate-900">
+                      <p className="truncate text-2xl font-normal text-slate-900">
                         {selectedNode.label}
                       </p>
                       <p className="text-base text-slate-600">
@@ -1563,13 +1563,13 @@ function HierarchyTreeDialog({
                       <div className="mt-2 grid grid-cols-2 gap-2">
                         <div className="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2">
                           <p className="text-sm text-slate-600">Рефералы L1</p>
-                          <p className="text-xl font-semibold text-slate-900">
+                          <p className="text-xl font-normal text-slate-900">
                             {selectedNode.childrenIds.length}
                           </p>
                         </div>
                         <div className="rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2">
                           <p className="text-sm text-slate-600">Рефералы L2</p>
-                          <p className="text-xl font-semibold text-slate-900">
+                          <p className="text-xl font-normal text-slate-900">
                             {selectedNodeLevel2Count}
                           </p>
                         </div>
@@ -1701,7 +1701,7 @@ function PartnerAnalyticsPanel({
             {person.avatarUrl ? (
               <AvatarImage src={person.avatarUrl} alt={person.name} />
             ) : null}
-            <AvatarFallback className="text-2xl font-bold bg-gradient-to-br from-emerald-500 to-amber-500 text-white">
+            <AvatarFallback className="text-2xl font-normal bg-gradient-to-br from-emerald-500 to-amber-500 text-white">
               {person.name.slice(0, 2).toUpperCase()}
             </AvatarFallback>
           </Avatar>
@@ -1711,7 +1711,7 @@ function PartnerAnalyticsPanel({
         </div>
 
         <div className="min-w-0 flex flex-col gap-2">
-          <h2 className="text-readable-2xl font-bold text-high-contrast truncate">
+          <h2 className="text-readable-2xl font-normal text-high-contrast truncate">
             {person.name}
           </h2>
           <div className="flex flex-wrap items-center gap-2">
@@ -1732,7 +1732,7 @@ function PartnerAnalyticsPanel({
           <Card key={kpi.label} className={cn("border", kpi.colorClass)}>
             <CardContent className="flex flex-col items-center gap-1.5 p-4 text-center">
               {kpi.icon}
-              <span className="text-2xl font-bold text-high-contrast">
+              <span className="text-2xl font-normal text-high-contrast">
                 {kpi.value.toLocaleString("ru-RU")}
               </span>
               <span className="text-[11px] text-muted-high-contrast leading-tight">

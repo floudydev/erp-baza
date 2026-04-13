@@ -19,6 +19,12 @@ import {
   X,
   Zap,
 } from 'lucide-react'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { useAuth } from '@/context/AuthContext'
 import {
   getVisibleDashboardRailItems,
@@ -28,7 +34,7 @@ import { useLeads } from '@/context/LeadsContext'
 import { cn } from '@/lib/utils'
 import { useNewsFeed } from '@/context/NewsFeedContext'
 import { TASKS_MOCK } from '@/data/tasks-mock'
-import { REMINDERS_MOCK } from '@/data/info-mock'
+import { REMINDERS_MOCK, type NewsArticle } from '@/data/info-mock'
 import { DEALS_MOCK } from '@/data/deals-mock'
 import {
   DASHBOARD_NOTIFICATIONS_PREVIEW,
@@ -208,7 +214,7 @@ function TabBtn({
     >
       {children}
       {badge != null && badge > 0 && (
-        <span className="flex size-5 items-center justify-center rounded-full bg-[#e11d48] text-[10px] font-normal leading-none text-white">
+        <span className="flex size-5 items-center justify-center rounded-full bg-[#e11d48] text-[10px] font-normal leading-none text-[#fde8e8]">
           {badge > 9 ? '9+' : badge}
         </span>
       )}
@@ -242,7 +248,7 @@ function InfoTabBtn({
         {children}
       </span>
       {badge != null && badge > 0 ? (
-        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#e11d48] text-[10px] font-normal leading-none text-white">
+        <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#e11d48] text-[10px] font-normal leading-none text-[#fde8e8]">
           {badge > 9 ? '9+' : badge}
         </span>
       ) : null}
@@ -485,6 +491,8 @@ export function DashboardWorkspace() {
 
   /* ── состояние интерфейса ── */
 
+  const [activeScreen, setActiveScreen] = useState<1 | 2>(1)
+  const [selectedNews, setSelectedNews] = useState<NewsArticle | null>(null)
   const [mainTab, setMainTab] = useState<'tasks' | 'leads'>('tasks')
   const [taskMode, setTaskMode] = useState<'all' | 'today' | 'overdue'>('today')
   const [infoTab, setInfoTab] = useState<'notifs' | 'reminders' | 'news'>('notifs')
@@ -628,8 +636,29 @@ export function DashboardWorkspace() {
    */
 
   return (
-    <div className="h-full w-full min-w-0 overflow-y-auto overflow-x-hidden">
-      <div className="grid h-full w-full grid-cols-1 gap-2 lg:grid-cols-[minmax(240px,1.12fr)_minmax(260px,1.38fr)_minmax(240px,1.12fr)] lg:items-stretch lg:gap-2.5">
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden">
+      {/* ── переключатель экранов ── */}
+      <div className="flex shrink-0 items-center gap-1.5 pb-1.5 pt-0.5 sm:pb-2 sm:pt-1">
+        <span className="mr-0.5 text-[11px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-muted)]">Экран</span>
+        {([1, 2] as const).map((n) => (
+          <button
+            key={n}
+            type="button"
+            onClick={() => setActiveScreen(n)}
+            className={cn(
+              'flex size-7 items-center justify-center rounded-lg border text-[14px] font-normal transition-colors',
+              activeScreen === n
+                ? 'border-[color:color-mix(in_srgb,var(--gold)_60%,transparent)] bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] text-[color:var(--workspace-text)]'
+                : 'border-[color:var(--workspace-row-border)] text-[color:var(--workspace-text-muted)] hover:bg-[rgba(255,255,255,0.04)] hover:text-[color:var(--workspace-text)]',
+            )}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+
+      {activeScreen === 1 && (
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-hidden lg:grid-cols-[minmax(240px,1.12fr)_minmax(260px,1.38fr)_minmax(240px,1.12fr)] lg:items-stretch lg:gap-2.5">
       {/* ╔══════════════════════════════════════════╗
          ║  1. ЗАДАЧИ / НОВЫЕ ЛИДЫ  (сверху слева) ║
          ╚══════════════════════════════════════════╝ */}
@@ -1053,11 +1082,11 @@ export function DashboardWorkspace() {
           <div className="shrink-0 rounded-md border border-orange-400/25 bg-gradient-to-r from-[#f97316]/[0.12] via-[#f97316]/[0.06] to-transparent px-2.5 py-2">
             <div className="flex items-center gap-2">
               <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#fb923c] to-[#ea580c] shadow-sm shadow-orange-900/30">
-                <Flame className="size-4 text-white" strokeWidth={2.2} fill="rgba(255,255,255,0.25)" />
+                <Flame className="size-4 text-[#fef3c7]" strokeWidth={2.2} fill="rgba(254,243,199,0.25)" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-[18px] font-normal tabular-nums leading-none text-[#fff7ed]">{streak.currentStreak}</span>
+                  <span className="text-[18px] font-normal tabular-nums leading-none text-[#fde8c8]">{streak.currentStreak}</span>
                   <span className="text-[10px] font-normal uppercase text-orange-200/80">дн. подряд</span>
                 </div>
                 <p className="text-[9px] text-orange-100/55">
@@ -1285,17 +1314,14 @@ export function DashboardWorkspace() {
               <ul className="min-h-0 flex-1 space-y-1.5 overflow-hidden">
                 {remindersPreview.map((r) => (
                   <li key={r.id} className={FEED_ITEM_CLASS}>
-                    <Clock className="mt-0.5 size-3.5 shrink-0 text-[color:var(--theme-accent-link-dim)]" />
+                    <span className="mt-0.5 shrink-0">
+                      <Clock className="size-3.5 text-[color:var(--workspace-text-dim)]" />
+                    </span>
                     <div className={FEED_STACK_CLASS}>
                       <p className={FEED_TITLE_CLASS}>{r.title}</p>
+                      {r.body ? <p className={FEED_BODY_CLASS}>{r.body}</p> : null}
                       <p className={FEED_META_CLASS}>
-                        <span className="text-[color:var(--theme-accent-link-dim)]">{formatReminderDue(r.dueAt)}</span>
-                        {r.entityLabel ? (
-                          <>
-                            <span className="text-[color:var(--workspace-text-muted)]"> · </span>
-                            <span>{r.entityLabel}</span>
-                          </>
-                        ) : null}
+                        {formatReminderDue(r.dueAt)}{r.entityLabel ? ` · ${r.entityLabel}` : ''}
                       </p>
                     </div>
                   </li>
@@ -1316,9 +1342,18 @@ export function DashboardWorkspace() {
               ) : null}
               <ul className="min-h-0 flex-1 space-y-1.5 overflow-hidden">
                 {newsPreview.map((a) => (
-                  <li key={a.id} className={FEED_ITEM_CLASS}>
-                    <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center text-[12px] leading-none sm:text-[13px]">
-                      {a.emoji}
+                  <li
+                    key={a.id}
+                    className={cn(FEED_ITEM_CLASS, 'cursor-pointer hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)] hover:bg-[rgba(255,255,255,0.04)]')}
+                    onClick={() => setSelectedNews(a)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedNews(a) }}
+                  >
+                    <span className="mt-0.5 shrink-0">
+                      <span className="flex size-3.5 items-center justify-center text-[12px] leading-none sm:text-[13px]">
+                        {a.emoji}
+                      </span>
                     </span>
                     <div className={FEED_STACK_CLASS}>
                       <p className={FEED_TITLE_CLASS}>{a.title}</p>
@@ -1335,12 +1370,11 @@ export function DashboardWorkspace() {
         </div>
       </HubWidgetShell>
       </div>
+      )}
 
-      {/* ╔══════════════════════════════════════════╗
-         ║  Контрольные виджеты (второй экран)        ║
-         ╚══════════════════════════════════════════╝ */}
-      <div className="grid w-full grid-cols-1 gap-2 pb-4 pt-2 lg:grid-cols-3 lg:gap-2.5">
-        <div className="flex flex-col gap-2">
+      {activeScreen === 2 && (
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-hidden lg:grid-cols-3 lg:gap-2.5">
+        <div className="flex min-h-0 flex-col gap-2">
           <SignalWidget
             title="Сделки под контролем"
             accent="rgba(251,191,36,0.6)"
@@ -1349,6 +1383,7 @@ export function DashboardWorkspace() {
             emptyText="Нет активных сделок под контролем"
             emptyState={controlDeals.length === 0 ? 'ok' : 'normal'}
             items={controlDeals.map((d) => `${d.clientName} · ${d.propertyAddress}`)}
+            className="flex-1"
           />
           <SignalWidget
             title="Объекты без активности"
@@ -1358,9 +1393,10 @@ export function DashboardWorkspace() {
             emptyText="Объекты актуальны"
             emptyState={staleObjects.length === 0 ? 'ok' : 'warn'}
             items={staleObjects.map((p) => `${p.title} · ${p.city}`)}
+            className="flex-1"
           />
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex min-h-0 flex-col gap-2">
           <SignalWidget
             title="Лиды без назначения"
             accent="rgba(96,165,250,0.6)"
@@ -1369,6 +1405,7 @@ export function DashboardWorkspace() {
             emptyText="Лидов без назначения нет"
             emptyState={unassignedLeads.length === 0 ? 'ok' : 'warn'}
             items={unassignedLeads.map((l) => `${l.name ?? l.id} · ${SOURCE_LABELS[l.source]}`)}
+            className="flex-1"
           />
           <SignalWidget
             title="Сделки в зоне риска"
@@ -1378,9 +1415,10 @@ export function DashboardWorkspace() {
             emptyText="Рисковые сделки не обнаружены"
             emptyState={riskyDeals.length === 0 ? 'ok' : 'warn'}
             items={riskyDeals.map((d) => `${d.clientName} · обязательные пункты не закрыты`)}
+            className="flex-1"
           />
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex min-h-0 flex-col">
           <SignalWidget
             title="Лиды с нарушением SLA"
             accent="rgba(248,113,113,0.6)"
@@ -1389,9 +1427,50 @@ export function DashboardWorkspace() {
             emptyText="Нарушений SLA нет"
             emptyState={slaBreachLeads.length === 0 ? 'ok' : 'warn'}
             items={slaBreachLeads.map((l) => `${l.name ?? l.id} · срочность: ${leadUrgency(l)}`)}
+            className="flex-1"
           />
         </div>
       </div>
+      )}
+
+      {selectedNews && (
+        <Dialog open={true} onOpenChange={(open) => { if (!open) setSelectedNews(null) }}>
+          <DialogContent
+            showCloseButton
+            className="max-w-lg overflow-hidden rounded-xl border border-[color:var(--workspace-row-border)] bg-[var(--workspace-card-bg)] p-0 shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+          >
+            <div className="flex items-start gap-3 border-b border-[color:var(--workspace-row-border)] px-5 py-4 pr-14">
+              <span className="mt-0.5 text-2xl leading-none">{selectedNews.emoji}</span>
+              <div className="min-w-0 flex-1">
+                <DialogHeader>
+                  <DialogTitle className="text-[15px] font-normal leading-snug tracking-tight text-[color:var(--workspace-widget-title)]">
+                    {selectedNews.title}
+                  </DialogTitle>
+                </DialogHeader>
+                <p className="mt-1 text-[11px] font-normal text-[color:var(--workspace-text-muted)]">
+                  {new Date(selectedNews.publishedAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}
+                  {' · '}{selectedNews.author}
+                </p>
+              </div>
+            </div>
+            <div className="overflow-y-auto px-5 py-4">
+              <p className="text-[14px] font-normal leading-relaxed text-[color:var(--workspace-text)]">
+                {selectedNews.body}
+              </p>
+              {selectedNews.linkUrl && (
+                <a
+                  href={selectedNews.linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-[13px] font-normal text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] hover:underline"
+                >
+                  {selectedNews.linkLabel ?? 'Подробнее →'}
+                </a>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   )
 }

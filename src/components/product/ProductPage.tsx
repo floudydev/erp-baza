@@ -48,7 +48,7 @@ export function ProductPage() {
         <div className="w-full max-w-2xl space-y-10 text-center">
           <div>
             <p className="text-xs uppercase tracking-widest text-[color:var(--hub-stat-label)] mb-1">Панель управления</p>
-            <h1 className="text-3xl font-bold text-[color:var(--app-text)]">Продукт</h1>
+            <h1 className="text-3xl font-normal text-[color:var(--app-text)]">Продукт</h1>
             <p className="mt-3 text-sm text-[color:var(--hub-stat-label)]">
               Оба модуля доступны сразу и оформлены в единой активной схеме.
             </p>
@@ -65,14 +65,14 @@ export function ProductPage() {
             <div className="mb-5 flex min-h-[210px] w-full items-center justify-center overflow-hidden rounded-[22px] border border-[color:var(--hub-card-border)] bg-[radial-gradient(circle_at_top,color-mix(in_srgb,var(--gold)_8%,transparent),rgba(8,28,21,0.16)_58%,rgba(8,28,21,0.02)_100%)] px-4">
               <img src={`${import.meta.env.BASE_URL}mlm-analytics-hero.png`} alt="" className="max-h-[200px] w-auto max-w-full object-contain object-center transition-transform duration-200 group-hover:scale-[1.04]" />
             </div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[color:var(--workspace-text-muted)]">
+            <p className="text-[10px] font-normal uppercase tracking-[0.28em] text-[color:var(--workspace-text-muted)]">
               Активный модуль
             </p>
-            <h3 className="mt-2 text-lg font-bold text-[color:var(--app-text)]">МЛМ-аналитика</h3>
+            <h3 className="mt-2 text-lg font-normal text-[color:var(--app-text)]">МЛМ-аналитика</h3>
             <p className="mt-2 text-sm leading-6 text-[color:var(--hub-body)]">
               KPI, партнёры, воронка и активность
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--hub-card-border)] bg-[var(--nav-item-bg-active)] px-4 py-2 text-xs font-semibold text-[color:var(--app-text-muted)] transition-all group-hover:border-[color:var(--hub-card-border-hover)] group-hover:bg-[var(--nav-item-bg-active)]">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--hub-card-border)] bg-[var(--nav-item-bg-active)] px-4 py-2 text-xs font-normal text-[color:var(--app-text-muted)] transition-all group-hover:border-[color:var(--hub-card-border-hover)] group-hover:bg-[var(--nav-item-bg-active)]">
               Открыть
               <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </div>
@@ -92,14 +92,14 @@ export function ProductPage() {
                 className="max-h-[210px] w-auto max-w-full scale-[1.06] object-contain object-center transition-transform duration-200 group-hover:scale-[1.1]"
               />
             </div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[color:var(--workspace-text-muted)]">
+            <p className="text-[10px] font-normal uppercase tracking-[0.28em] text-[color:var(--workspace-text-muted)]">
               Активный модуль
             </p>
-            <h3 className="mt-2 text-lg font-bold text-[color:var(--app-text)]">Объекты</h3>
+            <h3 className="mt-2 text-lg font-normal text-[color:var(--app-text)]">Объекты</h3>
             <p className="mt-2 text-sm leading-6 text-[color:var(--hub-body)]">
               Управление объектами и витриной
             </p>
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--hub-card-border)] bg-[var(--nav-item-bg-active)] px-4 py-2 text-xs font-semibold text-[color:var(--app-text-muted)] transition-all group-hover:border-[color:var(--hub-card-border-hover)] group-hover:bg-[var(--nav-item-bg-active)]">
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[color:var(--hub-card-border)] bg-[var(--nav-item-bg-active)] px-4 py-2 text-xs font-normal text-[color:var(--app-text-muted)] transition-all group-hover:border-[color:var(--hub-card-border-hover)] group-hover:bg-[var(--nav-item-bg-active)]">
               Открыть
               <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </div>

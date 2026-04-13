@@ -101,7 +101,7 @@ export default function CommunityPanelPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Панель управления сообществом</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Панель управления сообществом</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Участники, вовлечённость, события и оперативная лента активности.
             </p>
@@ -113,7 +113,7 @@ export default function CommunityPanelPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -145,23 +145,23 @@ export default function CommunityPanelPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Участников</p>
-              <p className="text-xl font-bold text-[color:var(--theme-accent-heading)]">{kpi.total}</p>
+              <p className="text-xl font-normal text-[color:var(--theme-accent-heading)]">{kpi.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Активны 7 дн.</p>
-              <p className="text-xl font-bold text-emerald-400">{kpi.active7d}</p>
+              <p className="text-xl font-normal text-emerald-400">{kpi.active7d}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Ср. вовлечённость</p>
-              <p className="text-xl font-bold text-blue-400">{kpi.avgEng}</p>
+              <p className="text-xl font-normal text-blue-400">{kpi.avgEng}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Событий впереди</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.planned}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.planned}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">В зоне риска</p>
-              <p className="text-xl font-bold text-amber-400">{kpi.atRisk}</p>
+              <p className="text-xl font-normal text-amber-400">{kpi.atRisk}</p>
             </div>
           </section>
 
@@ -169,7 +169,7 @@ export default function CommunityPanelPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-3 flex items-center gap-2">
                 <Users className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Участники</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Участники</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-sm">
@@ -211,12 +211,12 @@ export default function CommunityPanelPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-3 flex items-center gap-2">
                 <CalendarDays className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">События</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">События</h2>
               </div>
               <div className="space-y-2">
                 {filteredEvents.map((event) => (
                   <div key={event.id} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
-                    <p className="text-sm font-semibold text-[color:var(--workspace-text)]">{event.title}</p>
+                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{event.title}</p>
                     <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[color:var(--workspace-text-muted)]">
                       <span className="inline-flex items-center gap-1">
                         <MessageSquare className="size-3.5" />
@@ -244,7 +244,7 @@ export default function CommunityPanelPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <MessageSquare className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Лента</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Лента</h2>
               </div>
               <ul className="space-y-2">
                 {FEED.map((f) => (
@@ -259,7 +259,7 @@ export default function CommunityPanelPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Нужен контакт</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Нужен контакт</h2>
               </div>
               <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">Низкий индекс или давно не появлялись в сообществе.</p>
               <ul className="space-y-2">

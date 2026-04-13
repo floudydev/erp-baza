@@ -17,15 +17,15 @@ function MarkdownBody({ body }: { body: string }) {
     <div style={{ fontSize: 14, lineHeight: 1.8, color: 'rgba(255,255,255,0.75)' }}>
       {lines.map((line, i) => {
         if (line.startsWith('## ')) {
-          return <div key={i} style={{ fontSize: 16, fontWeight: 700, color: 'var(--gold)', marginTop: 20, marginBottom: 8 }}>{line.slice(3)}</div>
+          return <div key={i} style={{ fontSize: 16, fontWeight: 400, color: 'var(--gold)', marginTop: 20, marginBottom: 8 }}>{line.slice(3)}</div>
         }
         if (line.startsWith('### ')) {
-          return <div key={i} style={{ fontSize: 14, fontWeight: 700, color: 'rgba(255,255,255,0.8)', marginTop: 14, marginBottom: 4 }}>{line.slice(4)}</div>
+          return <div key={i} style={{ fontSize: 14, fontWeight: 400, color: 'rgba(255,255,255,0.8)', marginTop: 14, marginBottom: 4 }}>{line.slice(4)}</div>
         }
         if (line.match(/^\d+\. /)) {
           const text = line.replace(/^\d+\. /, '').replace(/\*\*(.*?)\*\*/g, '$1')
           return <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 4 }}>
-            <span style={{ color: 'var(--gold)', fontWeight: 700, flexShrink: 0 }}>{line.match(/^\d+/)![0]}.</span>
+            <span style={{ color: 'var(--gold)', fontWeight: 400, flexShrink: 0 }}>{line.match(/^\d+/)![0]}.</span>
             <span>{text}</span>
           </div>
         }
@@ -37,14 +37,14 @@ function MarkdownBody({ body }: { body: string }) {
           </div>
         }
         if (line.startsWith('**') && line.endsWith('**')) {
-          return <div key={i} style={{ fontWeight: 700, color: 'rgba(255,255,255,0.85)', marginTop: 12, marginBottom: 4 }}>{line.slice(2, -2)}</div>
+          return <div key={i} style={{ fontWeight: 400, color: 'rgba(255,255,255,0.85)', marginTop: 12, marginBottom: 4 }}>{line.slice(2, -2)}</div>
         }
         if (line.trim() === '') return <div key={i} style={{ height: 8 }} />
         // Жирный текст внутри строки
         const parts = line.split(/\*\*(.*?)\*\*/)
         return (
           <div key={i} style={{ marginBottom: 4 }}>
-            {parts.map((p, j) => j % 2 === 1 ? <strong key={j} style={{ color: 'rgba(255,255,255,0.9)', fontWeight: 700 }}>{p}</strong> : p)}
+            {parts.map((p, j) => j % 2 === 1 ? <strong key={j} style={{ color: 'rgba(255,255,255,0.9)', fontWeight: 400 }}>{p}</strong> : p)}
           </div>
         )
       })}
@@ -69,7 +69,7 @@ function ScriptBody({ body }: { body: string }) {
               width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
               background: isManager ? 'rgba(201,168,76,0.15)' : 'rgba(96,165,250,0.15)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 11, fontWeight: 700,
+              fontSize: 11, fontWeight: 400,
               color: isManager ? 'var(--gold)' : '#60a5fa',
             }}>
               {isManager ? 'М' : 'К'}
@@ -81,7 +81,7 @@ function ScriptBody({ body }: { body: string }) {
               borderRadius: 10, padding: '10px 14px',
               fontSize: 13, color: 'rgba(255,255,255,0.8)', lineHeight: 1.6,
             }}>
-              <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: isManager ? 'var(--gold)' : '#60a5fa', marginBottom: 4 }}>
+              <div style={{ fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase', color: isManager ? 'var(--gold)' : '#60a5fa', marginBottom: 4 }}>
                 {isManager ? 'Менеджер' : 'Клиент'}
               </div>
               {text}
@@ -133,7 +133,7 @@ export function LessonPage() {
         Урок {lessonIdx + 1} из {course.lessons.length}
       </div>
 
-      <div style={{ fontSize: 22, fontWeight: 700, color: S.gold, marginBottom: 6 }}>{lesson.title}</div>
+      <div style={{ fontSize: 22, fontWeight: 400, color: S.gold, marginBottom: 6 }}>{lesson.title}</div>
       <div style={{ fontSize: 11, color: S.dim, marginBottom: 28 }}>
         {lesson.type === 'article' ? 'Статья' : lesson.type === 'script' ? 'Скрипт' : 'Тест'} · {lesson.duration}
       </div>
@@ -147,14 +147,14 @@ export function LessonPage() {
         {lesson.type === 'quiz' ? (
           <div style={{ textAlign: 'center', padding: '20px 0' }}>
             <div style={{ fontSize: 36, marginBottom: 12 }}>📝</div>
-            <div style={{ fontSize: 16, fontWeight: 700, color: S.gold, marginBottom: 8 }}>Тест по материалу</div>
+            <div style={{ fontSize: 16, fontWeight: 400, color: S.gold, marginBottom: 8 }}>Тест по материалу</div>
             <div style={{ fontSize: 13, color: S.dim, marginBottom: 20 }}>
               {lesson.quiz?.length ?? 0} вопросов · Проходной балл: {course.passingScore}%
             </div>
             <button
               onClick={() => navigate(`/dashboard/lms/test/${lesson.id}?courseId=${course.id}`)}
               style={{
-                padding: '10px 24px', borderRadius: 10, fontSize: 13, fontWeight: 700,
+                padding: '10px 24px', borderRadius: 10, fontSize: 13, fontWeight: 400,
                 background: 'rgba(201,168,76,0.15)', border: '1px solid rgba(201,168,76,0.4)',
                 color: 'var(--gold)', cursor: 'pointer',
               }}
@@ -176,7 +176,7 @@ export function LessonPage() {
           disabled={!prevLesson}
           style={{
             display: 'flex', alignItems: 'center', gap: 6, padding: '9px 18px',
-            borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: prevLesson ? 'pointer' : 'default',
+            borderRadius: 8, fontSize: 12, fontWeight: 400, cursor: prevLesson ? 'pointer' : 'default',
             background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)',
             color: prevLesson ? S.white : 'rgba(255,255,255,0.2)',
           }}
@@ -190,7 +190,7 @@ export function LessonPage() {
             onClick={() => navigate(`/dashboard/lms/lesson/${nextLesson.id}?courseId=${course.id}`)}
             style={{
               display: 'flex', alignItems: 'center', gap: 6, padding: '9px 18px',
-              borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer',
+              borderRadius: 8, fontSize: 12, fontWeight: 400, cursor: 'pointer',
               background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)',
               color: 'var(--gold)',
             }}
@@ -203,7 +203,7 @@ export function LessonPage() {
             onClick={() => navigate(`/dashboard/lms/course/${course.id}`)}
             style={{
               display: 'flex', alignItems: 'center', gap: 6, padding: '9px 18px',
-              borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer',
+              borderRadius: 8, fontSize: 12, fontWeight: 400, cursor: 'pointer',
               background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)',
               color: '#4ade80',
             }}

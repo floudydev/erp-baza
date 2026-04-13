@@ -65,7 +65,7 @@ export default function MlsVerificationRentPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Верификация партнеров MLS аренды</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Верификация партнеров MLS аренды</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Модерация арендного контура: шаблоны, залоги, открытые обращения.
             </p>
@@ -74,7 +74,7 @@ export default function MlsVerificationRentPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -110,34 +110,34 @@ export default function MlsVerificationRentPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В реестре</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.total}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Допущены</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.cleared}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.cleared}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">На модерации</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.review}</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.review}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Контроль</p>
-              <p className="text-xl font-bold text-amber-200">{kpi.watch}</p>
+              <p className="text-xl font-normal text-amber-200">{kpi.watch}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Блок</p>
-              <p className="text-xl font-bold text-red-300">{kpi.blocked}</p>
+              <p className="text-xl font-normal text-red-300">{kpi.blocked}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Обращений</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.claims}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.claims}</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <ShieldCheck className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Реестр проверок</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Реестр проверок</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[920px] border-collapse text-sm">
@@ -199,7 +199,7 @@ export default function MlsVerificationRentPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <AlertTriangle className="size-4 text-amber-400" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Приоритет разбора</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Приоритет разбора</h2>
             </div>
             <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">Модерация, блокировки и партнёры с несколькими обращениями.</p>
             <ul className="space-y-2">

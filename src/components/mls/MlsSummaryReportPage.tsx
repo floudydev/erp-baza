@@ -146,7 +146,7 @@ export default function MlsSummaryReportPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="w-full space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Отчёт по MLS</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Отчёт по MLS</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Сводка сети: новые объявления, совместные сделки, верификация и активность партнёров.
             </p>
@@ -155,7 +155,7 @@ export default function MlsSummaryReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -194,27 +194,27 @@ export default function MlsSummaryReportPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Новые объявления</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.newListings}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.newListings}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Совместные сделки</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.jointDeals}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.jointDeals}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Просмотры партнёрами</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.partnerViews.toLocaleString('ru-RU')}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.partnerViews.toLocaleString('ru-RU')}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Верификация (взв.)</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.verifiedWeighted}%</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.verifiedWeighted}%</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Партнёров в выборке</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.uniquePartners}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.uniquePartners}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ср. активность</p>
-              <p className={kpi.avgActivity >= 70 ? 'text-xl font-bold text-emerald-300' : 'text-xl font-bold text-amber-300'}>
+              <p className={kpi.avgActivity >= 70 ? 'text-xl font-normal text-emerald-300' : 'text-xl font-normal text-amber-300'}>
                 {kpi.avgActivity}
               </p>
             </div>
@@ -223,7 +223,7 @@ export default function MlsSummaryReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Network className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Разрез по контурам</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Разрез по контурам</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-sm">
@@ -256,7 +256,7 @@ export default function MlsSummaryReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Динамика по неделям</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Динамика по неделям</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-sm">
@@ -293,7 +293,7 @@ export default function MlsSummaryReportPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
               </div>
               {problematic.length === 0 ? (
                 <p className="text-sm text-[color:var(--app-text-muted)]">Нет партнёров с низкой активностью в текущих фильтрах.</p>
@@ -316,7 +316,7 @@ export default function MlsSummaryReportPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <TrendingUp className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Топ по активности</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Топ по активности</h2>
               </div>
               <ul className="space-y-2">
                 {[...filteredPartners]

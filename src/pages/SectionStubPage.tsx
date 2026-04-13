@@ -36,17 +36,17 @@ export function SectionStubPage({
             'shadow-[inset_0_0_0_1px_var(--hub-card-border)]',
           )}
         >
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[color:var(--hub-desc)]">
+          <p className="mb-2 text-[11px] font-normal uppercase tracking-[0.12em] text-[color:var(--hub-desc)]">
             baza.sale · раздел в работе
           </p>
-          <h1 className="text-[1.35rem] font-black uppercase leading-tight tracking-[0.04em] text-[color:var(--theme-accent-heading)] sm:text-[1.65rem]">
+          <h1 className="text-[1.35rem] font-normal uppercase leading-tight tracking-[0.04em] text-[color:var(--theme-accent-heading)] sm:text-[1.65rem]">
             {title}
           </h1>
           <p className="mt-3 max-w-prose text-[13px] leading-relaxed text-[color:var(--hub-body)] sm:text-[14px]">{body}</p>
 
           {panels && panels.length > 0 ? (
             <div className="mt-8 border-t border-[color:var(--hub-card-border)] pt-6">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.1em] text-[color:var(--hub-desc)]">
+              <p className="mb-3 text-[11px] font-normal uppercase tracking-[0.1em] text-[color:var(--hub-desc)]">
                 Плановые панели
               </p>
               <ul className="grid gap-3 sm:grid-cols-2">
@@ -57,12 +57,12 @@ export function SectionStubPage({
                   )
                   const inner = (
                     <>
-                      <p className="text-[14px] font-semibold text-[color:var(--app-text)]">{p.label}</p>
+                      <p className="text-[14px] font-normal text-[color:var(--app-text)]">{p.label}</p>
                       {p.hint ? (
                         <p className="mt-1 text-[12px] leading-snug text-[color:var(--hub-body)]">{p.hint}</p>
                       ) : null}
                       {p.to ? (
-                        <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.08em] text-[color:var(--theme-accent-link-dim)]">
+                        <p className="mt-2 text-[10px] font-normal uppercase tracking-[0.08em] text-[color:var(--theme-accent-link-dim)]">
                           Открыть панель →
                         </p>
                       ) : null}
@@ -98,7 +98,7 @@ export function SectionStubPage({
           <p className="mt-6 text-center text-[13px] text-[color:var(--hub-body)]">
             <Link
               to={footerLink.to}
-              className="font-semibold text-[color:var(--theme-accent-link-dim)] underline-offset-2 hover:text-[color:var(--theme-accent-link)] hover:underline"
+              className="font-normal text-[color:var(--theme-accent-link-dim)] underline-offset-2 hover:text-[color:var(--theme-accent-link)] hover:underline"
             >
               {footerLink.label}
             </Link>

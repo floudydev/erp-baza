@@ -59,7 +59,7 @@ export function TopReferralsChart({ partners, period, onPeriodChange }: TopRefer
             <CardHeader className="px-4 pb-2 pt-4">
                 <div className="flex flex-col items-center gap-3">
                     <div className="flex flex-col items-center gap-1">
-                        <CardTitle className="text-center text-lg font-semibold text-slate-900 sm:text-xl">Топ-5 партнёров по лидам</CardTitle>
+                        <CardTitle className="text-center text-lg font-normal text-slate-900 sm:text-xl">Топ-5 партнёров по лидам</CardTitle>
                         <span className="text-sm text-slate-700">
                             Всего: <span className="font-medium">{totalLeads.toLocaleString("ru-RU")}</span>
                         </span>

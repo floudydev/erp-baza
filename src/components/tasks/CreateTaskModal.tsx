@@ -354,7 +354,7 @@ export function CreateTaskModal({
             />
             <p className="text-[11px] text-[color:var(--app-text-muted)]">
               Квадрант Эйзенхауэра:{' '}
-              <span className="font-semibold text-[color:var(--theme-accent-heading)]">
+              <span className="font-normal text-[color:var(--theme-accent-heading)]">
                 {eisenhowerLabel(urgent, important)}
               </span>
             </p>
@@ -367,7 +367,7 @@ export function CreateTaskModal({
                 type="button"
                 onClick={() => setCategory('work')}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors',
+                  'inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-normal transition-colors',
                   category === 'work'
                     ? 'border-[#4ade80]/45 bg-[#4ade80]/12 text-[#86efac]'
                     : 'border-white/10 bg-transparent text-[color:var(--app-text)]/60 hover:bg-white/5',
@@ -380,7 +380,7 @@ export function CreateTaskModal({
                 type="button"
                 onClick={() => setCategory('personal')}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors',
+                  'inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-normal transition-colors',
                   category === 'personal'
                     ? 'border-[color:var(--gold)]/45 bg-[var(--gold)]/12 text-[color:var(--theme-accent-heading)]'
                     : 'border-white/10 bg-transparent text-[color:var(--app-text)]/60 hover:bg-white/5',
@@ -424,7 +424,7 @@ export function CreateTaskModal({
                     type="button"
                     onClick={() => toggleReminder(minutes)}
                     className={cn(
-                      'rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors',
+                      'rounded-lg border px-2.5 py-1.5 text-[11px] font-normal transition-colors',
                       on
                         ? 'border-[color:var(--gold)]/50 bg-[var(--gold)]/15 text-[color:var(--theme-accent-heading)]'
                         : 'border-white/10 bg-[var(--green-deep)] text-[color:var(--app-text)]/65 hover:bg-white/5',
@@ -487,7 +487,7 @@ export function CreateTaskModal({
           <div className="space-y-2">
             <button
               type="button"
-              className="text-xs font-semibold text-[color:var(--theme-accent-heading)] hover:underline"
+              className="text-xs font-normal text-[color:var(--theme-accent-heading)] hover:underline"
               onClick={addSubtaskLine}
             >
               + Добавить подзадачу

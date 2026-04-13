@@ -75,7 +75,7 @@ export function LeadManagersTab() {
 
         {/* Header */}
         <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[color:var(--hub-tile-icon-border)]">
-          <h3 className="font-semibold text-[color:var(--app-text)]">Менеджеры по лидам</h3>
+          <h3 className="font-normal text-[color:var(--app-text)]">Менеджеры по лидам</h3>
           {canManageTeam && (
             <button
               type="button"
@@ -93,7 +93,7 @@ export function LeadManagersTab() {
           {leadManagers.map((m) => (
             <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[var(--hub-action-hover)]">
               <div className="flex items-center gap-3">
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-sm font-semibold text-[color:var(--app-text)]">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-sm font-normal text-[color:var(--app-text)]">
                   {m.name.charAt(0)}
                 </div>
                 <div>
@@ -137,7 +137,7 @@ export function LeadManagersTab() {
       <Dialog open={open} onOpenChange={(v) => !v && closeDialog()}>
         <DialogContent showCloseButton={false} className="max-w-md rounded-2xl border border-[color:var(--hub-card-border)] bg-[linear-gradient(180deg,rgba(9,36,28,0.99),rgba(6,20,16,0.98))] p-0 shadow-2xl">
           <div className="flex items-center justify-between border-b border-[color:var(--hub-tile-icon-border)] px-6 py-4">
-            <h2 className="text-base font-semibold text-[color:var(--app-text)]">
+            <h2 className="text-base font-normal text-[color:var(--app-text)]">
               {isEdit ? 'Редактировать менеджера' : 'Добавить менеджера'}
             </h2>
           </div>
@@ -191,7 +191,7 @@ export function LeadManagersTab() {
               type="button"
               onClick={handleSave}
               disabled={!login.trim() || !name.trim() || sourceTypes.length === 0}
-              className="rounded-full bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="rounded-full bg-emerald-600 px-5 py-2 text-sm font-normal text-white hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {isEdit ? 'Сохранить' : 'Добавить'}
             </button>

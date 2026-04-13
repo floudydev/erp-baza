@@ -117,7 +117,7 @@ export function LeaderboardTable({
         return (
             <Card className={cn("w-full overflow-hidden", className)}>
                 <CardHeader className="pb-3">
-                    <CardTitle className="text-center text-base font-semibold sm:text-lg">
+                    <CardTitle className="text-center text-base font-normal sm:text-lg">
                         Лидерборд: Мои рефералы L1
                     </CardTitle>
                 </CardHeader>
@@ -141,7 +141,7 @@ export function LeaderboardTable({
     return (
         <Card className={cn("flex h-full min-h-0 w-full flex-col overflow-hidden", className)}>
             <CardHeader className="pb-3">
-                <CardTitle className="text-center text-base font-semibold sm:text-lg">
+                <CardTitle className="text-center text-base font-normal sm:text-lg">
                     Лидерборд: Мои рефералы L1
                 </CardTitle>
             </CardHeader>
@@ -167,7 +167,7 @@ export function LeaderboardTable({
                                     <TableHead
                                         key={col.key}
                                         className={cn(
-                                            "p-3 text-slate-900 font-semibold",
+                                            "p-3 text-slate-900 font-normal",
                                             col.className,
                                             col.key === "participant" && "ps-6",
                                             col.key === "onlineDaysLast7" && "hidden lg:table-cell",
@@ -178,7 +178,7 @@ export function LeaderboardTable({
                                             <Button
                                                 variant="ghost"
                                                 size="sm"
-                                                className="h-auto p-0 font-semibold text-slate-900 hover:bg-slate-200/60 hover:text-slate-900"
+                                                className="h-auto p-0 font-normal text-slate-900 hover:bg-slate-200/60 hover:text-slate-900"
                                                 onClick={() => onSortChange(col.sortKey!)}
                                             >
                                                 {col.label}
@@ -243,7 +243,7 @@ export function LeaderboardTable({
 
                                         <TableCell className="p-3 hidden lg:table-cell">
                                             <div className="flex items-center gap-1.5">
-                                                <span className="font-semibold text-slate-900 tabular-nums">{partner.onlineDaysLast7}</span>
+                                                <span className="font-normal text-slate-900 tabular-nums">{partner.onlineDaysLast7}</span>
                                                 <span className="text-slate-600">/7</span>
                                                 <div className="flex gap-0.5 ml-1" aria-hidden>
                                                     {partner.onlineWeekMarkers.map((marker, i) => (
@@ -258,7 +258,7 @@ export function LeaderboardTable({
                                         </TableCell>
 
                                         <TableCell className="p-3 hidden lg:table-cell">
-                                            <span className="font-semibold text-slate-900 tabular-nums">
+                                            <span className="font-normal text-slate-900 tabular-nums">
                                                 ${partner.commissionUsd.toLocaleString("ru-RU")}
                                             </span>
                                         </TableCell>
@@ -358,7 +358,7 @@ function MobilePartnerCard({
             </div>
             <div className="flex items-center justify-between text-xs text-[color:var(--app-text-muted)]">
                 <span>Онлайн 7 дней: {partner.onlineDaysLast7}/7</span>
-                <span className="font-semibold tabular-nums text-[color:var(--app-text)]">
+                <span className="font-normal tabular-nums text-[color:var(--app-text)]">
                     Комиссия: ${partner.commissionUsd.toLocaleString("ru-RU")}
                 </span>
             </div>

@@ -257,21 +257,21 @@ export function GlobeMap({ cities }: GlobeMapProps) {
       <header className="border-b border-slate-800 bg-slate-900 px-5 py-4 text-white">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-3xl font-semibold leading-tight">Карта сети MLM</h2>
+            <h2 className="text-3xl font-normal leading-tight">Карта сети MLM</h2>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2">
               <p className="text-xs text-slate-300">Городов</p>
-              <p className="text-xl font-semibold">{networkStats.cityCount}</p>
+              <p className="text-xl font-normal">{networkStats.cityCount}</p>
             </div>
             <div className="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2">
               <p className="text-xs text-slate-300">Рефералов</p>
-              <p className="text-xl font-semibold">{networkStats.referralsCount}</p>
+              <p className="text-xl font-normal">{networkStats.referralsCount}</p>
             </div>
             <div className="rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2">
               <p className="text-xs text-slate-300">Выручка</p>
-              <p className="text-xl font-semibold">{formatMoney(networkStats.revenue)}</p>
+              <p className="text-xl font-normal">{formatMoney(networkStats.revenue)}</p>
             </div>
           </div>
         </div>
@@ -289,7 +289,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                   type="button"
                   onClick={() => focusCountry(country.id)}
                   className={[
-                    'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition',
+                    'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-normal transition',
                     isActive
                       ? 'border-slate-900 bg-slate-900 text-white'
                       : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500 hover:bg-slate-100',
@@ -298,7 +298,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                   <span>{country.name}</span>
                   <span
                     className={[
-                      'rounded-full border px-2 py-0.5 text-xs font-semibold',
+                      'rounded-full border px-2 py-0.5 text-xs font-normal',
                       isActive
                         ? 'border-slate-500 bg-slate-800 text-slate-100'
                         : 'border-slate-300 bg-slate-100 text-slate-700',
@@ -317,7 +317,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                 setHoveredCityId(null)
                 setSelectedCityId(null)
               }}
-              className="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+              className="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-normal text-slate-700 transition hover:bg-slate-100"
             >
               Сбросить фокус
             </button>
@@ -511,7 +511,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                               y={15 * zoomCompensation}
                               style={{
                                 fontSize: `${11.5 * zoomCompensation}px`,
-                                fontWeight: 700,
+                                fontWeight: 400,
                                 fill: '#f8fafc',
                               }}
                             >
@@ -522,7 +522,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                               y={29 * zoomCompensation}
                               style={{
                                 fontSize: `${10 * zoomCompensation}px`,
-                                fontWeight: 600,
+                                fontWeight: 400,
                                 fill: '#bfdbfe',
                               }}
                             >
@@ -539,8 +539,8 @@ export function GlobeMap({ cities }: GlobeMapProps) {
 
             {hoveredCountryStats && hoveredCountryName && (
               <div className="pointer-events-none absolute right-3 top-3 rounded-lg border border-slate-500/50 bg-slate-900/90 px-3 py-2 text-xs text-slate-100 shadow-xl backdrop-blur-sm">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-300">{hoveredCountryName}</p>
-                <p className="mt-1 text-sm font-semibold">{formatMoney(hoveredCountryStats.revenue)}</p>
+                <p className="text-[11px] font-normal uppercase tracking-wide text-slate-300">{hoveredCountryName}</p>
+                <p className="mt-1 text-sm font-normal">{formatMoney(hoveredCountryStats.revenue)}</p>
                 <p className="text-[11px] text-slate-300">{hoveredCountryStats.referralsCount} рефералов</p>
               </div>
             )}
@@ -554,7 +554,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
         <aside className="border-t border-slate-200 bg-slate-50 p-4 xl:border-l xl:border-t-0">
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <p className="text-xs uppercase tracking-wide text-slate-500">Текущий фокус</p>
-            <h3 className="mt-1 text-2xl font-semibold text-slate-900">{focusedCountry.name}</h3>
+            <h3 className="mt-1 text-2xl font-normal text-slate-900">{focusedCountry.name}</h3>
 
             <div className="mt-4 grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
@@ -562,7 +562,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                   <Building2 className="h-4 w-4" />
                   <span className="text-xs">Городов</span>
                 </div>
-                <p className="mt-1 text-2xl font-semibold text-slate-900">
+                <p className="mt-1 text-2xl font-normal text-slate-900">
                   {focusedCountryStats.cityCount}
                 </p>
               </div>
@@ -571,7 +571,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                   <Users2 className="h-4 w-4" />
                   <span className="text-xs">Рефералов</span>
                 </div>
-                <p className="mt-1 text-2xl font-semibold text-slate-900">
+                <p className="mt-1 text-2xl font-normal text-slate-900">
                   {focusedCountryStats.referralsCount}
                 </p>
               </div>
@@ -582,7 +582,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                 <DollarSign className="h-4 w-4" />
                 <span className="text-xs">Выручка страны</span>
               </div>
-              <p className="mt-1 text-2xl font-semibold text-slate-900">
+              <p className="mt-1 text-2xl font-normal text-slate-900">
                 {formatMoney(focusedCountryStats.revenue)}
               </p>
             </div>
@@ -607,7 +607,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-lg font-semibold">{city.name}</p>
+                      <p className="truncate text-lg font-normal">{city.name}</p>
                       <p
                         className={[
                           'text-sm',
@@ -627,7 +627,7 @@ export function GlobeMap({ cities }: GlobeMapProps) {
                     </div>
                     <div
                       className={[
-                        'shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold transition',
+                        'shrink-0 rounded-full border px-2 py-0.5 text-xs font-normal transition',
                         isActive
                           ? 'border-slate-500 text-slate-200'
                           : 'border-blue-300 bg-blue-50 text-blue-700 group-hover:border-blue-400 group-hover:bg-blue-100',

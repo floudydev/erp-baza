@@ -24,9 +24,9 @@ export function DeveloperOnboarding() {
           </div>
           <div className="flex items-center justify-center gap-2 mb-4">
             <Clock className="size-4 text-amber-500" />
-            <span className="text-sm font-semibold text-amber-600 uppercase tracking-wide">Скоро</span>
+            <span className="text-sm font-normal text-amber-600 uppercase tracking-wide">Скоро</span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-3">Онбординг застройщика</h1>
+          <h1 className="text-2xl font-normal text-gray-900 mb-3">Онбординг застройщика</h1>
           <p className="text-gray-500 mb-8 leading-relaxed">
             Модуль для застройщиков и девелоперов находится в разработке. Партнёрские продажи и управление объектами — скоро.
           </p>

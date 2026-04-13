@@ -19,7 +19,7 @@ export function LeadsPokerPage() {
             <ShieldX className="size-7" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold text-[color:var(--app-text)]">Нет доступа</h2>
+            <h2 className="text-xl font-normal text-[color:var(--app-text)]">Нет доступа</h2>
             <p className="text-sm text-[#e8dcc4]">
               У вас нет прав для просмотра раздела «Контроль лидов».
             </p>

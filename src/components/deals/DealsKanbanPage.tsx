@@ -177,7 +177,7 @@ export function DealsKanbanPage() {
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
           <div>
-            <div style={{ fontSize: 26, fontWeight: 700, color: C.text, letterSpacing: '-0.01em' }}>Сделки</div>
+            <div style={{ fontSize: 26, fontWeight: 400, color: C.text, letterSpacing: '-0.01em' }}>Сделки</div>
             <div style={{ fontSize: 13, color: C.textSubtle, marginTop: 4 }}>
               Канбан воронки · {deals.length} активных сделок
             </div>
@@ -192,7 +192,7 @@ export function DealsKanbanPage() {
                 borderRadius: 7,
                 color: C.textMuted,
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 400,
                 cursor: 'pointer',
               }}
             >
@@ -219,7 +219,7 @@ export function DealsKanbanPage() {
                 zIndex: 30,
                 boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
               }}>
-                <div style={{ padding: '10px 12px', borderBottom: `1px solid ${C.border}`, fontSize: 11, color: C.textSubtle, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
+                <div style={{ padding: '10px 12px', borderBottom: `1px solid ${C.border}`, fontSize: 11, color: C.textSubtle, fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
                   Выбери лида (этапы "в работе")
                 </div>
                 {selectableLeads.length === 0 && (
@@ -244,7 +244,7 @@ export function DealsKanbanPage() {
                         color: C.text,
                       }}
                     >
-                      <div style={{ fontSize: 12, fontWeight: 600 }}>{lead.name ?? `Лид ${lead.id}`}</div>
+                      <div style={{ fontSize: 12, fontWeight: 400 }}>{lead.name ?? `Лид ${lead.id}`}</div>
                       <div style={{ fontSize: 11, color: C.textSubtle, marginTop: 3 }}>
                         Этап: {stageName} · Менеджер: {lead.managerId ? managerNameById.get(lead.managerId) ?? 'Не назначен' : 'Не назначен'}
                       </div>
@@ -294,7 +294,7 @@ export function DealsKanbanPage() {
                   borderBottom: 'none',
                 }}>
                   <div>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: stageColor, letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
+                    <div style={{ fontSize: 11, fontWeight: 400, color: stageColor, letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
                       {STAGE_LABELS[stage]}
                     </div>
                     <div style={{ fontSize: 10, color: 'var(--app-text-subtle)', marginTop: 2 }}>
@@ -311,7 +311,7 @@ export function DealsKanbanPage() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontSize: 11,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     color: stageColor,
                   }}>
                     {stageDealList.length}
@@ -391,7 +391,7 @@ function DealCard({
     >
       {/* Deal info */}
       <div style={{ marginBottom: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: C_local.text, marginBottom: 2 }}>
+        <div style={{ fontSize: 12, fontWeight: 400, color: C_local.text, marginBottom: 2 }}>
           {deal.clientName}
         </div>
         <div style={{ fontSize: 11, color: C_local.textSubtle }}>{deal.propertyAddress}</div>
@@ -400,7 +400,7 @@ function DealCard({
 
       {/* Price */}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-        <span style={{ fontSize: 12, fontWeight: 700, color: C_local.text }}>
+        <span style={{ fontSize: 12, fontWeight: 400, color: C_local.text }}>
           {formatUsdMillions(deal.price, 1)}
         </span>
         <span style={{ fontSize: 11, color: C_local.gold }}>
@@ -452,7 +452,7 @@ function DealCard({
             borderRadius: 6,
             color: 'var(--app-text)',
             fontSize: 10,
-            fontWeight: 600,
+            fontWeight: 400,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -483,7 +483,7 @@ function DealCard({
               borderRadius: 5,
               color: stageColor,
               fontSize: 10,
-              fontWeight: 700,
+              fontWeight: 400,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',

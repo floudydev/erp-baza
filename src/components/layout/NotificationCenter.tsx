@@ -151,7 +151,7 @@ export function NotificationCenter() {
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: 9,
-            fontWeight: 700,
+            fontWeight: 400,
             color: '#fff',
           }}>
             {unread > 9 ? '9+' : unread}
@@ -182,13 +182,13 @@ export function NotificationCenter() {
             justifyContent: 'space-between',
             alignItems: 'center',
           }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#ffffff' }}>
+            <div style={{ fontSize: 14, fontWeight: 400, color: '#ffffff' }}>
               Уведомления
               {unread > 0 && (
                 <span style={{
                   marginLeft: 8,
                   fontSize: 10,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   padding: '2px 7px',
                   borderRadius: 10,
                   background: 'rgba(248,113,113,0.2)',
@@ -207,7 +207,7 @@ export function NotificationCenter() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  fontWeight: 600,
+                  fontWeight: 400,
                 }}
               >
                 Прочитать все
@@ -280,7 +280,7 @@ export function NotificationCenter() {
                 border: 'none',
                 color: 'var(--gold)',
                 fontSize: 11,
-                fontWeight: 700,
+                fontWeight: 400,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase' as const,
                 cursor: 'pointer',

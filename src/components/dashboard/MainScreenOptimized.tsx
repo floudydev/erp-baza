@@ -133,7 +133,7 @@ export function MainScreenOptimized() {
           : 'bg-gradient-to-br from-blue-50 to-indigo-100 border-blue-200'
       )}>
         <h1 className={cn(
-          'text-3xl font-bold mb-2',
+          'text-3xl font-normal mb-2',
           isFeltStyle
             ? 'text-[var(--felt-text-primary)]'
             : 'text-transparent bg-clip-text text-gradient-to-r from-blue-600 to-purple-600'
@@ -202,7 +202,7 @@ function NavigationCard({
           : 'text-blue-600'
       )} />
       <h3 className={cn(
-        'font-semibold text-lg mb-2',
+        'font-normal text-lg mb-2',
         variant === 'felt'
           ? 'text-[var(--felt-text-primary)]'
           : 'text-gray-900'

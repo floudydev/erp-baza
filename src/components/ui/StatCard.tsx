@@ -67,7 +67,7 @@ export function StatCard({
   )
 
   const valueClasses = cn(
-    'font-semibold',
+    'font-normal',
     {
       'text-sm': size === 'sm',
       'text-base': size === 'md',
@@ -114,7 +114,7 @@ export function StatCard({
             <Icon size={14} />
             <span className="text-sm font-medium">{title}</span>
           </div>
-          <div className={cn('text-sm font-semibold', isFeltStyle && 'text-[var(--felt-text-primary)]')}>
+          <div className={cn('text-sm font-normal', isFeltStyle && 'text-[var(--felt-text-primary)]')}>
             {rows[0]?.value}
           </div>
         </div>
@@ -202,7 +202,7 @@ export function SidebarStatCard({
         <Icon size={12} />
         <span>{title}</span>
       </div>
-      <div className={cn('font-semibold text-sm', isFeltStyle && 'text-[var(--felt-text-primary)]')}>
+      <div className={cn('font-normal text-sm', isFeltStyle && 'text-[var(--felt-text-primary)]')}>
         {value}
       </div>
       <div className={cn('text-xs opacity-70', isFeltStyle && 'text-[var(--felt-text-muted)]')}>

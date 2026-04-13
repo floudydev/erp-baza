@@ -157,7 +157,7 @@ const FIELD =
 function FieldShell({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--hub-stat-label)]">{label}</p>
+      <p className="text-[11px] font-normal uppercase tracking-wider text-[color:var(--hub-stat-label)]">{label}</p>
       {children}
     </div>
   )
@@ -167,7 +167,7 @@ function SectionDivider({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-3 pt-1">
       <div className="h-px flex-1 bg-[var(--hub-tile-icon-bg)]" />
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--theme-accent-icon-dim)]">{label}</span>
+      <span className="text-[11px] font-normal uppercase tracking-wider text-[color:var(--theme-accent-icon-dim)]">{label}</span>
       <div className="h-px flex-1 bg-[var(--hub-tile-icon-bg)]" />
     </div>
   )
@@ -219,7 +219,7 @@ function ScriptEditor({
             type="button"
             onClick={() => updateLine(i, { speaker: line.speaker === 'manager' ? 'client' : 'manager' })}
             className={cn(
-              'mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold transition-colors',
+              'mt-1 flex size-8 shrink-0 items-center justify-center rounded-full border text-[11px] font-normal transition-colors',
               line.speaker === 'manager'
                 ? 'border-blue-500/40 bg-blue-500/15 text-blue-300 hover:bg-blue-500/25'
                 : 'border-[color:var(--hub-card-border)] bg-[var(--hub-action-hover)] text-[color:var(--theme-accent-link-dim)] hover:bg-[var(--nav-item-bg-active)]',
@@ -287,7 +287,7 @@ function SlidesEditor({
       {slides.map((slide, i) => (
         <div key={i} className="rounded-2xl border border-[color:var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_78%,transparent)] p-3 space-y-2">
           <div className="flex items-center gap-2">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-[11px] font-bold text-[color:var(--hub-badge-soon-fg)]">{i + 1}</span>
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-[11px] font-normal text-[color:var(--hub-badge-soon-fg)]">{i + 1}</span>
             <input
               value={slide.title}
               onChange={e => updateSlide(i, { title: e.target.value })}
@@ -361,10 +361,10 @@ export function LMSAdminDialog({ open, mode, item, onClose, onSave }: LMSAdminDi
           {/* Sticky header */}
           <div className="flex shrink-0 items-center justify-between border-b border-[color:var(--hub-tile-icon-border)] px-5 py-4">
             <div className="space-y-0.5">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[color:var(--hub-stat-label)]">
+              <p className="text-[11px] font-normal uppercase tracking-widest text-[color:var(--hub-stat-label)]">
                 База знаний
               </p>
-              <h2 className="text-lg font-semibold text-[color:var(--app-text)]">
+              <h2 className="text-lg font-normal text-[color:var(--app-text)]">
                 {mode === 'create' ? 'Новый материал' : 'Редактировать материал'}
               </h2>
             </div>
@@ -382,7 +382,7 @@ export function LMSAdminDialog({ open, mode, item, onClose, onSave }: LMSAdminDi
 
             {/* Content type selector */}
             <div className="space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--hub-stat-label)]">Тип материала</p>
+              <p className="text-[11px] font-normal uppercase tracking-wider text-[color:var(--hub-stat-label)]">Тип материала</p>
               <div className="flex flex-wrap gap-2">
                 {CONTENT_TYPES.map(ct => {
                   const active = form.type === ct.id
@@ -624,8 +624,8 @@ export function LMSAdminDialog({ open, mode, item, onClose, onSave }: LMSAdminDi
             {form.type === 'script' && (
               <div className="space-y-3">
                 <div className="flex items-center gap-3 text-[11px] text-[color:var(--workspace-text-muted)]">
-                  <span className="flex items-center gap-1.5"><span className="inline-flex size-5 items-center justify-center rounded-full bg-blue-500/15 text-[10px] font-bold text-blue-300">М</span>Менеджер</span>
-                  <span className="flex items-center gap-1.5"><span className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--nav-item-bg-active)] text-[10px] font-bold text-[color:var(--hub-badge-soon-fg)]">К</span>Клиент</span>
+                  <span className="flex items-center gap-1.5"><span className="inline-flex size-5 items-center justify-center rounded-full bg-blue-500/15 text-[10px] font-normal text-blue-300">М</span>Менеджер</span>
+                  <span className="flex items-center gap-1.5"><span className="inline-flex size-5 items-center justify-center rounded-full bg-[var(--nav-item-bg-active)] text-[10px] font-normal text-[color:var(--hub-badge-soon-fg)]">К</span>Клиент</span>
                   <span className="ml-auto">Нажмите М/К для смены роли</span>
                 </div>
                 <ScriptEditor lines={form.scriptLines} onChange={v => set('scriptLines', v)} />

@@ -1288,7 +1288,7 @@ export function LeadsSecretDistributionDialog({
                     <div className="secret-rule-line">
                       <Flame className="size-4 shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold mb-1">Горячие (score ≥ {HOT_MIN_SCORE})</p>
+                        <p className="font-normal mb-1">Горячие (score ≥ {HOT_MIN_SCORE})</p>
                         <p className="text-sm opacity-90">
                           Комиссия от $${HOT_BUDGET_USD.toLocaleString('ru-RU')}, 2ч+ без разбора, просрочка по задаче. Чем выше скор, тем приоритетнее лид.
                         </p>

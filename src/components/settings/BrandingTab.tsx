@@ -29,7 +29,7 @@ export function BrandingTab() {
     <div className="max-w-xl space-y-8">
       <div>
         <p className="mb-1 text-xs uppercase tracking-widest text-[color:var(--hub-stat-label)]">Оформление</p>
-        <h2 className="mb-2 text-xl font-bold text-[color:var(--app-text)]">Брендинг агентства</h2>
+        <h2 className="mb-2 text-xl font-normal text-[color:var(--app-text)]">Брендинг агентства</h2>
         <p className="text-sm text-[color:var(--hub-stat-label)]">
           Название и логотип подставляются в боковую панель CRM, на главный экран и в модули вроде подборок для клиентов.
         </p>
@@ -109,7 +109,7 @@ export function BrandingTab() {
       <button
         type="button"
         onClick={handleSave}
-        className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-500"
+        className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-normal text-white transition-colors hover:bg-emerald-500"
       >
         {saved ? (
           <>

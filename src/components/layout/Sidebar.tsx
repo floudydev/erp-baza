@@ -110,7 +110,7 @@ export function Sidebar({ useFeltStyle = false }: SidebarProps) {
             <TooltipTrigger asChild>
               <div
                 className={cn(
-                  'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold',
+                  'w-8 h-8 rounded-full flex items-center justify-center text-xs font-normal',
                   useFeltStyle
                     ? 'bg-[color-mix(in_srgb,var(--gold)_20%,transparent)] text-[color:var(--app-text)]'
                     : 'bg-slate-200 text-slate-700',

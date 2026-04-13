@@ -112,13 +112,13 @@ export default function LeadsGeneralReportPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="w-full space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Общий отчёт по лидам</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Общий отчёт по лидам</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">Состояние потока лидов, SLA и потери на этапах.</p>
           </div>
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-5">
               <select value={period} onChange={(e) => setPeriod(e.target.value as '7d' | '30d' | 'all')} className={FILTER_SELECT_CLASS}>
@@ -152,16 +152,16 @@ export default function LeadsGeneralReportPage() {
             </div>
           </section>
           <section className="grid grid-cols-2 gap-2 md:grid-cols-5">
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Лидов</p><p className="text-xl font-bold text-[color:var(--theme-accent-heading)]">{kpi.total}</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Новые</p><p className="text-xl font-bold text-blue-300">{kpi.newLeads}</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Без назначения</p><p className="text-xl font-bold text-amber-300">{kpi.unassigned}</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">SLA нарушения</p><p className="text-xl font-bold text-red-300">{kpi.slaBreaches}</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Конверсия</p><p className="text-xl font-bold text-emerald-300">{kpi.conversion}%</p></div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Лидов</p><p className="text-xl font-normal text-[color:var(--theme-accent-heading)]">{kpi.total}</p></div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Новые</p><p className="text-xl font-normal text-blue-300">{kpi.newLeads}</p></div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Без назначения</p><p className="text-xl font-normal text-amber-300">{kpi.unassigned}</p></div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">SLA нарушения</p><p className="text-xl font-normal text-red-300">{kpi.slaBreaches}</p></div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Конверсия</p><p className="text-xl font-normal text-emerald-300">{kpi.conversion}%</p></div>
           </section>
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Таблица лидов</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Таблица лидов</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] border-collapse text-sm">
@@ -198,12 +198,12 @@ export default function LeadsGeneralReportPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-300" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Проблемные лиды</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Проблемные лиды</h2>
               </div>
               <div className="space-y-2">
                 {problematicLeads.map((lead) => (
                   <div key={lead.id} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
-                    <p className="text-sm font-semibold text-[color:var(--workspace-text)]">{lead.name ?? lead.id}</p>
+                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{lead.name ?? lead.id}</p>
                     <p className="mt-1 text-xs text-[color:var(--workspace-text-muted)]">
                       {lead.managerId == null ? 'Без назначения' : lead.taskOverdue ? 'Нарушен SLA' : 'Риск потери'}
                     </p>
@@ -215,7 +215,7 @@ export default function LeadsGeneralReportPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <Users className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Динамика потока</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Динамика потока</h2>
               </div>
               <div className="space-y-2">
                 {dynamics.map((row) => (

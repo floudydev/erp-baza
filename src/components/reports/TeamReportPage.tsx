@@ -34,7 +34,7 @@ export default function TeamReportPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="w-full space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Отчёт по команде</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Отчёт по команде</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Разрезы периода и офиса, карточная витрина KPI и агрегирующая таблица (шаблон под выгрузку и API).
             </p>
@@ -43,11 +43,11 @@ export default function TeamReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Разрез отчёта</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Разрез отчёта</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <label className="flex flex-col gap-1 text-xs text-[color:var(--app-text-muted)]">
-                <span className="font-semibold text-[color:var(--workspace-text)]">Период</span>
+                <span className="font-normal text-[color:var(--workspace-text)]">Период</span>
                 <select value={period} onChange={(e) => setPeriod(e.target.value as typeof period)} className={SELECT_CLASS}>
                   <option value="month">Месяц</option>
                   <option value="quarter">Квартал</option>
@@ -55,7 +55,7 @@ export default function TeamReportPage() {
                 </select>
               </label>
               <label className="flex flex-col gap-1 text-xs text-[color:var(--app-text-muted)]">
-                <span className="font-semibold text-[color:var(--workspace-text)]">Офис / направление</span>
+                <span className="font-normal text-[color:var(--workspace-text)]">Офис / направление</span>
                 <select
                   value={branchFilter}
                   onChange={(e) => setBranchFilter(e.target.value as typeof branchFilter)}
@@ -75,7 +75,7 @@ export default function TeamReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Сводная таблица</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Сводная таблица</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-sm">
@@ -109,7 +109,7 @@ export default function TeamReportPage() {
 
           <section className="overflow-hidden rounded-lg border border-[var(--hub-card-border)] bg-[var(--app-bg)]">
             <div className="border-b border-[var(--hub-card-border)] px-4 py-2">
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">KPI по сотрудникам</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">KPI по сотрудникам</h2>
             </div>
             <TeamKpiPage embedded />
           </section>

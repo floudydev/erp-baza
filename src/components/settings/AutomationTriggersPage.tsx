@@ -58,7 +58,7 @@ export default function AutomationTriggersPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Автозадачи и триггеры</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Автозадачи и триггеры</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Правила запуска: модуль, действие, SLA и срабатывания за неделю.
             </p>
@@ -67,7 +67,7 @@ export default function AutomationTriggersPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -96,26 +96,26 @@ export default function AutomationTriggersPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-4">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В выборке</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.total}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Активных</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.active}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.active}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Срабатываний 7д</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.fires}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.fires}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ошибок 7д</p>
-              <p className={kpi.errors > 0 ? 'text-xl font-bold text-amber-300' : 'text-xl font-bold text-[color:var(--workspace-text)]'}>{kpi.errors}</p>
+              <p className={kpi.errors > 0 ? 'text-xl font-normal text-amber-300' : 'text-xl font-normal text-[color:var(--workspace-text)]'}>{kpi.errors}</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Zap className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Реестр триггеров</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Реестр триггеров</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] border-collapse text-sm">
@@ -158,7 +158,7 @@ export default function AutomationTriggersPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Ошибки и ретраи</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Ошибки и ретраи</h2>
               </div>
               <ul className="space-y-2">
                 {TRIGGERS.filter((t) => t.errors7d > 0).map((t) => (
@@ -177,7 +177,7 @@ export default function AutomationTriggersPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <Zap className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Высокая частота</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Высокая частота</h2>
               </div>
               <ul className="space-y-2">
                 {noisy.map((t) => (

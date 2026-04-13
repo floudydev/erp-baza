@@ -48,11 +48,11 @@ export function LawyerDashboard() {
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <div style={{ fontSize: 14, color: C.white, fontWeight: 600 }}>{task.deal}</div>
+                  <div style={{ fontSize: 14, color: C.white, fontWeight: 400 }}>{task.deal}</div>
                   <div style={{ fontSize: 12, color: C.whiteLow, marginTop: 2 }}>{task.task}</div>
                 </div>
                 <div style={{ textAlign: 'right' as const }}>
-                  <div style={{ fontSize: 11, color: C.red, fontWeight: 700 }}>
+                  <div style={{ fontSize: 11, color: C.red, fontWeight: 400 }}>
                     <Clock size={11} style={{ display: 'inline', marginRight: 3 }} />
                     {task.hours} ч. прошло
                   </div>
@@ -67,7 +67,7 @@ export function LawyerDashboard() {
                   borderRadius: 6,
                   color: C.gold,
                   fontSize: 11,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   cursor: 'pointer',
                   letterSpacing: '0.06em',
                 }}>
@@ -135,7 +135,7 @@ export function LawyerDashboard() {
               }}>
                 <div style={{ fontSize: 12, color: C.whiteMid }}>{rule.task}</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: C.white }}>≤ {rule.sla}</span>
+                  <span style={{ fontSize: 12, fontWeight: 400, color: C.white }}>≤ {rule.sla}</span>
                   {rule.status === 'ok'
                     ? <CheckCircle size={14} color={C.green} />
                     : <AlertTriangle size={14} color={C.orange} />

@@ -49,7 +49,7 @@ export function SlaTimer({ createdAt, compact = false }: SlaTimerProps) {
         alignItems: 'center',
         gap: 3,
         fontSize: 10,
-        fontWeight: 700,
+        fontWeight: 400,
         color,
         letterSpacing: '0.05em',
       }}>
@@ -69,7 +69,7 @@ export function SlaTimer({ createdAt, compact = false }: SlaTimerProps) {
       background: `${color}18`,
       border: `1px solid ${color}44`,
       fontSize: 10,
-      fontWeight: 700,
+      fontWeight: 400,
       color,
       letterSpacing: '0.06em',
       animation: mins >= 5 && mins < 15 ? 'sla-pulse 1.5s infinite' : undefined,

@@ -77,7 +77,7 @@ export function DealsReportPage() {
   return (
     <DashboardShell>
       <div style={{ padding: '24px 28px 40px', width: '100%', maxWidth: 'none', minHeight: 'calc(100vh - 84px)' }}>
-        <div style={{ fontSize: 26, fontWeight: 700, color: C.white, marginBottom: 4 }}>Отчёт по сделкам</div>
+        <div style={{ fontSize: 26, fontWeight: 400, color: C.white, marginBottom: 4 }}>Отчёт по сделкам</div>
         <div style={{ fontSize: 13, color: C.whiteLow, marginBottom: 20 }}>Сводка, фильтры и комиссии по выборке</div>
 
         <div
@@ -137,7 +137,7 @@ export function DealsReportPage() {
               <div
                 style={{
                   fontSize: 10,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase' as const,
                   color: C.whiteLow,
@@ -146,7 +146,7 @@ export function DealsReportPage() {
               >
                 {kpi.label}
               </div>
-              <div style={{ fontSize: 28, fontWeight: 700, color: kpi.color || C.white }}>{kpi.value}</div>
+              <div style={{ fontSize: 28, fontWeight: 400, color: kpi.color || C.white }}>{kpi.value}</div>
             </div>
           ))}
         </div>
@@ -167,7 +167,7 @@ export function DealsReportPage() {
                 key={h}
                 style={{
                   fontSize: 10,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase' as const,
                   color: C.whiteLow,
@@ -200,8 +200,8 @@ export function DealsReportPage() {
               </div>
               <div style={{ fontSize: 12, color: C.whiteMid }}>{STAGE_LABELS[deal.stage]}</div>
               <div style={{ fontSize: 12, color: C.whiteMid }}>{TYPE_LABEL[deal.type]}</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: C.white }}>{formatUsdMillions(deal.price, 1)}</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: C.gold }}>{formatUsdThousands(deal.commission)}</div>
+              <div style={{ fontSize: 13, fontWeight: 400, color: C.white }}>{formatUsdMillions(deal.price, 1)}</div>
+              <div style={{ fontSize: 13, fontWeight: 400, color: C.gold }}>{formatUsdThousands(deal.commission)}</div>
             </div>
           ))}
           </div>
@@ -216,7 +216,7 @@ export function DealsReportPage() {
             <div
               style={{
                 fontSize: 11,
-                fontWeight: 700,
+                fontWeight: 400,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase' as const,
                 color: '#fbbf24',

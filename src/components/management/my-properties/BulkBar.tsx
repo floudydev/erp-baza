@@ -20,7 +20,7 @@ export function BulkBar({ selectedCount, onApply, onDeleteSelected }: BulkBarPro
 
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[color:var(--hub-card-border)] bg-[var(--green-deep)] px-4 py-2.5 text-sm shadow-[inset_0_0_0_1px_rgba(201,168,76,0.06)]">
-      <p className="font-semibold text-[color:var(--workspace-text)] min-w-0">
+      <p className="font-normal text-[color:var(--workspace-text)] min-w-0">
         Выбрано: {selectedCount} {selectedCount === 1 ? 'объект' : selectedCount < 5 ? 'объекта' : 'объектов'}
       </p>
 

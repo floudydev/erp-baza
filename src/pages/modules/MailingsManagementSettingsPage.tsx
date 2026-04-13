@@ -46,7 +46,7 @@ export default function MailingsManagementSettingsPage() {
             </Link>
           </Button>
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--app-text)]">Рассылки</h1>
+            <h1 className="text-2xl font-normal tracking-tight text-[color:var(--app-text)]">Рассылки</h1>
             <p className="text-[color:var(--app-text-muted)]">
               {country?.name ? `${country.name} · ` : ''}
               {city.name} — аудитория и каналы доставки

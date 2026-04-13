@@ -89,9 +89,9 @@ function SelectionSendPreview({
         {logoDataUrl ? (
           <img src={logoDataUrl} alt="" className="max-h-14 max-w-[200px] object-contain object-left" />
         ) : (
-          <div className="text-xs font-bold uppercase tracking-widest text-[color:var(--hub-desc)]">Логотип агентства</div>
+          <div className="text-xs font-normal uppercase tracking-widest text-[color:var(--hub-desc)]">Логотип агентства</div>
         )}
-        <h2 className="mt-4 text-lg font-bold text-[color:var(--app-text)]">{title || 'Подборка объектов'}</h2>
+        <h2 className="mt-4 text-lg font-normal text-[color:var(--app-text)]">{title || 'Подборка объектов'}</h2>
         <p className="mt-1 text-sm text-[color:var(--hub-body)]">Для: {recipientLabel || '— выберите получателей из лидов'}</p>
       </div>
 
@@ -113,7 +113,7 @@ function SelectionSendPreview({
       </div>
 
       <div className="border-t border-[color:var(--divider-subtle)] bg-[var(--green-deep)] px-6 py-4 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--hub-desc)]">
+        <p className="text-xs font-normal uppercase tracking-[0.2em] text-[color:var(--hub-desc)]">
           {agencyName || 'Название агентства'}
         </p>
         <p className="mt-1 text-[11px] text-[color:var(--app-text-subtle)]">Подборка сформирована в системе агентства</p>
@@ -135,12 +135,12 @@ function PrimaryLotPreview({ complex, lot, index }: { complex: PrimaryComplex; l
   return (
     <article className="space-y-3">
       <div className="flex items-start gap-3">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-xs font-bold text-[color:var(--gold)]">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--hub-tile-icon-bg)] text-xs font-normal text-[color:var(--gold)]">
           {index}
         </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--gold)]">Новостройка</p>
-          <h3 className="text-base font-bold text-[color:var(--app-text)]">{complex.name}</h3>
+          <p className="text-xs font-normal uppercase tracking-wide text-[color:var(--gold)]">Новостройка</p>
+          <h3 className="text-base font-normal text-[color:var(--app-text)]">{complex.name}</h3>
           <p className="text-sm text-[color:var(--hub-body)]">{lot.label}</p>
         </div>
       </div>
@@ -165,16 +165,16 @@ function SecondaryLotPreview({ lot, index }: { lot: SecondaryLot; index: number 
     <article className="space-y-3">
       <div className="flex items-start gap-3">
         <span
-          className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-normal"
           style={{ background: 'rgba(96,165,250,0.15)', color: MARKET_COLORS.secondary }}
         >
           {index}
         </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: MARKET_COLORS.secondary }}>
+          <p className="text-xs font-normal uppercase tracking-wide" style={{ color: MARKET_COLORS.secondary }}>
             Вторичка
           </p>
-          <h3 className="text-base font-bold text-[color:var(--app-text)]">{lot.address}</h3>
+          <h3 className="text-base font-normal text-[color:var(--app-text)]">{lot.address}</h3>
         </div>
       </div>
       <div className="overflow-hidden rounded-lg border border-[color:var(--green-border)] bg-[var(--green-card)]">
@@ -323,7 +323,7 @@ export function SelectionsNewPage() {
       >
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[color:var(--divider-subtle)] pb-6">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-[color:var(--app-text)]">
+            <h1 className="text-2xl font-normal tracking-tight text-[color:var(--app-text)]">
               {market === 'newbuild' ? 'Подборка · новостройки' : 'Подборка · вторичка'}
             </h1>
             <p className="mt-1 max-w-xl text-sm text-[color:var(--hub-body)]">
@@ -332,13 +332,13 @@ export function SelectionsNewPage() {
                 : 'Только объекты вторичного рынка. Получатели — из лидов в системе. В письме фото, описание и параметры; логотип и название агентства — из настроек бренда.'}
             </p>
           </div>
-          {sentOk && <span className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Сохранено, переход к списку…</span>}
+          {sentOk && <span className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Сохранено, переход к списку…</span>}
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1fr_min(440px,42vw)]">
           <div className="space-y-8">
             <section className="rounded-xl border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-5 shadow-[inset_0_0_0_1px_var(--hub-card-border)]">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[color:var(--hub-desc)]">
+              <label className="block text-xs font-normal uppercase tracking-wider text-[color:var(--hub-desc)]">
                 Название подборки
               </label>
               <input
@@ -352,7 +352,7 @@ export function SelectionsNewPage() {
             <section className="rounded-xl border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-5 shadow-[inset_0_0_0_1px_var(--hub-card-border)]">
               <div className="flex items-center gap-2 text-[color:var(--theme-accent-heading)]">
                 <Users className="size-5" />
-                <h2 className="text-sm font-bold uppercase tracking-wide">Получатели из лидов</h2>
+                <h2 className="text-sm font-normal uppercase tracking-wide">Получатели из лидов</h2>
               </div>
               <p className="mt-1 text-xs text-[color:var(--hub-body)]">
                 Отправка только тем, кто занесён в воронку (исключены стадии отказа).
@@ -391,7 +391,7 @@ export function SelectionsNewPage() {
             <section className="rounded-xl border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-5 shadow-[inset_0_0_0_1px_var(--hub-card-border)]">
               <div className="flex items-center gap-2 text-[color:var(--theme-accent-heading)]">
                 <Building2 className="size-5" />
-                <h2 className="text-sm font-bold uppercase tracking-wide">Первичка: ЖК и лоты</h2>
+                <h2 className="text-sm font-normal uppercase tracking-wide">Первичка: ЖК и лоты</h2>
               </div>
               <select
                 value={complexId}
@@ -418,7 +418,7 @@ export function SelectionsNewPage() {
                     >
                       <img src={lot.imageUrl} alt="" className="aspect-video w-full object-cover opacity-90" />
                       <div className="p-3">
-                        <p className="text-sm font-semibold text-[color:var(--app-text)]">{lot.label}</p>
+                        <p className="text-sm font-normal text-[color:var(--app-text)]">{lot.label}</p>
                         <p className="text-xs text-[color:var(--hub-body)]">
                           {lot.rooms}к · {lot.area} м² · {formatPriceUsd(lot.price)}
                         </p>
@@ -426,7 +426,7 @@ export function SelectionsNewPage() {
                           type="button"
                           disabled={inBasket}
                           onClick={() => addPrimaryLot(lot)}
-                          className="mt-2 w-full rounded-md border border-[color:var(--hub-tile-icon-border)] py-1.5 text-xs font-bold uppercase tracking-wide text-[color:var(--theme-accent-heading)] transition-colors hover:bg-[var(--nav-item-bg-active)] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="mt-2 w-full rounded-md border border-[color:var(--hub-tile-icon-border)] py-1.5 text-xs font-normal uppercase tracking-wide text-[color:var(--theme-accent-heading)] transition-colors hover:bg-[var(--nav-item-bg-active)] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           {inBasket ? 'В подборке' : 'Добавить'}
                         </button>
@@ -442,7 +442,7 @@ export function SelectionsNewPage() {
             <section className="rounded-xl border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-5 shadow-[inset_0_0_0_1px_var(--hub-card-border)]">
               <div className="flex items-center gap-2" style={{ color: MARKET_COLORS.secondary }}>
                 <Home className="size-5" />
-                <h2 className="text-sm font-bold uppercase tracking-wide">Вторичка: квартиры</h2>
+                <h2 className="text-sm font-normal uppercase tracking-wide">Вторичка: квартиры</h2>
               </div>
               <input
                 value={secQuery}
@@ -461,7 +461,7 @@ export function SelectionsNewPage() {
                     >
                       <img src={lot.imageUrl} alt="" className="size-20 shrink-0 rounded-md object-cover" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-[color:var(--app-text)]">{lot.address}</p>
+                        <p className="text-sm font-normal text-[color:var(--app-text)]">{lot.address}</p>
                         <p className="text-xs text-[color:var(--hub-body)]">
                           {lot.rooms}к · {lot.area} м² · {lot.floor}
                         </p>
@@ -470,7 +470,7 @@ export function SelectionsNewPage() {
                           type="button"
                           disabled={inBasket}
                           onClick={() => addSecondaryLot(lot)}
-                          className="mt-2 rounded-md border border-sky-500/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-sky-300 hover:bg-sky-500/10 disabled:opacity-40"
+                          className="mt-2 rounded-md border border-sky-500/40 px-3 py-1 text-[11px] font-normal uppercase tracking-wide text-sky-300 hover:bg-sky-500/10 disabled:opacity-40"
                         >
                           {inBasket ? 'В подборке' : 'Добавить'}
                         </button>
@@ -483,7 +483,7 @@ export function SelectionsNewPage() {
             ) : null}
 
             <section className="rounded-xl border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-5 shadow-[inset_0_0_0_1px_var(--hub-card-border)]">
-              <h2 className="text-sm font-bold uppercase tracking-wide text-[color:var(--app-text)]">Порядок в подборке ({basket.length})</h2>
+              <h2 className="text-sm font-normal uppercase tracking-wide text-[color:var(--app-text)]">Порядок в подборке ({basket.length})</h2>
               <p className="text-xs text-[color:var(--app-text-muted)]">В превью и отправке лоты идут сверху вниз; между ними — разделительная линия.</p>
               {basket.length === 0 ? (
                 <p className="mt-4 text-sm text-[color:var(--app-text-muted)]">Пока пусто</p>
@@ -540,7 +540,7 @@ export function SelectionsNewPage() {
           </div>
 
           <div className="lg:sticky lg:top-4 lg:self-start">
-            <p className="mb-2 text-center text-[10px] font-bold uppercase tracking-widest text-[color:var(--hub-desc)]">
+            <p className="mb-2 text-center text-[10px] font-normal uppercase tracking-widest text-[color:var(--hub-desc)]">
               Предпросмотр письма
             </p>
             <SelectionSendPreview

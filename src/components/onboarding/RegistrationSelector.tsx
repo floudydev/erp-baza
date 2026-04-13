@@ -57,7 +57,7 @@ export function RegistrationSelector() {
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
         <div className="w-full max-w-3xl">
           <div className="text-center mb-10">
-            <h1 className="text-3xl font-bold text-gray-900 mb-3">Кто вы?</h1>
+            <h1 className="text-3xl font-normal text-gray-900 mb-3">Кто вы?</h1>
             <p className="text-gray-500">
               Выберите тип аккаунта — мы настроим платформу под ваши задачи
             </p>
@@ -74,7 +74,7 @@ export function RegistrationSelector() {
                   className={`relative bg-white rounded-2xl border-2 ${type.border} p-6 flex flex-col text-left transition-all duration-200 hover:shadow-md group`}
                 >
                   {type.badge && (
-                    <span className={`absolute top-3 right-3 px-2 py-0.5 text-xs font-semibold rounded-full ${type.badgeColor}`}>
+                    <span className={`absolute top-3 right-3 px-2 py-0.5 text-xs font-normal rounded-full ${type.badgeColor}`}>
                       {type.badge}
                     </span>
                   )}
@@ -83,7 +83,7 @@ export function RegistrationSelector() {
                     <Icon className={`size-6 ${type.iconColor}`} />
                   </div>
 
-                  <h3 className="font-bold text-gray-900 mb-2">{type.title}</h3>
+                  <h3 className="font-normal text-gray-900 mb-2">{type.title}</h3>
                   <p className="text-gray-500 text-sm leading-relaxed flex-1">{type.description}</p>
 
                   <div className="mt-4 flex items-center gap-1 text-green-600 text-sm font-medium group-hover:gap-2 transition-all">

@@ -28,13 +28,13 @@ export function ParticipantCell({ partner }: ParticipantCellProps) {
             </div>
             <div className="min-w-0 flex-1">
                 <div className="flex items-center">
-                    <p className="truncate text-[0.9375rem] font-semibold leading-snug text-[color:var(--app-text)]">
+                    <p className="truncate text-[0.9375rem] font-normal leading-snug text-[color:var(--app-text)]">
                         {partner.name}
                     </p>
                 </div>
                 <div className="flex items-center gap-1.5 text-[0.8125rem] leading-snug">
                     {partner.isOnline ? (
-                        <span className="font-semibold uppercase tracking-wide text-emerald-700">
+                        <span className="font-normal uppercase tracking-wide text-emerald-700">
                             Онлайн
                         </span>
                     ) : (

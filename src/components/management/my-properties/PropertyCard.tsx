@@ -31,14 +31,14 @@ export function PropertyCard({ property, readOnly, onEdit, onDelete }: PropertyC
       {/* Content */}
       <div className="flex flex-1 flex-col gap-2 p-3">
         <div>
-          <p className="line-clamp-2 text-sm font-semibold leading-snug text-[color:var(--workspace-text)]">{property.title}</p>
+          <p className="line-clamp-2 text-sm font-normal leading-snug text-[color:var(--workspace-text)]">{property.title}</p>
           <span className="mt-0.5 text-xs font-medium text-[color:var(--theme-accent-heading)]">{property.type}</span>
         </div>
 
         <p className="text-xs text-[color:var(--hub-stat-label)] line-clamp-1">{property.city}, {property.street}</p>
 
         <div className="mt-auto">
-          <p className="text-base font-bold text-[color:var(--workspace-text)]">{priceLabel}</p>
+          <p className="text-base font-normal text-[color:var(--workspace-text)]">{priceLabel}</p>
           <p className="text-xs text-[color:var(--hub-stat-label)]">{pricePerM2Label}</p>
         </div>
 
@@ -46,7 +46,7 @@ export function PropertyCard({ property, readOnly, onEdit, onDelete }: PropertyC
           <div className="flex items-center gap-1 border-t border-[var(--green-border)] pt-2">
             <button
               onClick={onEdit}
-              className="flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold text-[color:var(--theme-accent-heading)] transition-colors hover:bg-[var(--nav-item-bg-active)]"
+              className="flex items-center gap-1 rounded px-2 py-1 text-xs font-normal text-[color:var(--theme-accent-heading)] transition-colors hover:bg-[var(--nav-item-bg-active)]"
             >
               <Pencil className="size-3" />
               Изменить

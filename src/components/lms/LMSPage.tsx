@@ -97,7 +97,7 @@ function ItemCard({
       >
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-[color:var(--app-text)] leading-snug">{item.title}</p>
+            <p className="font-normal text-[color:var(--app-text)] leading-snug">{item.title}</p>
             <p className="mt-1 text-sm text-[color:var(--hub-desc)] line-clamp-2">{item.description}</p>
           </div>
           <ChevronRight className="size-4 shrink-0 text-[color:var(--theme-accent-icon-dim)] transition-transform group-hover/card:translate-x-0.5 group-hover/card:text-[color:var(--theme-accent-link-dim)] mt-1" />
@@ -154,7 +154,7 @@ function ItemCard({
 function renderInline(text: string): React.ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/)
   return parts.map((p, i) => {
-    if (p.startsWith('**') && p.endsWith('**')) return <strong key={i} className="font-semibold text-[color:var(--gold-light)]">{p.slice(2, -2)}</strong>
+    if (p.startsWith('**') && p.endsWith('**')) return <strong key={i} className="font-normal text-[color:var(--gold-light)]">{p.slice(2, -2)}</strong>
     if (p.startsWith('`') && p.endsWith('`')) return <code key={i} className="rounded bg-[var(--hub-tile-icon-bg)] px-1 py-0.5 font-mono text-xs text-[color:var(--gold-light)]">{p.slice(1, -1)}</code>
     return p
   })
@@ -177,8 +177,8 @@ function ArticleViewer({ body }: { body: string }) {
   return (
     <div className="space-y-3 text-sm leading-relaxed text-[color:var(--app-text-muted)]">
       {body.split('\n').map((line, i) => {
-        if (line.startsWith('## ')) return <h2 key={i} className="text-base font-bold text-[color:var(--app-text)] mt-5 mb-2">{line.slice(3)}</h2>
-        if (line.startsWith('### ')) return <h3 key={i} className="text-sm font-bold text-[color:var(--gold-light)] mt-4 mb-1">{line.slice(4)}</h3>
+        if (line.startsWith('## ')) return <h2 key={i} className="text-base font-normal text-[color:var(--app-text)] mt-5 mb-2">{line.slice(3)}</h2>
+        if (line.startsWith('### ')) return <h3 key={i} className="text-sm font-normal text-[color:var(--gold-light)] mt-4 mb-1">{line.slice(4)}</h3>
         if (line.startsWith('- ')) return <li key={i} className="ml-4 list-disc">{renderInline(line.slice(2))}</li>
         if (line.startsWith('```')) return null
         if (/^\d+\./.test(line)) return <li key={i} className="ml-4 list-decimal">{renderInline(line.replace(/^\d+\.\s/, ''))}</li>
@@ -199,7 +199,7 @@ function ScriptViewer({ lines }: { lines: Array<{ speaker: 'manager' | 'client';
         const isManager = line.speaker === 'manager'
         return (
           <div key={i} className={cn('flex gap-3', isManager ? 'flex-row-reverse' : 'flex-row')}>
-            <div className={cn('flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold', isManager ? 'bg-[rgba(126,200,227,0.2)] text-[#7ec8e3]' : 'bg-[var(--hub-tile-icon-bg)] text-[color:var(--hub-badge-soon-fg)]')}>
+            <div className={cn('flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-normal', isManager ? 'bg-[rgba(126,200,227,0.2)] text-[#7ec8e3]' : 'bg-[var(--hub-tile-icon-bg)] text-[color:var(--hub-badge-soon-fg)]')}>
               {isManager ? 'М' : 'К'}
             </div>
             <div className={cn('max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed', isManager ? 'rounded-tr-sm bg-[rgba(126,200,227,0.15)] text-[#c8e8f5] border border-[rgba(126,200,227,0.25)]' : 'rounded-tl-sm bg-[rgba(255,255,255,0.05)] text-[color:var(--app-text-muted)] border border-[color:var(--hub-tile-icon-border)]')}>
@@ -209,8 +209,8 @@ function ScriptViewer({ lines }: { lines: Array<{ speaker: 'manager' | 'client';
         )
       })}
       <div className="mt-4 flex items-center gap-4 rounded-xl border border-[color:var(--hub-tile-icon-border)] bg-[rgba(255,255,255,0.03)] px-4 py-3 text-xs text-[color:var(--hub-desc)]">
-        <div className="flex items-center gap-1.5"><span className="inline-flex size-5 rounded-full bg-[rgba(126,200,227,0.2)] text-[#7ec8e3] font-bold text-[10px] items-center justify-center">М</span>Менеджер</div>
-        <div className="flex items-center gap-1.5"><span className="inline-flex size-5 rounded-full bg-[var(--hub-tile-icon-bg)] text-[color:var(--hub-badge-soon-fg)] font-bold text-[10px] items-center justify-center">К</span>Клиент</div>
+        <div className="flex items-center gap-1.5"><span className="inline-flex size-5 rounded-full bg-[rgba(126,200,227,0.2)] text-[#7ec8e3] font-normal text-[10px] items-center justify-center">М</span>Менеджер</div>
+        <div className="flex items-center gap-1.5"><span className="inline-flex size-5 rounded-full bg-[var(--hub-tile-icon-bg)] text-[color:var(--hub-badge-soon-fg)] font-normal text-[10px] items-center justify-center">К</span>Клиент</div>
       </div>
     </div>
   )
@@ -227,8 +227,8 @@ function PresentationViewer({ slides }: { slides: Array<{ title: string; body: s
     <div className="space-y-4">
       <div className="relative min-h-[260px] rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 p-8 text-white flex flex-col justify-between">
         <div className="space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">{current + 1} / {total}</p>
-          <h2 className="text-xl font-bold leading-snug">{slide.title}</h2>
+          <p className="text-xs font-normal uppercase tracking-widest text-slate-400">{current + 1} / {total}</p>
+          <h2 className="text-xl font-normal leading-snug">{slide.title}</h2>
           <div className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">{slide.body}</div>
         </div>
       </div>
@@ -246,9 +246,9 @@ function PresentationViewer({ slides }: { slides: Array<{ title: string; body: s
       <div className="rounded-xl border border-[color:var(--hub-card-border)] divide-y divide-[color:var(--hub-card-border)] overflow-hidden">
         {slides.map((s, i) => (
           <button key={i} onClick={() => setCurrent(i)}
-            className={cn('flex items-center gap-3 w-full px-4 py-2.5 text-left text-sm transition-colors hover:bg-[var(--hub-action-hover)]', i === current ? 'bg-[var(--nav-item-bg-active)] font-semibold text-[color:var(--app-text)]' : 'text-[color:var(--hub-desc)]')}
+            className={cn('flex items-center gap-3 w-full px-4 py-2.5 text-left text-sm transition-colors hover:bg-[var(--hub-action-hover)]', i === current ? 'bg-[var(--nav-item-bg-active)] font-normal text-[color:var(--app-text)]' : 'text-[color:var(--hub-desc)]')}
           >
-            <span className={cn('inline-flex size-5 shrink-0 rounded-full text-[10px] font-bold items-center justify-center', i === current ? 'bg-[var(--gold-light)] text-[#0a2619]' : 'bg-[var(--hub-tile-icon-bg)] text-[color:var(--hub-desc)]')}>{i + 1}</span>
+            <span className={cn('inline-flex size-5 shrink-0 rounded-full text-[10px] font-normal items-center justify-center', i === current ? 'bg-[var(--gold-light)] text-[#0a2619]' : 'bg-[var(--hub-tile-icon-bg)] text-[color:var(--hub-desc)]')}>{i + 1}</span>
             {s.title}
           </button>
         ))}
@@ -291,7 +291,7 @@ function QuizViewer({ questions }: { questions: Array<{ question: string; option
     return (
       <div className="space-y-6">
         <div className={cn('rounded-2xl border p-6 text-center', score === questions.length ? 'border-[rgba(111,207,151,0.4)] bg-[rgba(111,207,151,0.08)]' : score >= questions.length / 2 ? 'border-[rgba(244,185,106,0.4)] bg-[rgba(244,185,106,0.08)]' : 'border-[rgba(252,129,129,0.4)] bg-[rgba(252,129,129,0.08)]')}>
-          <p className="text-3xl font-bold text-[color:var(--app-text)]">{score} / {questions.length}</p>
+          <p className="text-3xl font-normal text-[color:var(--app-text)]">{score} / {questions.length}</p>
           <p className={cn('mt-1 text-sm font-medium', score === questions.length ? 'text-[#6fcf97]' : score >= questions.length / 2 ? 'text-[#f4b96a]' : 'text-[#fc8181]')}>
             {score === questions.length ? 'Отлично! Все правильно.' : score >= questions.length / 2 ? 'Хороший результат.' : 'Повторите материал.'}
           </p>
@@ -325,8 +325,8 @@ function QuizViewer({ questions }: { questions: Array<{ question: string; option
     <div className="space-y-6">
       {questions.map((q, qi) => (
         <div key={qi} className="rounded-xl border border-[color:var(--hub-card-border)] bg-[rgba(255,255,255,0.02)] p-4 space-y-3">
-          <p className="text-sm font-semibold text-[color:var(--app-text)]">
-            <span className="mr-2 inline-flex size-5 items-center justify-center rounded-full bg-[var(--nav-item-bg-active)] text-xs font-bold text-[color:var(--theme-accent-link-dim)]">{qi + 1}</span>
+          <p className="text-sm font-normal text-[color:var(--app-text)]">
+            <span className="mr-2 inline-flex size-5 items-center justify-center rounded-full bg-[var(--nav-item-bg-active)] text-xs font-normal text-[color:var(--theme-accent-link-dim)]">{qi + 1}</span>
             {q.question}
           </p>
           <div className="space-y-2">
@@ -378,7 +378,7 @@ function ItemDetail({ item, onBack }: { item: LMSItem; onBack: () => void }) {
               </span>
             )}
           </div>
-          <h1 className="text-2xl font-bold text-[color:var(--app-text)]">{item.title}</h1>
+          <h1 className="text-2xl font-normal text-[color:var(--app-text)]">{item.title}</h1>
           <p className="text-sm text-[color:var(--hub-desc)]">{item.description}</p>
         </div>
 
@@ -427,15 +427,15 @@ function CoursesTab() {
       <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
         <div className="rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Доступно курсов</p>
-          <p className="text-xl font-bold text-[color:var(--gold)]">{courseKpi.courses}</p>
+          <p className="text-xl font-normal text-[color:var(--gold)]">{courseKpi.courses}</p>
         </div>
         <div className="rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Уроков всего</p>
-          <p className="text-xl font-bold text-emerald-300">{courseKpi.lessons}</p>
+          <p className="text-xl font-normal text-emerald-300">{courseKpi.lessons}</p>
         </div>
         <div className="rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3 md:col-span-1 col-span-2">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Курсов 5+ уроков</p>
-          <p className="text-xl font-bold text-sky-300">{courseKpi.heavy}</p>
+          <p className="text-xl font-normal text-sky-300">{courseKpi.heavy}</p>
         </div>
       </div>
 
@@ -448,12 +448,12 @@ function CoursesTab() {
         >
           <div className="text-3xl mb-3">{course.emoji}</div>
           <div className="space-y-2">
-            <p className="font-semibold text-[color:var(--theme-accent-heading)] leading-snug">{course.title}</p>
+            <p className="font-normal text-[color:var(--theme-accent-heading)] leading-snug">{course.title}</p>
             <p className="text-sm text-[color:var(--workspace-text-muted)]">{course.description}</p>
           </div>
           <div className="mt-4 flex items-center justify-between">
             <span className="text-xs text-[color:var(--theme-accent-icon-dim)]">{course.lessons.length} уроков</span>
-            <span className="text-xs font-semibold text-[color:var(--hub-badge-soon-fg)] flex items-center gap-1">
+            <span className="text-xs font-normal text-[color:var(--hub-badge-soon-fg)] flex items-center gap-1">
               Начать <ChevronRight className="size-3" />
             </span>
           </div>
@@ -587,7 +587,7 @@ export function LMSPage() {
           {/* Header */}
           <div>
             <p className="text-xs uppercase tracking-widest text-[color:var(--hub-stat-label)] mb-1">База знаний</p>
-            <h1 className="text-3xl font-bold text-[color:var(--app-text)]">Обучение</h1>
+            <h1 className="text-3xl font-normal text-[color:var(--app-text)]">Обучение</h1>
             <p className="mt-1 text-sm text-[color:var(--hub-stat-label)]">Материалы, скрипты и презентации для работы.</p>
           </div>
 
@@ -617,7 +617,7 @@ export function LMSPage() {
                     {tab.icon}
                     {tab.label}
                     {tab.id === 'courses' && (
-                      <span className="rounded-full bg-[var(--nav-item-bg-active)] px-1.5 py-0.5 text-[9px] font-bold text-[color:var(--theme-accent-link-dim)] uppercase tracking-wide">soon</span>
+                      <span className="rounded-full bg-[var(--nav-item-bg-active)] px-1.5 py-0.5 text-[9px] font-normal text-[color:var(--theme-accent-link-dim)] uppercase tracking-wide">soon</span>
                     )}
                   </button>
                 ))}
@@ -642,19 +642,19 @@ export function LMSPage() {
                 <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
                   <div className="rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
                     <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В выдаче</p>
-                    <p className="text-xl font-bold text-[color:var(--gold)]">{lmsKpi.count}</p>
+                    <p className="text-xl font-normal text-[color:var(--gold)]">{lmsKpi.count}</p>
                   </div>
                   <div className="rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
                     <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">С тегами</p>
-                    <p className="text-xl font-bold text-emerald-300">{lmsKpi.withTags}</p>
+                    <p className="text-xl font-normal text-emerald-300">{lmsKpi.withTags}</p>
                   </div>
                   <div className="rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
                     <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Со временем</p>
-                    <p className="text-xl font-bold text-sky-300">{lmsKpi.withTime}</p>
+                    <p className="text-xl font-normal text-sky-300">{lmsKpi.withTime}</p>
                   </div>
                   <div className="rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
                     <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Под роль</p>
-                    <p className="text-xl font-bold text-violet-300">{lmsKpi.narrowRole}</p>
+                    <p className="text-xl font-normal text-violet-300">{lmsKpi.narrowRole}</p>
                   </div>
                 </div>
 
@@ -681,7 +681,7 @@ export function LMSPage() {
 
                 {attentionItems.length > 0 && (
                   <div className="rounded-xl border border-amber-500/35 bg-amber-500/[0.07] p-4">
-                    <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-amber-200">
+                    <div className="mb-2 flex items-center gap-2 text-[11px] font-normal uppercase tracking-wide text-amber-200">
                       <AlertTriangle className="size-3.5 shrink-0" />
                       На заметку
                     </div>
@@ -695,7 +695,7 @@ export function LMSPage() {
                             onClick={() => setOpenItem(item)}
                             className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-[color:var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-left text-xs transition-colors hover:bg-[var(--hub-action-hover)]"
                           >
-                            <span className="font-semibold text-[color:var(--app-text)]">{item.title}</span>
+                            <span className="font-normal text-[color:var(--app-text)]">{item.title}</span>
                             <span className="text-[10px] text-[color:var(--app-text-subtle)]">
                               {[
                                 !item.tags?.length ? 'нет тегов' : null,

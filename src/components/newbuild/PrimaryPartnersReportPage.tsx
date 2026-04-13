@@ -89,7 +89,7 @@ export default function PrimaryPartnersReportPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="w-full space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Отчёт о работе партнёров по первичному рынку</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Отчёт о работе партнёров по первичному рынку</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Воронка регистрация → бронь → сделка по партнёрам и проектам, динамика недель.
             </p>
@@ -98,7 +98,7 @@ export default function PrimaryPartnersReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
               <select
@@ -149,30 +149,30 @@ export default function PrimaryPartnersReportPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Регистрации</p>
-              <p className="text-xl font-bold text-blue-400">{kpi.registrations}</p>
+              <p className="text-xl font-normal text-blue-400">{kpi.registrations}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Брони</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.bookings}</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.bookings}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Сделки</p>
-              <p className="text-xl font-bold text-emerald-400">{kpi.deals}</p>
+              <p className="text-xl font-normal text-emerald-400">{kpi.deals}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Бронь→сделка</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.convBook}%</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.convBook}%</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Рег→сделка</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.convReg}%</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.convReg}%</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Детализация по партнёрам и проектам</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Детализация по партнёрам и проектам</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[860px] border-collapse text-sm">
@@ -220,7 +220,7 @@ export default function PrimaryPartnersReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Динамика (агрегат сети)</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Динамика (агрегат сети)</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-sm">
@@ -259,7 +259,7 @@ export default function PrimaryPartnersReportPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Просадка конверсии</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Просадка конверсии</h2>
               </div>
               {problematic.length === 0 ? (
                 <p className="text-sm text-[color:var(--app-text-muted)]">В выборке нет строк с низкой конверсией при достаточном числе броней.</p>
@@ -282,7 +282,7 @@ export default function PrimaryPartnersReportPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <TrendingUp className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Топ по сделкам</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Топ по сделкам</h2>
               </div>
               <ul className="space-y-2">
                 {[...filteredRows]

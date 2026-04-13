@@ -91,7 +91,7 @@ export default function MlsPartnersRentReportPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="w-full space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">
               Отчёт о работе MLS-партнёров по аренде
             </h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
@@ -102,7 +102,7 @@ export default function MlsPartnersRentReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -141,34 +141,34 @@ export default function MlsPartnersRentReportPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Партнёров</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.n}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.n}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Объявлений</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.listings}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.listings}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Сделок 90 дн.</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.deals}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.deals}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Верификация (взв.)</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.verified}%</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.verified}%</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ср. срок договора</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.avgLease} мес.</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.avgLease} мес.</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ср. продления</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.avgRenew}%</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.avgRenew}%</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <KeyRound className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Партнёры арендного MLS</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Партнёры арендного MLS</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[920px] border-collapse text-sm">
@@ -214,7 +214,7 @@ export default function MlsPartnersRentReportPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Динамика сети (аренда)</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Динамика сети (аренда)</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-sm">
@@ -253,7 +253,7 @@ export default function MlsPartnersRentReportPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Зоны внимания</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Зоны внимания</h2>
               </div>
               {problematic.length === 0 ? (
                 <p className="text-sm text-[color:var(--app-text-muted)]">В текущей выборке критичных отклонений нет.</p>
@@ -276,7 +276,7 @@ export default function MlsPartnersRentReportPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <TrendingUp className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Топ по индексу</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Топ по индексу</h2>
               </div>
               <ul className="space-y-2">
                 {filteredPartners

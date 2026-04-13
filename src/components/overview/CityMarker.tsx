@@ -58,7 +58,7 @@ export function CityMarker({ city }: CityMarkerProps) {
               fontFamily: "'Montserrat', sans-serif",
             }}
           >
-            <div style={{ fontWeight: 600, marginBottom: 3 }}>{city.name}</div>
+            <div style={{ fontWeight: 400, marginBottom: 3 }}>{city.name}</div>
             <div style={{ color: '#64748b' }}>Партнеров: {city.partnersCount}</div>
             <div style={{ color: '#64748b' }}>Оборот: ${city.totalRevenue.toLocaleString('ru-RU')}</div>
           </div>

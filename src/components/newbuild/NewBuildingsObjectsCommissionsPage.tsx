@@ -144,14 +144,14 @@ export default function NewBuildingsObjectsCommissionsPage() {
         <div className="w-full space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Объекты и комиссии</h1>
+              <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Объекты и комиссии</h1>
               <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
                 Реестр проектов первички, статусы юнитов, настройка комиссионных условий и связка с партнёрским контуром.
               </p>
             </div>
             <Link
               to="/dashboard/new-buildings/report-partners"
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-sm font-semibold text-[color:var(--theme-accent-heading)] hover:border-[var(--hub-card-border-hover)]"
+              className="inline-flex items-center gap-2 rounded-md border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-sm font-normal text-[color:var(--theme-accent-heading)] hover:border-[var(--hub-card-border-hover)]"
             >
               Отчёт по партнёрам первички
             </Link>
@@ -160,7 +160,7 @@ export default function NewBuildingsObjectsCommissionsPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
               <select value={developer} onChange={(e) => setDeveloper(e.target.value)} className={FORM_SELECT_CLASS}>
@@ -186,19 +186,19 @@ export default function NewBuildingsObjectsCommissionsPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-4">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Проектов в выборке</p>
-              <p className="text-xl font-bold text-[color:var(--theme-accent-heading)]">{kpi.projects}</p>
+              <p className="text-xl font-normal text-[color:var(--theme-accent-heading)]">{kpi.projects}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Юнитов</p>
-              <p className="text-xl font-bold text-emerald-400">{kpi.totalUnits}</p>
+              <p className="text-xl font-normal text-emerald-400">{kpi.totalUnits}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">С правилами</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.withRules}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.withRules}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Ср. % (где задано)</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.avgAcross}%</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.avgAcross}%</p>
             </div>
           </section>
 
@@ -206,7 +206,7 @@ export default function NewBuildingsObjectsCommissionsPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-3 flex items-center gap-2">
                 <Home className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Реестр объектов первички</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Реестр объектов первички</h2>
               </div>
               <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">Выберите проект — справа откроется карточка, юниты и комиссии.</p>
               <div className="overflow-x-auto">
@@ -270,8 +270,8 @@ export default function NewBuildingsObjectsCommissionsPage() {
               {selectedRow ? (
                 <>
                   <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-                    <h2 className="mb-2 text-sm font-semibold text-[color:var(--theme-accent-heading)]">Карточка объекта</h2>
-                    <p className="text-base font-bold text-[color:var(--workspace-text)]">{selectedRow.complex.name}</p>
+                    <h2 className="mb-2 text-sm font-normal text-[color:var(--theme-accent-heading)]">Карточка объекта</h2>
+                    <p className="text-base font-normal text-[color:var(--workspace-text)]">{selectedRow.complex.name}</p>
                     <p className="mt-1 text-sm text-[color:var(--workspace-text-muted)]">{selectedRow.complex.developerName}</p>
                     <p className="mt-2 text-xs text-[color:var(--app-text-subtle)]">ID: {selectedRow.complex.id}</p>
                     <div className="mt-3 grid grid-cols-2 gap-2">
@@ -281,7 +281,7 @@ export default function NewBuildingsObjectsCommissionsPage() {
                           className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5 text-center"
                         >
                           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">{UNIT_STATUS_LABEL[st]}</p>
-                          <p className="text-lg font-bold text-[color:var(--workspace-text)]">{selectedRow.byStatus[st] ?? 0}</p>
+                          <p className="text-lg font-normal text-[color:var(--workspace-text)]">{selectedRow.byStatus[st] ?? 0}</p>
                         </div>
                       ))}
                     </div>
@@ -290,7 +290,7 @@ export default function NewBuildingsObjectsCommissionsPage() {
                   <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
                     <div className="mb-2 flex items-center gap-2">
                       <Percent className="size-4 text-[color:var(--gold)]" />
-                      <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Комиссионные условия</h2>
+                      <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Комиссионные условия</h2>
                     </div>
                     <p className="mb-3 text-xs text-[color:var(--app-text-muted)]">
                       Локальная матрица ставок по типу партнёра (до подключения API сохраняется в сессии).
@@ -319,7 +319,7 @@ export default function NewBuildingsObjectsCommissionsPage() {
                                 <button
                                   type="button"
                                   onClick={saveEdit}
-                                  className="rounded-md border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-2 py-1.5 text-xs font-semibold text-[color:var(--workspace-text)]"
+                                  className="rounded-md border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-2 py-1.5 text-xs font-normal text-[color:var(--workspace-text)]"
                                 >
                                   OK
                                 </button>
@@ -379,7 +379,7 @@ export default function NewBuildingsObjectsCommissionsPage() {
                       <button
                         type="button"
                         onClick={addRule}
-                        className="inline-flex items-center justify-center gap-1 rounded-md border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-sm font-semibold text-[color:var(--theme-accent-heading)]"
+                        className="inline-flex items-center justify-center gap-1 rounded-md border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-sm font-normal text-[color:var(--theme-accent-heading)]"
                       >
                         <Plus className="size-4" />
                         Добавить
@@ -399,7 +399,7 @@ export default function NewBuildingsObjectsCommissionsPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Сигнал: нет комиссионной матрицы</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Сигнал: нет комиссионной матрицы</h2>
               </div>
               <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">Проекты без настроенных ставок.</p>
               <ul className="space-y-2">

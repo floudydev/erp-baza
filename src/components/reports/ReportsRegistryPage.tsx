@@ -126,7 +126,7 @@ export default function ReportsRegistryPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="w-full space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Реестр отчетов</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Реестр отчетов</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Единая витрина отчетности baza.sale по разделам платформы.
             </p>
@@ -136,7 +136,7 @@ export default function ReportsRegistryPage() {
             <section key={group.title} className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-3 flex items-center gap-2">
                 {group.icon}
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">{group.title}</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">{group.title}</h2>
               </div>
               <div className="grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-3">
                 {group.cards.map((card) => (
@@ -145,7 +145,7 @@ export default function ReportsRegistryPage() {
                     to={card.route}
                     className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2 transition-colors hover:border-[color:var(--gold)]/35"
                   >
-                    <p className="text-sm font-semibold text-[color:var(--workspace-text)]">{card.title}</p>
+                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{card.title}</p>
                     <p className="mt-1 text-xs text-[color:var(--workspace-text-muted)]">{card.description}</p>
                   </Link>
                 ))}

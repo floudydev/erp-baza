@@ -105,7 +105,7 @@ export function PartnersActivityDistribution({ partners, period, onPeriodChange,
                 <div className="flex flex-col items-center gap-3">
                     <div className="flex flex-col items-center gap-1">
                         <div className="flex items-center justify-center gap-1.5">
-                            <CardTitle className="text-center text-base font-semibold text-slate-900 sm:text-lg">Распределение активности партнёров</CardTitle>
+                            <CardTitle className="text-center text-base font-normal text-slate-900 sm:text-lg">Распределение активности партнёров</CardTitle>
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <button
@@ -229,15 +229,15 @@ export function PartnersActivityDistribution({ partners, period, onPeriodChange,
                                 >
                                     <span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
                                     <span className={isSelected ? "text-slate-900 font-medium" : "text-slate-700"}>{item.label}</span>
-                                    <span className="ml-auto text-base font-semibold text-slate-900">{percent}%</span>
+                                    <span className="ml-auto text-base font-normal text-slate-900">{percent}%</span>
                                 </div>
                             );
                         })}
                     </div>
                     <div className="rounded-lg border bg-muted/30 p-3 sm:p-3.5">
                         <div className="flex items-center justify-between gap-1.5">
-                            <p className="text-sm font-semibold text-slate-900">Партнёры в зоне риска</p>
-                            <span className="text-sm font-semibold text-slate-900">{riskCount.toLocaleString("ru-RU")} ({riskPercent}%)</span>
+                            <p className="text-sm font-normal text-slate-900">Партнёры в зоне риска</p>
+                            <span className="text-sm font-normal text-slate-900">{riskCount.toLocaleString("ru-RU")} ({riskPercent}%)</span>
                         </div>
                         <p className="mt-1 text-sm text-slate-700">
                             {period === "week"

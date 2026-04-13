@@ -77,26 +77,26 @@ export function NewsPage() {
     <DashboardShell>
       <div style={{ padding: '24px 28px 48px', maxWidth: 900 }}>
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 20, fontWeight: 700, color: C.white, marginBottom: 4 }}>Новости и обновления</div>
+          <div style={{ fontSize: 20, fontWeight: 400, color: C.white, marginBottom: 4 }}>Новости и обновления</div>
           <div style={{ fontSize: 12, color: C.whiteLow }}>Корпоративные новости, изменения рынка и регламентов</div>
         </div>
 
         <div className="mb-4 grid grid-cols-2 gap-2 md:grid-cols-4">
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В выдаче</p>
-            <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.total}</p>
+            <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.total}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Закреплено</p>
-            <p className="text-xl font-bold text-[color:var(--gold)]">{kpi.pinned}</p>
+            <p className="text-xl font-normal text-[color:var(--gold)]">{kpi.pinned}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">С внешней ссылкой</p>
-            <p className="text-xl font-bold text-blue-300">{kpi.withLink}</p>
+            <p className="text-xl font-normal text-blue-300">{kpi.withLink}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Категорий</p>
-            <p className="text-xl font-bold text-emerald-300">{kpi.cats}</p>
+            <p className="text-xl font-normal text-emerald-300">{kpi.cats}</p>
           </div>
         </div>
 
@@ -134,7 +134,7 @@ export function NewsPage() {
         {/* Pinned */}
         {pinned.length > 0 && (
           <div style={{ marginBottom: 20 }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.gold, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 5 }}>
+            <div style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.gold, marginBottom: 10, display: 'flex', alignItems: 'center', gap: 5 }}>
               <Pin size={10} /> Закреплённые
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -181,10 +181,10 @@ function ArticleCard({ article, expanded, onToggle, pinned }: {
         <div style={{ fontSize: 24, flexShrink: 0, lineHeight: 1, marginTop: 2 }}>{article.emoji}</div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 5, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: C.white }}>{article.title}</span>
+            <span style={{ fontSize: 13, fontWeight: 400, color: C.white }}>{article.title}</span>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase', padding: '2px 7px', borderRadius: 20, background: `${meta.color}18`, border: `1px solid ${meta.color}44`, color: meta.color }}>
+            <span style={{ fontSize: 9, fontWeight: 400, letterSpacing: '0.07em', textTransform: 'uppercase', padding: '2px 7px', borderRadius: 20, background: `${meta.color}18`, border: `1px solid ${meta.color}44`, color: meta.color }}>
               {meta.label}
             </span>
             <span style={{ fontSize: 10, color: C.whiteLow }}>{formatDate(article.publishedAt)}</span>
@@ -205,7 +205,7 @@ function ArticleCard({ article, expanded, onToggle, pinned }: {
                     gap: 6,
                     marginTop: 12,
                     fontSize: 12,
-                    fontWeight: 600,
+                    fontWeight: 400,
                     color: C.gold,
                     textDecoration: 'none',
                   }}

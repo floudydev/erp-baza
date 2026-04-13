@@ -37,7 +37,7 @@ export function MailingPreview({
       )}
     >
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-[color:var(--app-text)]">
+        <h3 className="text-lg font-normal text-[color:var(--app-text)]">
           {title || 'Без названия'}
         </h3>
         <div

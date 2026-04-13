@@ -70,7 +70,7 @@ export default function FinancePanelPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Панель управления финансами</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Панель управления финансами</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Операции, проводки и очередь на подтверждение в одном контуре.
             </p>
@@ -83,7 +83,7 @@ export default function FinancePanelPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -117,25 +117,25 @@ export default function FinancePanelPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Доходы (фильтр)</p>
-              <p className="text-xl font-bold text-emerald-400">{money.format(kpi.income)} $</p>
+              <p className="text-xl font-normal text-emerald-400">{money.format(kpi.income)} $</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Расходы (фильтр)</p>
-              <p className="text-xl font-bold text-red-400">{money.format(kpi.expense)} $</p>
+              <p className="text-xl font-normal text-red-400">{money.format(kpi.expense)} $</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Сальдо (фильтр)</p>
-              <p className={kpi.balance >= 0 ? 'text-xl font-bold text-[color:var(--theme-accent-heading)]' : 'text-xl font-bold text-red-300'}>
+              <p className={kpi.balance >= 0 ? 'text-xl font-normal text-[color:var(--theme-accent-heading)]' : 'text-xl font-normal text-red-300'}>
                 {money.format(kpi.balance)} $
               </p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">К проводке +</p>
-              <p className="text-xl font-bold text-amber-300">{money.format(kpi.pendingIn)} $</p>
+              <p className="text-xl font-normal text-amber-300">{money.format(kpi.pendingIn)} $</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">К проводке −</p>
-              <p className="text-xl font-bold text-amber-300">{money.format(kpi.pendingOut)} $</p>
+              <p className="text-xl font-normal text-amber-300">{money.format(kpi.pendingOut)} $</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Итого проведено</p>
@@ -148,7 +148,7 @@ export default function FinancePanelPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Wallet className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Журнал операций</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Журнал операций</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[800px] border-collapse text-sm">
@@ -181,7 +181,7 @@ export default function FinancePanelPage() {
                         </span>
                       </td>
                       <td className="px-2 py-2 font-medium text-[color:var(--workspace-text)]">{op.category}</td>
-                      <td className={op.type === 'income' ? 'px-2 py-2 font-semibold text-emerald-300' : 'px-2 py-2 font-semibold text-red-300'}>
+                      <td className={op.type === 'income' ? 'px-2 py-2 font-normal text-emerald-300' : 'px-2 py-2 font-normal text-red-300'}>
                         {op.type === 'income' ? '+' : '−'} {money.format(op.amount)} $
                       </td>
                       <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{op.manager}</td>
@@ -195,7 +195,7 @@ export default function FinancePanelPage() {
                           <button
                             type="button"
                             onClick={() => postOperation(op.id)}
-                            className="rounded-md border border-emerald-600/50 bg-emerald-950/30 px-2 py-1 text-[11px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-900/40"
+                            className="rounded-md border border-emerald-600/50 bg-emerald-950/30 px-2 py-1 text-[11px] font-normal text-emerald-200 transition-colors hover:bg-emerald-900/40"
                           >
                             Провести
                           </button>
@@ -216,7 +216,7 @@ export default function FinancePanelPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <AlertTriangle className="size-4 text-amber-400" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Очередь на проводку</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Очередь на проводку</h2>
             </div>
             {pendingQueue.length === 0 ? (
               <p className="text-sm text-[color:var(--app-text-muted)]">Нет операций в статусе «ожидает».</p>
@@ -237,7 +237,7 @@ export default function FinancePanelPage() {
                     <button
                       type="button"
                       onClick={() => postOperation(op.id)}
-                      className="rounded-md border border-emerald-600/50 bg-emerald-950/30 px-2 py-1 text-[11px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-900/40"
+                      className="rounded-md border border-emerald-600/50 bg-emerald-950/30 px-2 py-1 text-[11px] font-normal text-emerald-200 transition-colors hover:bg-emerald-900/40"
                     >
                       Провести
                     </button>

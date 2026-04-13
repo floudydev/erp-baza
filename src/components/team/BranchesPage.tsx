@@ -47,7 +47,7 @@ export default function BranchesPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Филиалы</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Филиалы</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Реестр филиалов, структура команд и базовая карточка филиала.
             </p>
@@ -57,7 +57,7 @@ export default function BranchesPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <Building2 className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Список филиалов</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Список филиалов</h2>
               </div>
               <div className="space-y-2">
                 {BRANCHES.map((branch) => (
@@ -67,7 +67,7 @@ export default function BranchesPage() {
                     onClick={() => setActiveId(branch.id)}
                     className="w-full rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2 text-left transition-colors hover:border-[color:var(--gold)]/35"
                   >
-                    <p className="text-sm font-semibold text-[color:var(--workspace-text)]">{branch.name}</p>
+                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{branch.name}</p>
                     <p className="text-xs text-[color:var(--workspace-text-muted)]">{branch.city}</p>
                   </button>
                 ))}
@@ -77,26 +77,26 @@ export default function BranchesPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <Workflow className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Карточка филиала</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Карточка филиала</h2>
               </div>
               {active ? (
                 <div className="space-y-3">
                   <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-3">
-                    <p className="text-sm font-semibold text-[color:var(--workspace-text)]">{active.name}</p>
+                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{active.name}</p>
                     <p className="mt-1 text-xs text-[color:var(--workspace-text-muted)]">{active.city}</p>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[11px] text-[color:var(--app-text-subtle)]">Руководитель</p>
-                      <p className="mt-1 text-sm font-semibold text-[color:var(--workspace-text)]">{active.manager}</p>
+                      <p className="mt-1 text-sm font-normal text-[color:var(--workspace-text)]">{active.manager}</p>
                     </div>
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="flex items-center gap-1 text-[11px] text-[color:var(--app-text-subtle)]">
                         <Users className="size-3.5" />
                         Сотрудники
                       </p>
-                      <p className="mt-1 text-sm font-semibold text-[color:var(--workspace-text)]">{active.employees}</p>
+                      <p className="mt-1 text-sm font-normal text-[color:var(--workspace-text)]">{active.employees}</p>
                     </div>
                   </div>
 

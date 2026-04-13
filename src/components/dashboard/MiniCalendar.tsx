@@ -123,13 +123,13 @@ export function MiniCalendar({
   const cellMinH = isWorkspace ? '' : 'min-h-[56px]'
   const dayNumClass = isWorkspace
     ? 'flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-normal leading-none'
-    : 'flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-medium leading-none'
+    : 'flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-normal leading-none'
   const headerMonthClass = isWorkspace
     ? 'text-sm font-normal tracking-tight text-[color:var(--workspace-text)] sm:text-base'
-    : 'text-sm font-bold tracking-tight text-[color:var(--workspace-text)]'
+    : 'text-sm font-normal tracking-tight text-[color:var(--workspace-text)]'
   const dowClass = isWorkspace
     ? 'text-center text-[11px] font-normal uppercase tracking-wider text-[color:var(--workspace-text-dim)]'
-    : 'text-center text-[9px] font-semibold uppercase tracking-wider text-[color:var(--workspace-text-dim)]'
+    : 'text-center text-[9px] font-normal uppercase tracking-wider text-[color:var(--workspace-text-dim)]'
 
   return (
     <div
@@ -161,7 +161,7 @@ export function MiniCalendar({
             onClick={goThisMonth}
             className={cn(
               'rounded-md border border-[color:var(--workspace-cal-chip-border)] bg-[var(--workspace-cal-chip-bg)] uppercase tracking-wider text-[color:var(--workspace-cal-chip-text)]',
-              isWorkspace ? 'px-1.5 py-px text-[9px] font-normal' : 'px-2 py-0.5 text-[10px] font-bold',
+              isWorkspace ? 'px-1.5 py-px text-[9px] font-normal' : 'px-2 py-0.5 text-[10px] font-normal',
             )}
           >
             Сегодня
@@ -241,7 +241,7 @@ export function MiniCalendar({
                   isToday
                     ? cn(
                         'bg-[color:var(--workspace-cal-today-bg)] text-[color:var(--workspace-cal-today-fg)]',
-                        isWorkspace ? 'font-normal' : 'font-bold',
+                        isWorkspace ? 'font-normal' : 'font-normal',
                       )
                     : 'text-[color:var(--workspace-text)] opacity-85',
                 )}
@@ -278,7 +278,7 @@ export function MiniCalendar({
           <div
             className={cn(
               'uppercase tracking-wider text-[color:var(--theme-accent-link-dim)]',
-              isWorkspace ? 'mb-0.5 text-[10px] font-normal' : 'mb-1.5 text-[10px] font-bold',
+              isWorkspace ? 'mb-0.5 text-[10px] font-normal' : 'mb-1.5 text-[10px] font-normal',
             )}
           >
             {new Date(selectedDate + 'T12:00:00').toLocaleDateString('ru-RU', {
@@ -321,7 +321,7 @@ export function MiniCalendar({
         <div className={cn(isWorkspace ? 'mt-1.5 text-center' : 'mt-2 text-right')}>
           <Link
             to="/dashboard/calendar"
-            className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] underline-offset-2 hover:text-[color:var(--theme-accent-link)] hover:underline"
+            className="text-[11px] font-normal uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] underline-offset-2 hover:text-[color:var(--theme-accent-link)] hover:underline"
           >
             Полный календарь
           </Link>

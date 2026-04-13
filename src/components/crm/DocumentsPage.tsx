@@ -167,7 +167,7 @@ function MockDocPreview({ doc }: { doc: DocRow }) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           {FORMAT_ICON[doc.fileFormat]}
-          <span className="text-xs font-bold uppercase text-[color:var(--workspace-text)]">
+          <span className="text-xs font-normal uppercase text-[color:var(--workspace-text)]">
             {doc.fileFormat.toUpperCase()}
           </span>
         </div>
@@ -176,7 +176,7 @@ function MockDocPreview({ doc }: { doc: DocRow }) {
         </span>
       </div>
       <div className="space-y-2 pt-1">
-        <p className="text-sm font-bold text-[color:var(--workspace-text)]">{doc.name}</p>
+        <p className="text-sm font-normal text-[color:var(--workspace-text)]">{doc.name}</p>
         {lines.map((i) => (
           <div
             key={i}
@@ -313,7 +313,7 @@ export default function DocumentsPage() {
           {/* Header */}
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Документы</h1>
+              <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Документы</h1>
               <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
                 Панель управления документами: создание, согласование, подпись и просмотр.
               </p>
@@ -321,7 +321,7 @@ export default function DocumentsPage() {
             <button
               type="button"
               onClick={() => setCreateOpen((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-md border border-[var(--hub-card-border)] bg-[color:var(--workspace-row-bg)] px-3 py-2 text-sm font-semibold text-[color:var(--workspace-text)] hover:border-[var(--hub-card-border-hover)]"
+              className="inline-flex items-center gap-2 rounded-md border border-[var(--hub-card-border)] bg-[color:var(--workspace-row-bg)] px-3 py-2 text-sm font-normal text-[color:var(--workspace-text)] hover:border-[var(--hub-card-border-hover)]"
             >
               <FilePlus2 className="size-4 text-[color:var(--gold)]" />
               Создать документ
@@ -331,7 +331,7 @@ export default function DocumentsPage() {
           {/* Create form */}
           {createOpen && (
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-              <h2 className="mb-3 text-sm font-semibold text-[color:var(--theme-accent-heading)]">Новый документ</h2>
+              <h2 className="mb-3 text-sm font-normal text-[color:var(--theme-accent-heading)]">Новый документ</h2>
               <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
                 <input value={newDocName} onChange={(e) => setNewDocName(e.target.value)} placeholder="Название документа" className={FORM_INPUT_CLASS} />
                 <select value={newDocType} onChange={(e) => setNewDocType(e.target.value as DocType)} className={FORM_SELECT_CLASS}>
@@ -349,7 +349,7 @@ export default function DocumentsPage() {
                 <input value={newDocAssignee} onChange={(e) => setNewDocAssignee(e.target.value)} placeholder="Ответственный" className={FORM_INPUT_CLASS} />
                 <input value={newDocSigner} onChange={(e) => setNewDocSigner(e.target.value)} placeholder="Подписант" className={FORM_INPUT_CLASS} />
                 <input value={newDocRoute} onChange={(e) => setNewDocRoute(e.target.value)} placeholder="Маршрут согласования" className={`md:col-span-1 ${FORM_INPUT_CLASS}`} />
-                <button type="button" onClick={createDocument} className="rounded-md border border-[var(--hub-card-border)] bg-[color:var(--workspace-row-bg)] px-3 py-2 text-sm font-semibold text-[color:var(--workspace-text)] hover:border-[var(--hub-card-border-hover)]">
+                <button type="button" onClick={createDocument} className="rounded-md border border-[var(--hub-card-border)] bg-[color:var(--workspace-row-bg)] px-3 py-2 text-sm font-normal text-[color:var(--workspace-text)] hover:border-[var(--hub-card-border-hover)]">
                   Сохранить документ
                 </button>
               </div>
@@ -368,7 +368,7 @@ export default function DocumentsPage() {
             ].map((k) => (
               <div key={k.label} className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
                 <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">{k.label}</p>
-                <p className={cn("text-xl font-bold", k.color || "text-[color:var(--workspace-text)]")}>{k.value}</p>
+                <p className={cn("text-xl font-normal", k.color || "text-[color:var(--workspace-text)]")}>{k.value}</p>
               </div>
             ))}
           </section>
@@ -377,7 +377,7 @@ export default function DocumentsPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
               <select value={status} onChange={(e) => setStatus(e.target.value as 'all' | DocStatus)} className={FORM_SELECT_CLASS}>
@@ -403,7 +403,7 @@ export default function DocumentsPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-3 flex items-center gap-2">
                 <FileText className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Реестр документов</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Реестр документов</h2>
                 <span className="ml-auto text-[10px] text-[color:var(--app-text-muted)]">{filtered.length} из {docs.length}</span>
               </div>
               <div className="overflow-x-auto">
@@ -439,11 +439,11 @@ export default function DocumentsPage() {
                         </td>
                         <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{TYPE_LABEL[doc.type]}</td>
                         <td className="px-2 py-2">
-                          <span className={cn("inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold", STATUS_COLOR[doc.status])}>
+                          <span className={cn("inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-normal", STATUS_COLOR[doc.status])}>
                             {STATUS_LABEL[doc.status]}
                           </span>
                         </td>
-                        <td className="px-2 py-2 text-[11px] font-bold uppercase text-[color:var(--workspace-text-muted)]">{doc.fileFormat}</td>
+                        <td className="px-2 py-2 text-[11px] font-normal uppercase text-[color:var(--workspace-text-muted)]">{doc.fileFormat}</td>
                         <td className="px-2 py-2 text-[color:var(--workspace-text)]">{doc.assignee}</td>
                         <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{doc.updated}</td>
                         <td className="px-2 py-2">
@@ -479,7 +479,7 @@ export default function DocumentsPage() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       {FORMAT_ICON[selectedDoc.fileFormat]}
-                      <h2 className="text-base font-bold text-[color:var(--theme-accent-heading)] truncate">{selectedDoc.name}</h2>
+                      <h2 className="text-base font-normal text-[color:var(--theme-accent-heading)] truncate">{selectedDoc.name}</h2>
                     </div>
                     <p className="text-xs text-[color:var(--app-text-muted)]">{selectedDoc.template} · {selectedDoc.fileSize} · {selectedDoc.pageCount} стр.</p>
                   </div>
@@ -491,7 +491,7 @@ export default function DocumentsPage() {
                 {/* Status + actions */}
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={cn("inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-semibold", STATUS_COLOR[selectedDoc.status])}>
+                    <span className={cn("inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-normal", STATUS_COLOR[selectedDoc.status])}>
                       <ShieldCheck className="size-3.5" />
                       {STATUS_LABEL[selectedDoc.status]}
                     </span>
@@ -501,26 +501,26 @@ export default function DocumentsPage() {
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedDoc.status === 'draft' && (
-                      <button onClick={() => changeDocStatus(selectedDoc.id, 'review')} className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors">
+                      <button onClick={() => changeDocStatus(selectedDoc.id, 'review')} className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-normal text-amber-300 hover:bg-amber-500/20 transition-colors">
                         Отправить на согласование
                       </button>
                     )}
                     {selectedDoc.status === 'review' && (
                       <>
-                        <button onClick={() => changeDocStatus(selectedDoc.id, 'signed')} className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors">
+                        <button onClick={() => changeDocStatus(selectedDoc.id, 'signed')} className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-normal text-emerald-300 hover:bg-emerald-500/20 transition-colors">
                           Подписать
                         </button>
-                        <button onClick={() => changeDocStatus(selectedDoc.id, 'draft')} className="rounded-md border border-slate-500/30 bg-slate-500/10 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-slate-500/20 transition-colors">
+                        <button onClick={() => changeDocStatus(selectedDoc.id, 'draft')} className="rounded-md border border-slate-500/30 bg-slate-500/10 px-2.5 py-1 text-[11px] font-normal text-slate-300 hover:bg-slate-500/20 transition-colors">
                           Вернуть на доработку
                         </button>
                       </>
                     )}
                     {(selectedDoc.status === 'expired' || selectedDoc.status === 'blocked') && (
-                      <button onClick={() => changeDocStatus(selectedDoc.id, 'review')} className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors">
+                      <button onClick={() => changeDocStatus(selectedDoc.id, 'review')} className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-normal text-amber-300 hover:bg-amber-500/20 transition-colors">
                         Отправить повторно
                       </button>
                     )}
-                    <button className="rounded-md border border-[var(--hub-card-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--workspace-text)] hover:border-[var(--hub-card-border-hover)] transition-colors flex items-center gap-1">
+                    <button className="rounded-md border border-[var(--hub-card-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1 text-[11px] font-normal text-[color:var(--workspace-text)] hover:border-[var(--hub-card-border-hover)] transition-colors flex items-center gap-1">
                       <FileDown className="size-3" /> Скачать
                     </button>
                   </div>
@@ -549,7 +549,7 @@ export default function DocumentsPage() {
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <Eye className="size-4 text-[color:var(--gold)]" />
-                    <h3 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Предпросмотр</h3>
+                    <h3 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Предпросмотр</h3>
                   </div>
                   <MockDocPreview doc={selectedDoc} />
                 </div>
@@ -558,12 +558,12 @@ export default function DocumentsPage() {
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <Workflow className="size-4 text-amber-300" />
-                    <h3 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">История версий</h3>
+                    <h3 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">История версий</h3>
                   </div>
                   <div className="space-y-1.5">
                     {selectedDoc.versions.map((v) => (
                       <div key={v.version} className="flex items-start gap-2 rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1.5">
-                        <span className="shrink-0 flex size-5 items-center justify-center rounded-full bg-[color:var(--gold)] text-[9px] font-bold text-black">
+                        <span className="shrink-0 flex size-5 items-center justify-center rounded-full bg-[color:var(--gold)] text-[9px] font-normal text-black">
                           {v.version}
                         </span>
                         <div className="min-w-0">
@@ -579,7 +579,7 @@ export default function DocumentsPage() {
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <MessageSquare className="size-4 text-sky-400" />
-                    <h3 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Комментарии</h3>
+                    <h3 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Комментарии</h3>
                     <span className="text-[10px] text-[color:var(--app-text-muted)]">{selectedDoc.comments.length}</span>
                   </div>
                   <div className="space-y-1.5 mb-2">
@@ -589,7 +589,7 @@ export default function DocumentsPage() {
                     {selectedDoc.comments.map((c) => (
                       <div key={c.id} className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-[11px] font-semibold text-[color:var(--workspace-text)]">{c.author}</p>
+                          <p className="text-[11px] font-normal text-[color:var(--workspace-text)]">{c.author}</p>
                           <p className="text-[9px] text-[color:var(--app-text-muted)]">{c.date}</p>
                         </div>
                         <p className="text-[11px] text-[color:var(--workspace-text-muted)] mt-0.5">{c.text}</p>
@@ -617,7 +617,7 @@ export default function DocumentsPage() {
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <ShieldCheck className="size-4 text-emerald-300" />
-                    <h3 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Маршрут согласования</h3>
+                    <h3 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Маршрут согласования</h3>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedDoc.approvalRoute.split('→').map((step, ix, arr) => {
@@ -626,7 +626,7 @@ export default function DocumentsPage() {
                         <span
                           key={ix}
                           className={cn(
-                            "rounded-md border px-2.5 py-1 text-[11px] font-semibold",
+                            "rounded-md border px-2.5 py-1 text-[11px] font-normal",
                             ix < currentIx
                               ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
                               : ix === currentIx
@@ -649,7 +649,7 @@ export default function DocumentsPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <PenLine className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Шаблоны</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Шаблоны</h2>
               </div>
               <ul className="space-y-1.5">
                 {templates.slice(0, 6).map((tpl) => (
@@ -661,7 +661,7 @@ export default function DocumentsPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <Workflow className="size-4 text-amber-300" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Маршруты</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Маршруты</h2>
               </div>
               <ul className="space-y-1.5">
                 {Array.from(new Set(docs.map((d) => d.approvalRoute))).slice(0, 4).map((route) => (
@@ -673,7 +673,7 @@ export default function DocumentsPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Сигналы</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Сигналы</h2>
               </div>
               <ul className="space-y-1.5">
                 {stuck.map((d) => (

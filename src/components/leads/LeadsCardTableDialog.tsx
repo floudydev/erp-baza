@@ -114,7 +114,7 @@ export function LeadsCardTableDialog({
         <DialogHeader className="shrink-0 border-b-2 border-emerald-600 bg-emerald-900 px-4 py-2.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <DialogTitle className="text-xl font-bold text-white">♠ Карточный стол лидов</DialogTitle>
+              <DialogTitle className="text-xl font-normal text-white">♠ Карточный стол лидов</DialogTitle>
               <DialogDescription className="text-xs text-emerald-300">♦ — листать колоду</DialogDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -193,24 +193,24 @@ export function LeadsCardTableDialog({
 
               {/* Sidebar */}
               <aside className="w-[300px] shrink-0 rounded-2xl border-2 border-emerald-600 bg-emerald-50/95 p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Расклад</p>
+                <p className="text-xs font-normal uppercase tracking-wider text-slate-400 mb-3">Расклад</p>
                 {sel ? (
                   <div className="space-y-3">
                     <div className="rounded-xl border-2 border-slate-300 bg-white p-3 shadow-sm font-sans">
-                      <p className="text-base font-bold text-slate-900 text-center">{sel.name ?? sel.id}</p>
+                      <p className="text-base font-normal text-slate-900 text-center">{sel.name ?? sel.id}</p>
                       <p className="text-sm text-slate-400 mt-0.5 text-center">{LEAD_STAGES.find((s) => s.id === sel.stageId)?.name}</p>
                     </div>
                     <div className={cn('rounded-lg border-2 px-3 py-2 font-sans', sel.hasTask ? 'border-emerald-300 bg-emerald-50' : 'border-rose-400 bg-rose-50')}>
-                      <p className="text-xs font-bold text-slate-500">Задача</p>
-                      <p className={cn('text-sm font-bold', sel.hasTask ? 'text-emerald-700' : 'text-rose-600')}>{sel.hasTask ? 'Да' : 'Нет'}</p>
+                      <p className="text-xs font-normal text-slate-500">Задача</p>
+                      <p className={cn('text-sm font-normal', sel.hasTask ? 'text-emerald-700' : 'text-rose-600')}>{sel.hasTask ? 'Да' : 'Нет'}</p>
                     </div>
                     <div className={cn('rounded-lg border-2 px-3 py-2 font-sans', sel.managerId ? 'border-emerald-300 bg-emerald-50' : 'border-rose-400 bg-rose-50')}>
-                      <p className="text-xs font-bold text-slate-500">Менеджер</p>
-                      <p className={cn('text-sm font-bold', sel.managerId ? 'text-emerald-700' : 'text-rose-600')}>{sel.managerId ? mgrName(sel.managerId) : 'Не назначен'}</p>
+                      <p className="text-xs font-normal text-slate-500">Менеджер</p>
+                      <p className={cn('text-sm font-normal', sel.managerId ? 'text-emerald-700' : 'text-rose-600')}>{sel.managerId ? mgrName(sel.managerId) : 'Не назначен'}</p>
                     </div>
                     <div className="rounded-lg border-2 border-slate-200 bg-slate-50 px-3 py-2 font-sans">
-                      <p className="text-xs font-bold text-slate-500">Активность</p>
-                      <p className="text-sm font-bold text-slate-800">
+                      <p className="text-xs font-normal text-slate-500">Активность</p>
+                      <p className="text-sm font-normal text-slate-800">
                         {(sel.updatedAt ? new Date(sel.updatedAt) : new Date(sel.createdAt))
                           .toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                       </p>
@@ -242,8 +242,8 @@ function FunnelCol({ col, stages, byStage, idx, flip, selId, setSel }: {
   return (
     <div className="flex-1 min-w-[200px]">
       <div className={cn('mb-3 rounded-xl border-2 py-2 bg-emerald-900/70 text-center font-sans', col.accent)}>
-        <p className="text-lg font-bold text-white">{col.name}</p>
-        <Badge className={cn('text-xs font-bold mt-1', col.badge)}>{total}</Badge>
+        <p className="text-lg font-normal text-white">{col.name}</p>
+        <Badge className={cn('text-xs font-normal mt-1', col.badge)}>{total}</Badge>
       </div>
       <div className="space-y-3">
         {stages.map((stage) => {
@@ -281,7 +281,7 @@ function Deck({ stage, leads, ci, flip, selId, setSel }: {
   if (n === 0) {
     return (
       <div className="flex flex-col items-center w-full">
-        <p className="text-sm font-bold text-emerald-200/80 mb-1 text-center font-sans">{stage.name}</p>
+        <p className="text-sm font-normal text-emerald-200/80 mb-1 text-center font-sans">{stage.name}</p>
         <div className="w-3/4 max-w-[220px] aspect-[5/2] rounded-xl border-2 border-dashed border-emerald-700/30 bg-white/5" />
       </div>
     )
@@ -289,7 +289,7 @@ function Deck({ stage, leads, ci, flip, selId, setSel }: {
 
   return (
     <div className="flex flex-col items-center w-full">
-      <p className="text-sm font-bold text-emerald-200/80 mb-1.5 text-center">{stage.name}</p>
+      <p className="text-sm font-normal text-emerald-200/80 mb-1.5 text-center">{stage.name}</p>
 
       <div className="w-3/4 max-w-[220px] flex flex-col items-stretch">
         {/* Card backs (deck thickness) — stacked upward */}
@@ -313,7 +313,7 @@ function Deck({ stage, leads, ci, flip, selId, setSel }: {
             <span className={cn('text-xs font-medium truncate max-w-[85%] text-center', isProblem(p) ? 'text-rose-600' : 'text-slate-700')}>
               {p.name ?? p.id}
             </span>
-            {!isProblem(p) && <span className="absolute right-1.5 text-emerald-500 text-xs font-bold">✓</span>}
+            {!isProblem(p) && <span className="absolute right-1.5 text-emerald-500 text-xs font-normal">✓</span>}
           </div>
         ))}
 
@@ -331,11 +331,11 @@ function Deck({ stage, leads, ci, flip, selId, setSel }: {
             )}>
             <div className="absolute inset-1 rounded-lg border border-slate-200/50 pointer-events-none" aria-hidden />
             <div className="relative h-full flex flex-col items-center justify-center py-1.5 px-2">
-              <p className="text-sm font-semibold text-slate-900 text-center leading-tight line-clamp-2 w-full font-sans">
+              <p className="text-sm font-normal text-slate-900 text-center leading-tight line-clamp-2 w-full font-sans">
                 {main.name ?? main.id}
               </p>
               <div className="flex items-center justify-center gap-1.5 mt-0.5">
-                {!isProblem(main) && <span className="text-emerald-500 text-xs font-bold">✓</span>}
+                {!isProblem(main) && <span className="text-emerald-500 text-xs font-normal">✓</span>}
                 <span className="text-xs font-medium text-slate-400 tabular-nums">{ci + 1}/{n}</span>
               </div>
             </div>
@@ -347,11 +347,11 @@ function Deck({ stage, leads, ci, flip, selId, setSel }: {
       {n > 1 && (
         <div className="flex items-center justify-center gap-4 mt-1">
           <button type="button" onClick={() => { flip(-1); const prev = leads[ci - 1]; if (prev) setSel(prev.id) }} disabled={!canPrev}
-            className="text-rose-500 text-3xl font-bold disabled:opacity-20 hover:scale-110 active:scale-95 transition-transform select-none leading-none">
+            className="text-rose-500 text-3xl font-normal disabled:opacity-20 hover:scale-110 active:scale-95 transition-transform select-none leading-none">
             ◂♦
           </button>
           <button type="button" onClick={() => { flip(1); const next = leads[ci + 1]; if (next) setSel(next.id) }} disabled={!canNext}
-            className="text-rose-500 text-3xl font-bold disabled:opacity-20 hover:scale-110 active:scale-95 transition-transform select-none leading-none">
+            className="text-rose-500 text-3xl font-normal disabled:opacity-20 hover:scale-110 active:scale-95 transition-transform select-none leading-none">
             ♦▸
           </button>
         </div>

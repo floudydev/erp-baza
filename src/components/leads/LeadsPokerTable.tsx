@@ -109,7 +109,7 @@ function StageColumn({
         {visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
       </button>
       {/* Name */}
-      <p className="text-[9px] font-bold uppercase tracking-wide text-[color:var(--theme-accent-link-dim)] text-center leading-tight min-h-[28px] flex items-end justify-center w-full px-1">
+      <p className="text-[9px] font-normal uppercase tracking-wide text-[color:var(--theme-accent-link-dim)] text-center leading-tight min-h-[28px] flex items-end justify-center w-full px-1">
         {stageName}
       </p>
       {/* Arrows + card */}
@@ -174,7 +174,7 @@ function CenterOval({ lead, managerName, onHistory }: {
         {lead ? (
           <>
             <div className="flex items-center justify-center gap-3 mb-1">
-              <p className="text-[9px] font-bold uppercase tracking-widest text-[color:var(--hub-stat-label)]">Расклад</p>
+              <p className="text-[9px] font-normal uppercase tracking-widest text-[color:var(--hub-stat-label)]">Расклад</p>
               <button
                 onClick={onHistory}
                 className="flex items-center gap-1 rounded-full border border-[color:var(--hub-tile-icon-border)] px-2 py-0.5
@@ -185,7 +185,7 @@ function CenterOval({ lead, managerName, onHistory }: {
               </button>
             </div>
             <p className="text-[9px] text-[color:var(--theme-accent-icon-dim)] mb-0.5">От: {fmt(lead.createdAt)}</p>
-            <p className="text-xl font-bold text-[rgba(255,244,215,0.95)] leading-tight">{lead.name ?? 'Без имени'}</p>
+            <p className="text-xl font-normal text-[rgba(255,244,215,0.95)] leading-tight">{lead.name ?? 'Без имени'}</p>
             <p className="text-[10px] text-[color:var(--hub-desc)] mb-2">{stageName}</p>
             <div className="flex items-center justify-center gap-5 mb-2">
               {[
@@ -196,19 +196,19 @@ function CenterOval({ lead, managerName, onHistory }: {
                 <div key={label} className="text-center">
                   <div className={cn('flex justify-center mb-0.5', bad ? 'text-rose-400' : 'text-[color:var(--workspace-text-muted)]')}>{icon}</div>
                   <p className="text-[8px] uppercase tracking-wide text-[color:var(--theme-accent-icon-dim)]">{label}</p>
-                  <p className={cn('text-[10px] font-bold', bad ? 'text-rose-400' : 'text-[color:var(--hub-stat-label)]')}>{value}</p>
+                  <p className={cn('text-[10px] font-normal', bad ? 'text-rose-400' : 'text-[color:var(--hub-stat-label)]')}>{value}</p>
                 </div>
               ))}
             </div>
             <div className="flex items-center justify-center gap-6">
               <div>
                 <p className="text-[8px] uppercase tracking-wide text-[color:var(--theme-accent-icon-dim)]">Прогресс</p>
-                <p className="text-[10px] font-semibold text-[rgba(255,244,215,0.6)]">{fmt(lead.createdAt)}</p>
+                <p className="text-[10px] font-normal text-[rgba(255,244,215,0.6)]">{fmt(lead.createdAt)}</p>
               </div>
               {lead.commissionUsd != null && (
                 <div>
                   <p className="text-[8px] uppercase tracking-wide text-[color:var(--theme-accent-icon-dim)]">Комиссия</p>
-                  <p className="text-[12px] font-bold text-emerald-400">${lead.commissionUsd.toLocaleString('en-US')}</p>
+                  <p className="text-[12px] font-normal text-emerald-400">${lead.commissionUsd.toLocaleString('en-US')}</p>
                 </div>
               )}
             </div>
@@ -291,7 +291,7 @@ export function LeadsPokerTable() {
 
         {/* Filter bar */}
         <div className="flex items-center gap-3 px-4 py-2 border-b border-[color:var(--hub-tile-icon-border)] flex-wrap">
-          <span className="text-[9px] font-bold uppercase tracking-widest text-[color:var(--hub-stat-label)]">Менеджер</span>
+          <span className="text-[9px] font-normal uppercase tracking-widest text-[color:var(--hub-stat-label)]">Менеджер</span>
           <select
             value={filterManager}
             onChange={(e) => setFilterManager(e.target.value)}
@@ -372,10 +372,10 @@ export function LeadsPokerTable() {
           {/* Manager bar */}
           <div className="flex justify-center">
             <div className="flex items-center gap-2 rounded-full bg-[rgba(0,0,0,0.4)] border border-[color:var(--hub-tile-icon-border)] px-4 py-1.5">
-              <div className="w-6 h-6 rounded-full bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] border border-[color:var(--hub-card-border-hover)] flex items-center justify-center text-[9px] font-bold text-[color:var(--app-text-muted)]">
+              <div className="w-6 h-6 rounded-full bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] border border-[color:var(--hub-card-border-hover)] flex items-center justify-center text-[9px] font-normal text-[color:var(--app-text-muted)]">
                 {avatarText}
               </div>
-              <p className="text-[11px] font-semibold text-[rgba(255,244,215,0.65)]">
+              <p className="text-[11px] font-normal text-[rgba(255,244,215,0.65)]">
                 <span className="text-[color:var(--workspace-text-muted)] uppercase tracking-wide text-[8px] mr-1">Менеджер:</span>
                 {displayedManager}
               </p>

@@ -923,7 +923,7 @@ export function GamesBreakPanel({ cityId }: GamesBreakPanelProps) {
           <div className="flex h-full w-full flex-col overflow-hidden border border-slate-700 bg-slate-950">
             <header className="flex items-start justify-between gap-3 border-b border-slate-700 px-4 py-3 sm:items-center sm:px-5">
               <div className="min-w-0">
-                <h2 className="text-readable-lg font-semibold text-white">Игровая зона</h2>
+                <h2 className="text-readable-lg font-normal text-white">Игровая зона</h2>
                 <p className="text-readable-xs text-slate-300">Выберите игру.</p>
               </div>
               <Button
@@ -955,7 +955,7 @@ export function GamesBreakPanel({ cityId }: GamesBreakPanelProps) {
                         <img src={sleepIconSrc} alt="Менеджмент" className="h-full w-full object-cover" />
                       </div>
                       <div>
-                        <p className="text-readable-sm font-semibold text-white">Менеджмент</p>
+                        <p className="text-readable-sm font-normal text-white">Менеджмент</p>
                         <p className="text-readable-xs text-slate-300">Разбудите спящих и наберите очки.</p>
                       </div>
                     </div>
@@ -976,7 +976,7 @@ export function GamesBreakPanel({ cityId }: GamesBreakPanelProps) {
                         T
                       </div>
                       <div>
-                        <p className="text-readable-sm font-semibold text-white">Тетрис</p>
+                        <p className="text-readable-sm font-normal text-white">Тетрис</p>
                         <p className="text-readable-xs text-slate-300">Собирайте линии и держите темп.</p>
                       </div>
                     </div>
@@ -1009,22 +1009,22 @@ export function GamesBreakPanel({ cityId }: GamesBreakPanelProps) {
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="text-readable-xs text-slate-300">Счет</p>
-                        <p className="text-readable-lg font-semibold text-white">{managementState.score}</p>
+                        <p className="text-readable-lg font-normal text-white">{managementState.score}</p>
                       </div>
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="text-readable-xs text-slate-300">Лучший</p>
-                        <p className="text-readable-lg font-semibold text-white">{managementBestScore}</p>
+                        <p className="text-readable-lg font-normal text-white">{managementBestScore}</p>
                       </div>
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="text-readable-xs text-slate-300">Успешность</p>
-                        <p className="text-readable-lg font-semibold text-white">{managementSuccessRate}%</p>
+                        <p className="text-readable-lg font-normal text-white">{managementSuccessRate}%</p>
                       </div>
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="inline-flex items-center gap-1 text-readable-xs text-slate-300">
                           <Clock3 className="size-3.5" />
                           Время
                         </p>
-                        <p className="text-readable-lg font-semibold text-white">
+                        <p className="text-readable-lg font-normal text-white">
                           {formatTimer(managementState.elapsedSeconds)}
                         </p>
                       </div>
@@ -1065,26 +1065,26 @@ export function GamesBreakPanel({ cityId }: GamesBreakPanelProps) {
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="text-readable-xs text-slate-300">Счет</p>
-                        <p className="text-readable-sm font-semibold text-white">{tetrisState.score}</p>
+                        <p className="text-readable-sm font-normal text-white">{tetrisState.score}</p>
                       </div>
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="text-readable-xs text-slate-300">Лучший</p>
-                        <p className="text-readable-sm font-semibold text-white">{tetrisState.bestScore}</p>
+                        <p className="text-readable-sm font-normal text-white">{tetrisState.bestScore}</p>
                       </div>
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="text-readable-xs text-slate-300">Линии</p>
-                        <p className="text-readable-sm font-semibold text-white">{tetrisState.lines}</p>
+                        <p className="text-readable-sm font-normal text-white">{tetrisState.lines}</p>
                       </div>
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="text-readable-xs text-slate-300">Уровень</p>
-                        <p className="text-readable-sm font-semibold text-white">{tetrisState.level}</p>
+                        <p className="text-readable-sm font-normal text-white">{tetrisState.level}</p>
                       </div>
                       <div className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2">
                         <p className="inline-flex items-center gap-1 text-readable-xs text-slate-300">
                           <Clock3 className="size-3.5" />
                           Время
                         </p>
-                        <p className="text-readable-sm font-semibold text-white">
+                        <p className="text-readable-sm font-normal text-white">
                           {formatTimer(tetrisState.elapsedSeconds)}
                         </p>
                       </div>

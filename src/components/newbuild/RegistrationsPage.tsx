@@ -65,7 +65,7 @@ export default function RegistrationsPage() {
       <DashboardShell scrollMain={false}>
       <div className="flex min-h-0 w-full flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5">
         <div className="shrink-0">
-          <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Панель управления регистрацией</h1>
+          <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Панель управления регистрацией</h1>
           <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
             Реестр регистраций покупателей в проектах девелопера, фильтры и карточка выбранной записи.
           </p>
@@ -74,7 +74,7 @@ export default function RegistrationsPage() {
           <section className="shrink-0 rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -116,23 +116,23 @@ export default function RegistrationsPage() {
           <section className="grid shrink-0 grid-cols-2 gap-2 md:grid-cols-5">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">В выборке</p>
-              <p className="text-xl font-bold text-[color:var(--theme-accent-heading)]">{kpi.total}</p>
+              <p className="text-xl font-normal text-[color:var(--theme-accent-heading)]">{kpi.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Активные</p>
-              <p className="text-xl font-bold text-emerald-400">{kpi.active}</p>
+              <p className="text-xl font-normal text-emerald-400">{kpi.active}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Новые</p>
-              <p className="text-xl font-bold text-blue-400">{kpi.pending}</p>
+              <p className="text-xl font-normal text-blue-400">{kpi.pending}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Завершены</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.completed}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.completed}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Риск</p>
-              <p className="text-xl font-bold text-red-400">{kpi.risk}</p>
+              <p className="text-xl font-normal text-red-400">{kpi.risk}</p>
             </div>
           </section>
 
@@ -140,7 +140,7 @@ export default function RegistrationsPage() {
             <section className="flex min-h-0 flex-col rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex shrink-0 items-center gap-2">
                 <FileText className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Реестр регистраций</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Реестр регистраций</h2>
               </div>
               <div className="min-h-0 flex-1 overflow-auto">
                 <table className="w-full min-w-[560px] border-collapse text-sm">
@@ -183,12 +183,12 @@ export default function RegistrationsPage() {
             <section className="flex min-h-[min(280px,40vh)] flex-col overflow-hidden rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3 lg:min-h-0">
               <div className="mb-2 flex shrink-0 items-center gap-2">
                 <UserRound className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Карточка регистрации</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Карточка регистрации</h2>
               </div>
               {selected ? (
                 <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-0.5">
                   <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-3">
-                    <p className="text-sm font-semibold text-[color:var(--workspace-text)]">{selected.clientName}</p>
+                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{selected.clientName}</p>
                     <p className="mt-1 text-xs text-[color:var(--workspace-text-muted)]">{selected.propertyAddress}</p>
                     {selected.propertyType && (
                       <p className="mt-1 text-xs text-[color:var(--app-text-subtle)]">{selected.propertyType}</p>
@@ -197,19 +197,19 @@ export default function RegistrationsPage() {
                   <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[color:var(--app-text-subtle)]">Статус</p>
-                      <p className="mt-1 font-semibold text-[color:var(--workspace-text)]">{statusLabel(selected.status)}</p>
+                      <p className="mt-1 font-normal text-[color:var(--workspace-text)]">{statusLabel(selected.status)}</p>
                     </div>
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[color:var(--app-text-subtle)]">Застройщик</p>
-                      <p className="mt-1 font-semibold text-[color:var(--workspace-text)]">{selected.developerName ?? '—'}</p>
+                      <p className="mt-1 font-normal text-[color:var(--workspace-text)]">{selected.developerName ?? '—'}</p>
                     </div>
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[color:var(--app-text-subtle)]">Источник лида</p>
-                      <p className="mt-1 font-semibold text-[color:var(--workspace-text)]">{selected.sourceLeadId ?? 'Не указан'}</p>
+                      <p className="mt-1 font-normal text-[color:var(--workspace-text)]">{selected.sourceLeadId ?? 'Не указан'}</p>
                     </div>
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[color:var(--app-text-subtle)]">Ответственный</p>
-                      <p className="mt-1 font-semibold text-[color:var(--workspace-text)]">{selected.agentName}</p>
+                      <p className="mt-1 font-normal text-[color:var(--workspace-text)]">{selected.agentName}</p>
                     </div>
                   </div>
                   <div className="space-y-2 text-xs text-[color:var(--workspace-text-muted)]">
@@ -229,7 +229,7 @@ export default function RegistrationsPage() {
                     </div>
                   )}
                   <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-3">
-                    <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]">
+                    <div className="mb-2 flex items-center gap-2 text-[11px] font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]">
                       <ListChecks className="size-3.5" />
                       Этапы
                     </div>
@@ -270,7 +270,7 @@ export default function RegistrationsPage() {
           <section className="max-h-[min(200px,28vh)] shrink-0 overflow-hidden rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <AlertTriangle className="size-4 text-amber-400" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
             </div>
             <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">По всем регистрациям: просрочка, отклонение или долго в статусе «новая».</p>
             <ul className="max-h-[min(120px,18vh)] space-y-2 overflow-y-auto pr-1">

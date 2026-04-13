@@ -76,7 +76,7 @@ export function CityMailingsPage() {
             </Link>
           </Button>
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--app-text)]">Редактор рассылок</h1>
+            <h1 className="text-2xl font-normal tracking-tight text-[color:var(--app-text)]">Редактор рассылок</h1>
             <p className="text-[color:var(--app-text-muted)]">
               {country?.name} · {city.name}
             </p>
@@ -91,29 +91,29 @@ export function CityMailingsPage() {
       <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
         <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Всего</p>
-          <p className="text-xl font-bold text-[color:var(--gold)]">{mailingKpi.total}</p>
+          <p className="text-xl font-normal text-[color:var(--gold)]">{mailingKpi.total}</p>
         </div>
         <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Отправлено</p>
-          <p className="text-xl font-bold text-emerald-300">{mailingKpi.sent}</p>
+          <p className="text-xl font-normal text-emerald-300">{mailingKpi.sent}</p>
         </div>
         <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В плане</p>
-          <p className="text-xl font-bold text-sky-300">{mailingKpi.scheduled}</p>
+          <p className="text-xl font-normal text-sky-300">{mailingKpi.scheduled}</p>
         </div>
         <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Просрочено</p>
-          <p className="text-xl font-bold text-orange-300">{mailingKpi.overdue}</p>
+          <p className="text-xl font-normal text-orange-300">{mailingKpi.overdue}</p>
         </div>
         <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3 md:col-span-1 col-span-2">
           <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">CRM + ЛК</p>
-          <p className="text-xl font-bold text-violet-300">{mailingKpi.dualChannel}</p>
+          <p className="text-xl font-normal text-violet-300">{mailingKpi.dualChannel}</p>
         </div>
       </div>
 
       {overdueMailings.length > 0 && (
         <div className="rounded-xl border border-orange-500/35 bg-orange-500/[0.07] p-4">
-          <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-orange-200">
+          <div className="mb-2 flex items-center gap-2 text-[11px] font-normal uppercase tracking-wide text-orange-200">
             <AlertTriangle className="size-3.5 shrink-0" />
             Запланировано, но время уже прошло
           </div>
@@ -123,7 +123,7 @@ export function CityMailingsPage() {
                 key={m.id}
                 className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-xs text-[color:var(--app-text-muted)]"
               >
-                <span className="font-semibold text-[color:var(--app-text)]">{m.title}</span>
+                <span className="font-normal text-[color:var(--app-text)]">{m.title}</span>
                 {m.scheduledAt && (
                   <span className="ml-2 text-[10px]">
                     план: {new Date(m.scheduledAt).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' })}

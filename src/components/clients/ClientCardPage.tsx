@@ -84,14 +84,14 @@ export function ClientCardPage() {
                 }
               </div>
               <div>
-                <div style={{ fontSize: 22, fontWeight: 700, color: C.white }}>{client.name}</div>
+                <div style={{ fontSize: 22, fontWeight: 400, color: C.white }}>{client.name}</div>
                 <div style={{ fontSize: 12, color: C.whiteLow, marginTop: 3 }}>
                   {client.type === 'company' ? 'Юридическое лицо' : 'Физическое лицо'} · {client.source}
                 </div>
                 <div style={{ marginTop: 6 }}>
                   <span style={{
                     fontSize: 10,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     padding: '3px 8px',
                     borderRadius: 20,
                     background: 'rgba(201,168,76,0.1)',
@@ -114,7 +114,7 @@ export function ClientCardPage() {
                 borderRadius: 7,
                 color: C.whiteMid,
                 fontSize: 11,
-                fontWeight: 600,
+                fontWeight: 400,
                 cursor: 'pointer',
               }}>
                 <Edit size={12} /> Редактировать
@@ -129,7 +129,7 @@ export function ClientCardPage() {
                   borderRadius: 7,
                   color: C.gold,
                   fontSize: 11,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   letterSpacing: '0.06em',
                   cursor: 'pointer',
                 }}
@@ -158,12 +158,12 @@ export function ClientCardPage() {
             {client.requestType && (
               <div style={{ fontSize: 13, color: C.whiteLow }}>
                 Тип запроса:{' '}
-                <span style={{ color: C.whiteMid, fontWeight: 600 }}>{CLIENT_REQUEST_TYPE_LABEL[client.requestType]}</span>
+                <span style={{ color: C.whiteMid, fontWeight: 400 }}>{CLIENT_REQUEST_TYPE_LABEL[client.requestType]}</span>
               </div>
             )}
             {client.budget && (
               <div style={{ fontSize: 13, color: C.whiteLow }}>
-                Бюджет: <span style={{ color: C.whiteMid, fontWeight: 600 }}>{client.budget}</span>
+                Бюджет: <span style={{ color: C.whiteMid, fontWeight: 400 }}>{client.budget}</span>
               </div>
             )}
           </div>
@@ -178,7 +178,7 @@ export function ClientCardPage() {
               color: C.whiteMid,
               borderLeft: `3px solid rgba(201,168,76,0.4)`,
             }}>
-              <span style={{ color: C.whiteLow, fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' as const }}>Запрос: </span>
+              <span style={{ color: C.whiteLow, fontSize: 11, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase' as const }}>Запрос: </span>
               {client.interests}
             </div>
           )}
@@ -217,14 +217,14 @@ export function ClientCardPage() {
               <div key={stat.label} style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 10, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
                 {stat.icon}
                 <div>
-                  <div style={{ fontSize: 24, fontWeight: 700, color: C.white }}>{stat.value}</div>
+                  <div style={{ fontSize: 24, fontWeight: 400, color: C.white }}>{stat.value}</div>
                   <div style={{ fontSize: 11, color: C.whiteLow }}>{stat.label}</div>
                 </div>
               </div>
             ))}
             {client.notes && (
               <div style={{ gridColumn: '1 / -1', background: C.card, border: `1px solid ${C.border}`, borderRadius: 10, padding: '16px 20px' }}>
-                <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 8 }}>Заметки</div>
+                <div style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 8 }}>Заметки</div>
                 <div style={{ fontSize: 13, color: C.whiteMid }}>{client.notes}</div>
               </div>
             )}
@@ -244,7 +244,7 @@ export function ClientCardPage() {
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: C.gold }}>{item.type}</span>
+                      <span style={{ fontSize: 12, fontWeight: 400, color: C.gold }}>{item.type}</span>
                       <span style={{ fontSize: 11, color: C.whiteLow }}>— {item.author}</span>
                     </div>
                     <span style={{ fontSize: 11, color: C.whiteLow }}>{item.date}</span>

@@ -92,7 +92,7 @@ export function ManagerDashboard() {
                 onClick={() => navigate('/dashboard/leads')}
                 style={{
                   fontSize: 10,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   color: C.gold,
                   background: 'transparent',
                   border: 'none',
@@ -123,7 +123,7 @@ export function ManagerDashboard() {
                 {!lead.urgent && <Users size={14} color={C.whiteLow} />}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13, color: C.white }}>
-                    <span style={{ color: C.gold, fontWeight: 600 }}>{lead.source}</span> · {lead.topic}
+                    <span style={{ color: C.gold, fontWeight: 400 }}>{lead.source}</span> · {lead.topic}
                   </div>
                   <div style={{ fontSize: 11, color: C.whiteLow }}>{lead.time}</div>
                 </div>
@@ -141,7 +141,7 @@ export function ManagerDashboard() {
                 borderRadius: 8,
                 color: C.gold,
                 fontSize: 11,
-                fontWeight: 700,
+                fontWeight: 400,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
                 cursor: 'pointer',
@@ -169,7 +169,7 @@ export function ManagerDashboard() {
                 <div key={item.label}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                     <span style={{ fontSize: 12, color: C.whiteMid }}>{item.label}</span>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: item.color }}>{pct}%</span>
+                    <span style={{ fontSize: 12, fontWeight: 400, color: item.color }}>{pct}%</span>
                   </div>
                   <div style={{ height: 8, background: 'rgba(255,255,255,0.08)', borderRadius: 4 }}>
                     <div style={{ height: '100%', width: `${pct}%`, background: item.color, borderRadius: 4, transition: 'width 0.5s' }} />

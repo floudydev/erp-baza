@@ -32,8 +32,8 @@ function TrendBadge({ trendPercent, size = 'sm' }: { trendPercent: number; size?
     <span
       className={cn(
         size === 'lg'
-          ? 'inline-flex items-center gap-1.5 whitespace-nowrap text-[20px] font-bold leading-none'
-          : 'inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-semibold leading-none',
+          ? 'inline-flex items-center gap-1.5 whitespace-nowrap text-[20px] font-normal leading-none'
+          : 'inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-normal leading-none',
         trendTextColor
       )}
     >
@@ -60,8 +60,8 @@ export function ReferralsStatCard({
 
       <div className="flex min-w-0 items-end justify-center gap-3">
         <div className="flex min-w-0 flex-col items-center gap-0.5">
-          <span className="text-[10px] font-semibold uppercase leading-none tracking-wide text-slate-500">L1</span>
-          <span className="truncate text-[26px] font-semibold leading-none tracking-tight text-slate-900">
+          <span className="text-[10px] font-normal uppercase leading-none tracking-wide text-slate-500">L1</span>
+          <span className="truncate text-[26px] font-normal leading-none tracking-tight text-slate-900">
             {valueL1.toLocaleString('ru-RU')}
           </span>
         </div>
@@ -69,8 +69,8 @@ export function ReferralsStatCard({
         <span className="h-8 w-px shrink-0 bg-slate-200" />
 
         <div className="flex min-w-0 flex-col items-center gap-0.5">
-          <span className="text-[10px] font-semibold uppercase leading-none tracking-wide text-slate-500">L2</span>
-          <span className="truncate text-[26px] font-semibold leading-none tracking-tight text-slate-900">
+          <span className="text-[10px] font-normal uppercase leading-none tracking-wide text-slate-500">L2</span>
+          <span className="truncate text-[26px] font-normal leading-none tracking-tight text-slate-900">
             {valueL2.toLocaleString('ru-RU')}
           </span>
         </div>
@@ -94,19 +94,19 @@ export function ReferralsStatCard({
         >
           <div className="grid grid-cols-2 gap-3 border-b border-slate-200 pb-1.5">
             <div className="flex flex-col items-center gap-1">
-              <span className="text-[10px] font-semibold uppercase leading-none text-slate-500">L1</span>
+              <span className="text-[10px] font-normal uppercase leading-none text-slate-500">L1</span>
               {typeof trendPercentL1 === 'number' ? (
                 <TrendBadge trendPercent={trendPercentL1} size="lg" />
               ) : (
-                <span className="text-[20px] font-bold leading-none text-slate-400">—</span>
+                <span className="text-[20px] font-normal leading-none text-slate-400">—</span>
               )}
             </div>
             <div className="flex flex-col items-center gap-1">
-              <span className="text-[10px] font-semibold uppercase leading-none text-slate-500">L2</span>
+              <span className="text-[10px] font-normal uppercase leading-none text-slate-500">L2</span>
               {typeof trendPercentL2 === 'number' ? (
                 <TrendBadge trendPercent={trendPercentL2} size="lg" />
               ) : (
-                <span className="text-[20px] font-bold leading-none text-slate-400">—</span>
+                <span className="text-[20px] font-normal leading-none text-slate-400">—</span>
               )}
             </div>
           </div>

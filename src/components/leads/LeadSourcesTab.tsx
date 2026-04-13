@@ -75,7 +75,7 @@ export function LeadSourcesTab() {
 
       <Card className="leads-card">
         <CardHeader>
-          <CardTitle className="text-base font-semibold">Источник лидов</CardTitle>
+          <CardTitle className="text-base font-normal">Источник лидов</CardTitle>
           <p className="text-sm text-slate-600">
             Всего в облаке: <span className="font-medium tabular-nums">{total}</span> лидов
           </p>
@@ -95,7 +95,7 @@ export function LeadSourcesTab() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-slate-700">{CHANNEL_LABELS[channel]}</p>
-                      <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900">{count}</p>
+                      <p className="mt-1 text-2xl font-normal tabular-nums text-slate-900">{count}</p>
                       <p className="text-xs text-slate-500">{pct}% от общего</p>
                     </div>
                     <ChevronRight className="size-5 shrink-0 text-slate-400" />

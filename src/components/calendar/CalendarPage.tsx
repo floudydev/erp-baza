@@ -141,7 +141,7 @@ export function CalendarPage() {
                 marginBottom: 10,
               }}
             >
-              <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--app-text)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
+              <div style={{ fontSize: 20, fontWeight: 400, color: 'var(--app-text)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
                 {MONTH_NAMES[month]} <span style={{ color: 'var(--gold)' }}>{year}</span>
               </div>
               <div style={{ display: 'flex', gap: 6 }}>
@@ -169,7 +169,7 @@ export function CalendarPage() {
                     borderRadius: 8,
                     color: 'var(--gold)',
                     fontSize: 12,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     cursor: 'pointer',
                   }}
                 >
@@ -206,7 +206,7 @@ export function CalendarPage() {
                   key={d}
                   style={{
                     fontSize: 10,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     letterSpacing: '0.06em',
                     textTransform: 'uppercase' as const,
                     color: 'var(--app-text-subtle)',
@@ -315,13 +315,13 @@ export function CalendarPage() {
                             whiteSpace: 'nowrap' as const,
                           }}
                         >
-                          <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{ev.time}</span>{' '}
+                          <span style={{ color: 'var(--gold)', fontWeight: 400 }}>{ev.time}</span>{' '}
                           {ev.title}
                         </div>
                       ))}
                     </div>
                     {dayEvents.length > 2 && (
-                      <div style={{ fontSize: 9, fontWeight: 700, color: 'rgba(201,168,76,0.85)', flexShrink: 0 }}>
+                      <div style={{ fontSize: 9, fontWeight: 400, color: 'rgba(201,168,76,0.85)', flexShrink: 0 }}>
                         +{dayEvents.length - 2}
                       </div>
                     )}
@@ -369,7 +369,7 @@ export function CalendarPage() {
                   <div
                     style={{
                       fontSize: 10,
-                      fontWeight: 700,
+                      fontWeight: 400,
                       letterSpacing: '0.12em',
                       textTransform: 'uppercase' as const,
                       color: 'rgba(201,168,76,0.85)',
@@ -378,7 +378,7 @@ export function CalendarPage() {
                   >
                     Выбранный день
                   </div>
-                  <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--app-text)', lineHeight: 1.25 }}>
+                  <div style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)', lineHeight: 1.25 }}>
                     {new Date(selectedDate + 'T12:00:00').toLocaleDateString('ru-RU', {
                       weekday: 'long',
                       day: 'numeric',
@@ -398,7 +398,7 @@ export function CalendarPage() {
                     borderRadius: 8,
                     color: 'var(--gold)',
                     fontSize: 11,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     cursor: 'pointer',
                     flexShrink: 0,
                   }}
@@ -455,7 +455,7 @@ export function CalendarPage() {
                         <span
                           style={{
                             fontSize: 10,
-                            fontWeight: 800,
+                            fontWeight: 400,
                             color: EVENT_TYPE_COLORS[ev.type],
                             letterSpacing: '0.04em',
                             textTransform: 'uppercase' as const,
@@ -466,7 +466,7 @@ export function CalendarPage() {
                         <span
                           style={{
                             fontSize: 12,
-                            fontWeight: 700,
+                            fontWeight: 400,
                             color: 'var(--gold)',
                             display: 'flex',
                             alignItems: 'center',
@@ -477,7 +477,7 @@ export function CalendarPage() {
                           <Clock size={12} /> {ev.time}
                         </span>
                       </div>
-                      <div style={{ fontSize: 13, color: 'var(--app-text)', fontWeight: 600, marginBottom: 6, lineHeight: 1.35 }}>
+                      <div style={{ fontSize: 13, color: 'var(--app-text)', fontWeight: 400, marginBottom: 6, lineHeight: 1.35 }}>
                         {ev.title}
                       </div>
                       {ev.client && (

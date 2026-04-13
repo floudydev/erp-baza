@@ -66,7 +66,7 @@ export function StaticKpiCards({ data, referralsLabel = "Рефералы L1", s
                             </div>
                             <div className="min-w-0">
                                 <p className="text-base font-medium leading-snug text-slate-800 break-words">{kpi.label}</p>
-                                <p className="text-2xl font-bold leading-none text-slate-900 tabular-nums">
+                                <p className="text-2xl font-normal leading-none text-slate-900 tabular-nums">
                                     {value.toLocaleString("ru-RU")}
                                 </p>
                             </div>

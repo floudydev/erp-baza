@@ -296,7 +296,7 @@ function FieldShell({
   return (
     <label className="space-y-1">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[12px] font-semibold text-[color:var(--workspace-text)]">
+        <span className="text-[12px] font-normal text-[color:var(--workspace-text)]">
           {label}
           {required && <span className="ml-1 text-emerald-400">*</span>}
         </span>
@@ -334,7 +334,7 @@ function ChoiceTile({
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className={cn(compact ? 'text-[13px]' : 'text-[14px]', 'font-semibold leading-tight text-[color:var(--workspace-text)]')}>{title}</div>
+          <div className={cn(compact ? 'text-[13px]' : 'text-[14px]', 'font-normal leading-tight text-[color:var(--workspace-text)]')}>{title}</div>
           {description && !compact && <div className="mt-0.5 text-[12px] leading-snug text-[color:var(--hub-desc)]">{description}</div>}
         </div>
         <div
@@ -517,7 +517,7 @@ function FileField({
           <Upload className="size-3.5" />
         </div>
         <div className="min-w-0">
-          <div className="text-[13px] font-semibold text-[color:var(--workspace-text)]">{title}</div>
+          <div className="text-[13px] font-normal text-[color:var(--workspace-text)]">{title}</div>
           <div className="mt-0.5 text-[11px] leading-relaxed text-[color:var(--hub-stat-label)]">{hint}</div>
           {fileNames.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -770,7 +770,7 @@ export function PropertyWizardDialog({
       <div className="space-y-4">
         <section className="space-y-2.5">
           <div>
-            <h3 className="text-[15px] font-semibold text-[color:var(--workspace-text)]">1. Сегмент объекта</h3>
+            <h3 className="text-[15px] font-normal text-[color:var(--workspace-text)]">1. Сегмент объекта</h3>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {categoryOptions.map((option) => (
@@ -787,7 +787,7 @@ export function PropertyWizardDialog({
 
         <section className="space-y-2.5">
           <div>
-            <h3 className="text-[15px] font-semibold text-[color:var(--workspace-text)]">2. Тип карточки</h3>
+            <h3 className="text-[15px] font-normal text-[color:var(--workspace-text)]">2. Тип карточки</h3>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {allowedTypes.map((option) => (
@@ -957,7 +957,7 @@ export function PropertyWizardDialog({
       <div className="space-y-4">
         <section className="rounded-[20px] border border-[var(--hub-tile-icon-border)] bg-[var(--hub-action-hover)] p-3.5">
           <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-            <div className="text-[15px] font-semibold text-[color:var(--workspace-text)]">Адрес и геоточка</div>
+            <div className="text-[15px] font-normal text-[color:var(--workspace-text)]">Адрес и геоточка</div>
 
             <Button
               type="button"
@@ -982,7 +982,7 @@ export function PropertyWizardDialog({
 
               <div className="rounded-[18px] border border-[var(--hub-tile-icon-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-3.5 py-3">
                   <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--theme-accent-icon-dim)]">Координаты</div>
-                  <div className="mt-2 text-[13px] font-semibold text-[color:var(--workspace-text)]">{mapCoordinatesLabel}</div>
+                  <div className="mt-2 text-[13px] font-normal text-[color:var(--workspace-text)]">{mapCoordinatesLabel}</div>
                   <div className="mt-1 text-[12px] text-[color:var(--hub-desc)]">{mapLocationLabel}</div>
               </div>
 
@@ -1020,13 +1020,13 @@ export function PropertyWizardDialog({
                 <div className="flex size-14 items-center justify-center rounded-[20px] border border-emerald-400/30 bg-emerald-400/12 text-emerald-300 transition-colors group-hover:bg-emerald-400/18">
                   <MapPinned className="size-6" />
                 </div>
-                <div className="mt-3 text-[16px] font-semibold tracking-[0.08em] text-[color:var(--workspace-text)]">МЕСТО ПОД КАРТУ</div>
+                <div className="mt-3 text-[16px] font-normal tracking-[0.08em] text-[color:var(--workspace-text)]">МЕСТО ПОД КАРТУ</div>
                 <div className="mt-2 text-[12px] text-[color:var(--hub-desc)]">Нажмите, чтобы открыть карту и поставить точку</div>
               </button>
 
               <div className="mt-4 rounded-[18px] border border-[color:var(--hub-tile-icon-border)] bg-[color-mix(in_srgb,var(--rail-bg)_80%,transparent)] p-3.5">
                 <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--theme-accent-icon-dim)]">Выбранная точка</div>
-                <div className="mt-2 text-[14px] font-semibold text-[color:var(--workspace-text)]">{mapLocationLabel}</div>
+                <div className="mt-2 text-[14px] font-normal text-[color:var(--workspace-text)]">{mapLocationLabel}</div>
                 <div className="mt-1 text-[12px] text-[color:var(--hub-desc)]">{mapCoordinatesLabel}</div>
               </div>
             </div>
@@ -1359,11 +1359,11 @@ export function PropertyWizardDialog({
               </div>
 
               <div className="pointer-events-none max-h-0 overflow-hidden rounded-[18px] border border-[var(--hub-tile-icon-border)] bg-[rgba(255,255,255,0.04)] opacity-0 transition-all duration-200 group-hover/commission:pointer-events-auto group-hover/commission:max-h-[420px] group-hover/commission:p-4 group-hover/commission:opacity-100 group-focus-within/commission:pointer-events-auto group-focus-within/commission:max-h-[420px] group-focus-within/commission:p-4 group-focus-within/commission:opacity-100">
-                <div className="text-[12px] font-semibold text-[color:var(--workspace-text)]">Рекомендации по выбору комиссии</div>
+                <div className="text-[12px] font-normal text-[color:var(--workspace-text)]">Рекомендации по выбору комиссии</div>
                 <div className="mt-3 space-y-2 text-[13px] leading-relaxed text-[color:var(--app-text-muted)]">
                   {COMMISSION_OPTIONS.map((option) => (
                     <div key={option.value}>
-                      <span className="font-semibold text-[color:var(--workspace-text)]">{option.label}</span>
+                      <span className="font-normal text-[color:var(--workspace-text)]">{option.label}</span>
                       <span className="text-[color:var(--hub-body)]">. {option.description}</span>
                     </div>
                   ))}
@@ -1473,7 +1473,7 @@ export function PropertyWizardDialog({
             <aside className="flex min-h-0 flex-col border-b border-[color:var(--hub-tile-icon-border)] bg-[linear-gradient(180deg,_rgba(8,30,23,0.94),_rgba(7,24,19,0.9))] p-3 lg:border-r lg:border-b-0 xl:p-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-[17px] font-semibold leading-[1.05] text-[color:var(--workspace-text)]">{pageTitle}</h2>
+                  <h2 className="text-[17px] font-normal leading-[1.05] text-[color:var(--workspace-text)]">{pageTitle}</h2>
                   <p className="mt-1 text-[12px] leading-snug text-[color:var(--hub-desc)]">
                     Пошаговая сборка карточки.
                   </p>
@@ -1516,7 +1516,7 @@ export function PropertyWizardDialog({
                     >
                         <div
                           className={cn(
-                          'flex size-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-semibold',
+                          'flex size-7 shrink-0 items-center justify-center rounded-full border text-[10px] font-normal',
                           active
                             ? 'border-emerald-300/40 bg-emerald-400/10 text-emerald-300'
                             : 'border-[var(--hub-tile-icon-border)] bg-[var(--hub-action-hover)] text-[var(--theme-accent-link-dim)]',
@@ -1527,7 +1527,7 @@ export function PropertyWizardDialog({
                        <div className="min-w-0 flex-1">
                          <div className="flex min-w-0 items-center gap-1.5">
                            <Icon className={cn('size-3.5 shrink-0', active ? 'text-emerald-300' : 'text-[color:var(--hub-stat-label)]')} />
-                           <span className="truncate text-[13px] font-semibold leading-snug text-[color:var(--workspace-text)]">{step.title}</span>
+                           <span className="truncate text-[13px] font-normal leading-snug text-[color:var(--workspace-text)]">{step.title}</span>
                          </div>
                        </div>
                      </button>
@@ -1539,7 +1539,7 @@ export function PropertyWizardDialog({
             <section className="flex min-h-0 flex-col">
               <div className="border-b border-[color:var(--hub-tile-icon-border)] px-4 py-3 xl:px-5 xl:py-3.5">
                 <DialogHeader className="text-left">
-                  <div className="inline-flex w-fit items-center rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                  <div className="inline-flex w-fit items-center rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-normal uppercase tracking-[0.14em] text-emerald-300">
                     {stepBadgeLabel}
                   </div>
                   <DialogTitle className="min-w-0 break-words text-[22px] leading-tight text-[color:var(--workspace-text)]">{currentStep.title}</DialogTitle>
@@ -1614,7 +1614,7 @@ export function PropertyWizardDialog({
             <aside className="hidden min-h-0 flex-col border-l border-[color:var(--hub-tile-icon-border)] bg-[linear-gradient(180deg,_rgba(10,31,24,0.9),_rgba(7,23,18,0.94))] p-4 xl:flex">
               <div>
                 <div className="text-[10px] uppercase tracking-[0.2em] text-[color:var(--theme-accent-icon-dim)]">Preview</div>
-                <h3 className="mt-1.5 text-[18px] font-semibold leading-[1.05] text-[color:var(--workspace-text)]">Черновик объявления</h3>
+                <h3 className="mt-1.5 text-[18px] font-normal leading-[1.05] text-[color:var(--workspace-text)]">Черновик объявления</h3>
               </div>
 
               <div className="mt-3 flex-1 overflow-y-auto">
@@ -1641,10 +1641,10 @@ export function PropertyWizardDialog({
                     </span>
                   </div>
 
-                  <div className="mt-3 text-[22px] font-semibold leading-none text-emerald-300">{previewPriceLabel}</div>
+                  <div className="mt-3 text-[22px] font-normal leading-none text-emerald-300">{previewPriceLabel}</div>
                   <div className="mt-1 text-[11px] leading-snug text-[color:var(--hub-desc)]">{previewPricePerM2Label}</div>
 
-                  <div className="mt-3 line-clamp-3 text-[16px] font-semibold leading-snug text-[color:var(--workspace-text)]">
+                  <div className="mt-3 line-clamp-3 text-[16px] font-normal leading-snug text-[color:var(--workspace-text)]">
                     {previewProperty.title}
                   </div>
 
@@ -1664,7 +1664,7 @@ export function PropertyWizardDialog({
                     {previewFacts.map((item) => (
                       <div key={item.label} className="min-w-0 rounded-[14px] border border-[var(--hub-action-hover)] bg-[color-mix(in_srgb,var(--rail-bg)_80%,transparent)] p-2">
                         <div className="truncate text-[10px] tracking-[0.08em] text-[color:var(--theme-accent-icon-dim)]">{item.label}</div>
-                        <div className="mt-1 truncate text-[12px] font-semibold text-[color:var(--workspace-text)]">{item.value}</div>
+                        <div className="mt-1 truncate text-[12px] font-normal text-[color:var(--workspace-text)]">{item.value}</div>
                       </div>
                     ))}
                   </div>
@@ -1678,7 +1678,7 @@ export function PropertyWizardDialog({
               <div className="flex h-full max-h-[760px] w-full max-w-[980px] flex-col overflow-hidden rounded-[30px] border border-[var(--hub-card-border)] bg-[linear-gradient(180deg,_rgba(9,34,27,0.98),_rgba(6,20,16,0.98))] shadow-[0_28px_80px_rgba(0,0,0,0.5)]">
                 <div className="flex items-start justify-between gap-4 border-b border-[color:var(--hub-tile-icon-border)] px-5 py-4">
                   <div>
-                    <div className="text-[18px] font-semibold text-[color:var(--workspace-text)]">Карта локации</div>
+                    <div className="text-[18px] font-normal text-[color:var(--workspace-text)]">Карта локации</div>
                     <div className="mt-1 text-[13px] text-[color:var(--hub-desc)]">
                       Открой карту и поставь точку кликом.
                     </div>
@@ -1697,7 +1697,7 @@ export function PropertyWizardDialog({
                   <div className="border-b border-[color:var(--hub-tile-icon-border)] bg-[color-mix(in_srgb,var(--rail-bg)_70%,transparent)] p-5 lg:border-r lg:border-b-0">
                     <div className="rounded-[20px] border border-[var(--hub-tile-icon-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] p-4">
                       <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--theme-accent-icon-dim)]">Текущая точка</div>
-                      <div className="mt-2 text-[15px] font-semibold text-[color:var(--workspace-text)]">{mapLocationLabel}</div>
+                      <div className="mt-2 text-[15px] font-normal text-[color:var(--workspace-text)]">{mapLocationLabel}</div>
                       <div className="mt-1 text-[12px] text-[color:var(--hub-desc)]">{mapCoordinatesLabel}</div>
                     </div>
                     <div className="mt-4 grid gap-2">
@@ -1749,7 +1749,7 @@ export function PropertyWizardDialog({
                       </div>
                       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                         <div className="rounded-[24px] border border-dashed border-[color:var(--hub-card-border)] bg-[color-mix(in srgb, var(--rail-bg) 85%, transparent)] px-8 py-5 text-center shadow-[0_20px_60px_rgba(0,0,0,0.2)]">
-                          <div className="text-[22px] font-semibold tracking-[0.08em] text-[color:var(--workspace-text)]">МЕСТО ПОД КАРТУ</div>
+                          <div className="text-[22px] font-normal tracking-[0.08em] text-[color:var(--workspace-text)]">МЕСТО ПОД КАРТУ</div>
                         </div>
                       </div>
                       {selectedMapPoint && (

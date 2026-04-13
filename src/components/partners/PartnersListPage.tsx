@@ -49,7 +49,7 @@ const S = {
     fontFamily: "'Montserrat', sans-serif",
     background: 'var(--app-bg)',
   } as React.CSSProperties,
-  title: { fontSize: 22, fontWeight: 700, color: 'var(--theme-accent-heading)', marginBottom: 4 } as React.CSSProperties,
+  title: { fontSize: 22, fontWeight: 400, color: 'var(--theme-accent-heading)', marginBottom: 4 } as React.CSSProperties,
   sub: { fontSize: 12, color: 'var(--hub-desc)', letterSpacing: '0.06em', marginBottom: 24 } as React.CSSProperties,
 }
 
@@ -113,26 +113,26 @@ export function PartnersListPage() {
         <div style={S.sub}>Рефералы · Посредники · Собственники</div>
 
         <p className="mb-4 text-[11px] text-[color:var(--app-text-subtle)]">
-          В базе <span className="font-semibold text-[color:var(--workspace-text)]">{totalInDb}</span> записей · KPI ниже считаются по текущей выдаче
+          В базе <span className="font-normal text-[color:var(--workspace-text)]">{totalInDb}</span> записей · KPI ниже считаются по текущей выдаче
         </p>
 
         <div className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-4">
           <div className="rounded-xl border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-4">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]">В выдаче</div>
-            <div className="mt-1 text-xl font-bold text-[color:var(--gold)]">{kpi.count}</div>
+            <div className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]">В выдаче</div>
+            <div className="mt-1 text-xl font-normal text-[color:var(--gold)]">{kpi.count}</div>
             <div className="mt-0.5 text-[10px] text-[color:var(--app-text-subtle)]">активных: {kpi.active}</div>
           </div>
           <div className="rounded-xl border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-4">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]">Лидов передано</div>
-            <div className="mt-1 text-xl font-bold text-blue-300">{kpi.leads}</div>
+            <div className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]">Лидов передано</div>
+            <div className="mt-1 text-xl font-normal text-blue-300">{kpi.leads}</div>
           </div>
           <div className="rounded-xl border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-4">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]">Комиссия всего</div>
-            <div className="mt-1 text-xl font-bold text-emerald-300">{FMT.format(kpi.commission)}</div>
+            <div className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]">Комиссия всего</div>
+            <div className="mt-1 text-xl font-normal text-emerald-300">{FMT.format(kpi.commission)}</div>
           </div>
           <div className="rounded-xl border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-4">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]">Баланс к выплате</div>
-            <div className="mt-1 text-xl font-bold text-amber-200">{FMT.format(kpi.balance)}</div>
+            <div className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]">Баланс к выплате</div>
+            <div className="mt-1 text-xl font-normal text-amber-200">{FMT.format(kpi.balance)}</div>
           </div>
         </div>
 
@@ -208,7 +208,7 @@ export function PartnersListPage() {
             className="mb-5 rounded-xl border border-amber-500/35 bg-amber-500/[0.06] p-4"
             style={{ borderStyle: 'solid' }}
           >
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-amber-200">
+            <div className="mb-2 flex items-center gap-2 text-[11px] font-normal uppercase tracking-wide text-amber-200">
               <AlertTriangle className="size-3.5 shrink-0" />
               Требуют внимания
             </div>
@@ -225,7 +225,7 @@ export function PartnersListPage() {
                       onClick={() => navigate(`/dashboard/partners/${p.id}`)}
                       className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-left text-xs transition-colors hover:bg-[var(--hub-card-bg-hover)]"
                     >
-                      <span className="font-semibold text-[color:var(--app-text)]">{p.name}</span>
+                      <span className="font-normal text-[color:var(--app-text)]">{p.name}</span>
                       <span className="text-[10px] text-[color:var(--app-text-subtle)]">{reasons.join(' · ')}</span>
                     </button>
                   </li>
@@ -264,7 +264,7 @@ export function PartnersListPage() {
                 background: `${TYPE_COLORS[partner.type]}18`,
                 border: `1px solid ${TYPE_COLORS[partner.type]}44`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 16, fontWeight: 700, color: TYPE_COLORS[partner.type],
+                fontSize: 16, fontWeight: 400, color: TYPE_COLORS[partner.type],
               }}>
                 {partner.name[0]}
               </div>
@@ -272,18 +272,18 @@ export function PartnersListPage() {
               {/* Info */}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
-                  <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--app-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--app-text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {partner.name}
                   </span>
                   <span style={{
-                    fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
                     color: TYPE_COLORS[partner.type], background: `${TYPE_COLORS[partner.type]}18`,
                     padding: '2px 6px', borderRadius: 4,
                   }}>
                     {PARTNER_TYPE_LABELS[partner.type]}
                   </span>
                   <span style={{
-                    fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
                     color: STATUS_COLORS[partner.status], background: `${STATUS_COLORS[partner.status]}18`,
                     padding: '2px 6px', borderRadius: 4,
                   }}>
@@ -298,14 +298,14 @@ export function PartnersListPage() {
                 <div style={{ textAlign: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, justifyContent: 'center' }}>
                     <Users size={11} color="var(--app-text-subtle)" />
-                    <span style={{ fontSize: 15, fontWeight: 700, color: '#60a5fa' }}>{partner.leadsCount}</span>
+                    <span style={{ fontSize: 15, fontWeight: 400, color: '#60a5fa' }}>{partner.leadsCount}</span>
                   </div>
                   <div style={{ fontSize: 9, color: 'var(--app-text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>лидов</div>
                 </div>
                 <div style={{ textAlign: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, justifyContent: 'center' }}>
                     <Wallet size={11} color="var(--app-text-subtle)" />
-                    <span style={{ fontSize: 15, fontWeight: 700, color: partner.balance > 0 ? '#4ade80' : 'var(--app-text-subtle)' }}>
+                    <span style={{ fontSize: 15, fontWeight: 400, color: partner.balance > 0 ? '#4ade80' : 'var(--app-text-subtle)' }}>
                       {FMT.format(partner.balance)}
                     </span>
                   </div>

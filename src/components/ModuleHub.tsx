@@ -79,7 +79,7 @@ export default function ModuleHub({
             {moduleIcon}
           </div>
           <div>
-            <h1 style={{ margin: 0, fontSize: 30, fontWeight: 900, color: 'var(--theme-accent-heading)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1.1 }}>
+            <h1 style={{ margin: 0, fontSize: 30, fontWeight: 400, color: 'var(--theme-accent-heading)', letterSpacing: '0.02em', lineHeight: 1.1 }}>
               {moduleName}
             </h1>
           </div>
@@ -103,8 +103,8 @@ export default function ModuleHub({
               border: '1px solid color-mix(in srgb, var(--gold) 40%, transparent)',
               borderRadius: 'var(--section-cta-radius)',
               color: 'var(--theme-accent-heading)',
-              fontSize: 12, fontWeight: 600,
-              letterSpacing: '0.06em',
+              fontSize: 12, fontWeight: 400,
+              letterSpacing: '0.04em',
               cursor: 'pointer',
               transition: 'background 0.15s',
             }}
@@ -155,9 +155,9 @@ export default function ModuleHub({
               {s.badge === 'soon' && (
                 <span style={{
                   position: 'absolute', top: 14, right: 14,
-                  fontSize: 8, fontWeight: 700, padding: '3px 8px', borderRadius: 3,
+                  fontSize: 8, fontWeight: 400, padding: '3px 8px', borderRadius: 3,
                   background: 'color-mix(in srgb, var(--gold) 15%, transparent)', color: 'var(--hub-badge-soon-fg)',
-                  letterSpacing: '0.1em', textTransform: 'uppercase',
+                  letterSpacing: '0.08em',
                 }}>СКОРО</span>
               )}
 
@@ -187,10 +187,9 @@ export default function ModuleHub({
                 style={{
                   margin: 0,
                   fontSize: 'clamp(10px, 1.05vw, 13px)',
-                  fontWeight: 700,
+                  fontWeight: 400,
                   color: 'var(--theme-accent-heading)',
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
+                  letterSpacing: '0.03em',
                   lineHeight: 1.3,
                 }}
               >
@@ -215,10 +214,10 @@ export default function ModuleHub({
         }}>
           {stats.map((stat, i) => (
             <div key={i}>
-              <div style={{ fontSize: 9, color: 'var(--hub-stat-label)', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: 6 }}>
+              <div style={{ fontSize: 9, color: 'var(--hub-stat-label)', letterSpacing: '0.12em', marginBottom: 6 }}>
                 {stat.label}
               </div>
-              <div style={{ fontSize: 24, fontWeight: 700, color: 'var(--workspace-text)', letterSpacing: '-0.02em', lineHeight: 1 }}>
+              <div style={{ fontSize: 24, fontWeight: 400, color: 'var(--workspace-text)', letterSpacing: '-0.01em', lineHeight: 1 }}>
                 {stat.value}
               </div>
               {stat.sub && (

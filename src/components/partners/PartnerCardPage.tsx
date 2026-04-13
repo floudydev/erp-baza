@@ -77,21 +77,21 @@ export function PartnerCardPage() {
             width: 60, height: 60, borderRadius: '50%', flexShrink: 0,
             background: 'color-mix(in srgb, var(--gold) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--gold) 30%, transparent)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 22, fontWeight: 700, color: S.gold,
+            fontSize: 22, fontWeight: 400, color: S.gold,
           }}>
             {partner.name[0]}
           </div>
           <div style={{ flex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-              <span style={{ fontSize: 20, fontWeight: 700, color: S.gold }}>{partner.name}</span>
+              <span style={{ fontSize: 20, fontWeight: 400, color: S.gold }}>{partner.name}</span>
               <span style={{
-                fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: '#60a5fa', background: 'rgba(96,165,250,0.12)', padding: '3px 8px', borderRadius: 4,
               }}>
                 {PARTNER_TYPE_LABELS[partner.type]}
               </span>
               <span style={{
-                fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: partner.status === 'active' ? '#4ade80' : partner.status === 'pending' ? '#fb923c' : S.dim,
                 background: 'rgba(255,255,255,0.05)', padding: '3px 8px', borderRadius: 4,
               }}>
@@ -118,7 +118,7 @@ export function PartnerCardPage() {
             ].map(k => (
               <div key={k.label} style={{ ...S.card, textAlign: 'center', padding: '12px 16px' }}>
                 <k.icon size={14} color={k.color} style={{ margin: '0 auto 4px' }} />
-                <div style={{ fontSize: 15, fontWeight: 700, color: k.color }}>{k.value}</div>
+                <div style={{ fontSize: 15, fontWeight: 400, color: k.color }}>{k.value}</div>
                 <div style={{ fontSize: 9, color: S.dim, textTransform: 'uppercase', letterSpacing: '0.08em' }}>{k.label}</div>
               </div>
             ))}
@@ -172,7 +172,7 @@ export function PartnerCardPage() {
               ].map(row => (
                 <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: `1px solid ${S.rowLine}` }}>
                   <span style={{ fontSize: 12, color: S.dim }}>{row.label}</span>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: row.color }}>{row.value}</span>
+                  <span style={{ fontSize: 14, fontWeight: 400, color: row.color }}>{row.value}</span>
                 </div>
               ))}
             </div>
@@ -191,15 +191,15 @@ export function PartnerCardPage() {
                 padding: '12px 0', borderBottom: i < partner.leads.length - 1 ? `1px solid ${S.rowLine}` : 'none',
               }}>
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: S.text }}>{lead.clientName}</div>
+                  <div style={{ fontSize: 13, fontWeight: 400, color: S.text }}>{lead.clientName}</div>
                   <div style={{ fontSize: 11, color: S.dim }}>{new Date(lead.transferredAt).toLocaleDateString('ru')}</div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                   {lead.commission != null && lead.commission > 0 && (
-                    <span style={{ fontSize: 13, fontWeight: 700, color: '#4ade80' }}>{FMT.format(lead.commission)}</span>
+                    <span style={{ fontSize: 13, fontWeight: 400, color: '#4ade80' }}>{FMT.format(lead.commission)}</span>
                   )}
                   <span style={{
-                    fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase',
+                    fontSize: 10, fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase',
                     color: LEAD_STATUS_COLORS[lead.status] ?? S.dim,
                     background: `${LEAD_STATUS_COLORS[lead.status] ?? 'rgba(255,255,255,0.1)'}18`,
                     padding: '3px 8px', borderRadius: 4,
@@ -220,7 +220,7 @@ export function PartnerCardPage() {
               <button
                 type="button"
                 style={{
-                  padding: '6px 14px', borderRadius: 'var(--section-cta-radius)', fontSize: 11, fontWeight: 700,
+                  padding: '6px 14px', borderRadius: 'var(--section-cta-radius)', fontSize: 11, fontWeight: 400,
                   background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)',
                   color: '#4ade80', cursor: 'pointer', letterSpacing: '0.05em',
                 }}
@@ -237,7 +237,7 @@ export function PartnerCardPage() {
                 padding: '12px 0', borderBottom: i < partner.payouts.length - 1 ? `1px solid ${S.rowLine}` : 'none',
               }}>
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: S.text }}>{FMT.format(payout.amount)}</div>
+                  <div style={{ fontSize: 13, fontWeight: 400, color: S.text }}>{FMT.format(payout.amount)}</div>
                   <div style={{ fontSize: 11, color: S.dim }}>
                     {new Date(payout.date).toLocaleDateString('ru')} · Сделка: {payout.dealId}
                   </div>
@@ -249,7 +249,7 @@ export function PartnerCardPage() {
             {partner.payouts.length > 0 && (
               <div style={{ marginTop: 16, paddingTop: 12, borderTop: `1px solid ${S.rowLine}`, display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: 12, color: S.dim }}>Итого выплачено</span>
-                <span style={{ fontSize: 15, fontWeight: 700, color: '#4ade80' }}>
+                <span style={{ fontSize: 15, fontWeight: 400, color: '#4ade80' }}>
                   {FMT.format(partner.payouts.reduce((s, p) => s + p.amount, 0))}
                 </span>
               </div>

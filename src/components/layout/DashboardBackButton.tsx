@@ -27,7 +27,7 @@ export function DashboardBackButton({
         type="button"
         onClick={back.goBack}
         className={cn(
-          'inline-flex shrink-0 items-center gap-1 rounded-lg border border-[rgba(241,208,146,0.35)] bg-[rgba(22,15,8,0.75)] px-2 py-1 text-[11px] font-semibold text-[rgba(247,232,198,0.9)] transition-colors hover:bg-[rgba(51,35,18,0.66)] hover:text-[#fff1cb]',
+          'inline-flex shrink-0 items-center gap-1 rounded-lg border border-[rgba(241,208,146,0.35)] bg-[rgba(22,15,8,0.75)] px-2 py-1 text-[11px] font-normal text-[rgba(247,232,198,0.9)] transition-colors hover:bg-[rgba(51,35,18,0.66)] hover:text-[#f5e8c8]',
           className,
         )}
         aria-label="Назад"
@@ -39,7 +39,7 @@ export function DashboardBackButton({
   }
 
   const btn = cn(
-    'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[13px] font-semibold transition-colors sm:gap-2 sm:px-3',
+    'inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[13px] font-normal transition-colors sm:gap-2 sm:px-3',
     isLight
       ? 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
       : 'text-emerald-100/85 hover:bg-emerald-900/35 hover:text-emerald-50',

@@ -215,11 +215,11 @@ export function TeamAccessPage() {
   return (
     <DashboardShell>
       <div style={{ padding: '24px 28px 40px' }}>
-        <div style={{ marginBottom: 20, fontSize: 20, fontWeight: 700, color: C.white }}>Матрица доступов сотрудников</div>
+        <div style={{ marginBottom: 20, fontSize: 20, fontWeight: 400, color: C.white }}>Матрица доступов сотрудников</div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '320px minmax(0, 1fr)', gap: 14 }}>
           <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'hidden' }}>
-            <div style={{ padding: '12px 14px', borderBottom: `1px solid ${C.border}`, fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.whiteLow }}>
+            <div style={{ padding: '12px 14px', borderBottom: `1px solid ${C.border}`, fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.whiteLow }}>
               Сотрудники
             </div>
             <div style={{ maxHeight: '66vh', overflowY: 'auto' }}>
@@ -240,12 +240,12 @@ export function TeamAccessPage() {
                       cursor: 'pointer',
                     }}
                   >
-                    <div style={{ fontSize: 12, color: C.white, fontWeight: 600 }}>{person.name}</div>
+                    <div style={{ fontSize: 12, color: C.white, fontWeight: 400 }}>{person.name}</div>
                     <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <span
                         style={{
                           fontSize: 9,
-                          fontWeight: 700,
+                          fontWeight: 400,
                           letterSpacing: '0.07em',
                           textTransform: 'uppercase',
                           padding: '3px 8px',
@@ -271,7 +271,7 @@ export function TeamAccessPage() {
           <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, overflow: 'auto' }}>
             <div style={{ padding: '12px 16px', borderBottom: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
               <div>
-                <div style={{ fontSize: 13, color: C.white, fontWeight: 700 }}>
+                <div style={{ fontSize: 13, color: C.white, fontWeight: 400 }}>
                   {selectedPerson ? selectedPerson.name : 'Выберите сотрудника'}
                 </div>
                 <div style={{ marginTop: 2, fontSize: 11, color: C.whiteLow }}>
@@ -287,7 +287,7 @@ export function TeamAccessPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 980 }}>
               <thead>
                 <tr style={{ borderBottom: `1px solid ${C.border}` }}>
-                  <th style={{ padding: '14px 18px', textAlign: 'left', fontSize: 11, color: C.whiteLow, fontWeight: 600, width: 260 }}>
+                  <th style={{ padding: '14px 18px', textAlign: 'left', fontSize: 11, color: C.whiteLow, fontWeight: 400, width: 260 }}>
                     Раздел
                   </th>
                   {ACCESS_COLUMNS.map((col) => (
@@ -299,7 +299,7 @@ export function TeamAccessPage() {
                         textAlign: 'center',
                         fontSize: 11,
                         color: C.whiteLow,
-                        fontWeight: 600,
+                        fontWeight: 400,
                         width: col.width,
                         whiteSpace: 'nowrap',
                       }}
@@ -320,7 +320,7 @@ export function TeamAccessPage() {
                           style={{
                             padding: '10px 18px 6px',
                             fontSize: 10,
-                            fontWeight: 700,
+                            fontWeight: 400,
                             letterSpacing: '0.12em',
                             textTransform: 'uppercase',
                             color: C.gold,
@@ -344,7 +344,7 @@ export function TeamAccessPage() {
                         }}
                       >
                         <td style={{ padding: '12px 18px' }}>
-                          <div style={{ fontSize: 12, color: C.whiteMid, fontWeight: 700 }}>{row.resource}</div>
+                          <div style={{ fontSize: 12, color: C.whiteMid, fontWeight: 400 }}>{row.resource}</div>
                           {row.description && (
                             <div style={{ marginTop: 3, fontSize: 10, color: C.whiteLow }}>
                               {row.description}

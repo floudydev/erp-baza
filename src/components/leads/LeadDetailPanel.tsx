@@ -161,7 +161,7 @@ export function LeadDetailPanel({
             {' · '}
             <span className="font-mono text-slate-300">{lead.id}</span>
           </p>
-          <h2 className="text-xl font-bold text-slate-900 leading-tight truncate">
+          <h2 className="text-xl font-normal text-slate-900 leading-tight truncate">
             {lead.name ?? 'Без имени'}
           </h2>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -194,20 +194,20 @@ export function LeadDetailPanel({
       <div className="grid grid-cols-2 gap-3 border-b border-slate-100 p-5">
         <div>
           <p className="text-xs text-slate-400 mb-0.5">Менеджер</p>
-          <p className="text-sm font-semibold text-slate-800">
+          <p className="text-sm font-normal text-slate-800">
             {manager ? manager.name : <span className="text-slate-400 font-normal italic">Не назначен</span>}
           </p>
         </div>
         <div>
           <p className="text-xs text-slate-400 mb-0.5">Поступил</p>
-          <p className="text-sm font-semibold text-slate-800">
+          <p className="text-sm font-normal text-slate-800">
             {new Date(lead.createdAt).toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric' })}
           </p>
         </div>
         {lead.commissionUsd != null && (
           <div>
             <p className="text-xs text-slate-400 mb-0.5">Комиссия</p>
-            <p className="text-sm font-bold text-emerald-700">
+            <p className="text-sm font-normal text-emerald-700">
               ${lead.commissionUsd.toLocaleString('en-US')}
             </p>
           </div>
@@ -215,7 +215,7 @@ export function LeadDetailPanel({
         {lead.channel && (
           <div>
             <p className="text-xs text-slate-400 mb-0.5">Канал</p>
-            <p className="text-sm font-semibold text-slate-800 capitalize">{lead.channel}</p>
+            <p className="text-sm font-normal text-slate-800 capitalize">{lead.channel}</p>
           </div>
         )}
       </div>
@@ -223,7 +223,7 @@ export function LeadDetailPanel({
       {/* Registrations */}
       {registrations.length > 0 && (
         <div className="border-b border-slate-100 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-3">
+          <p className="text-xs font-normal uppercase tracking-wide text-slate-400 mb-3">
             Регистрации покупателя
           </p>
           <div className="space-y-2">
@@ -234,7 +234,7 @@ export function LeadDetailPanel({
               >
                 <div className="flex items-center gap-1.5 mb-1">
                   <Building2 className="w-3.5 h-3.5 text-amber-600" />
-                  <span className="text-sm font-semibold text-amber-800">{reg.projectName}</span>
+                  <span className="text-sm font-normal text-amber-800">{reg.projectName}</span>
                 </div>
                 <p className="text-xs text-amber-700">
                   {reg.clientName} · {reg.managerName} · {new Date(reg.date).toLocaleDateString('ru-RU')}
@@ -247,7 +247,7 @@ export function LeadDetailPanel({
 
       {/* Timeline */}
       <div className="flex-1 overflow-y-auto p-5 space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">
+        <p className="text-xs font-normal uppercase tracking-wide text-slate-400 mb-1">
           История
         </p>
 
@@ -270,7 +270,7 @@ export function LeadDetailPanel({
             </div>
             <div className="min-w-0 pb-3">
               <div className="flex items-center gap-2 mb-0.5">
-                <span className="text-xs font-semibold text-slate-700">{event.authorName}</span>
+                <span className="text-xs font-normal text-slate-700">{event.authorName}</span>
                 <span className="text-xs text-slate-400">{formatDate(event.timestamp)}</span>
               </div>
               {event.type === 'stage_change' && (

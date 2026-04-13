@@ -557,12 +557,12 @@ export function LeadsCardTableView({
               <table className="w-full min-w-[640px] border-collapse">
                 <thead>
                   <tr className="border-b border-[rgba(243,209,139,0.2)] bg-[rgba(0,0,0,0.2)]">
-                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Этап</th>
-                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Лид</th>
-                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Менеджер</th>
-                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Комиссия</th>
-                    <th className="text-center text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Задача</th>
-                    <th className="text-center text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Проср.</th>
+                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Этап</th>
+                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Лид</th>
+                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Менеджер</th>
+                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Комиссия</th>
+                    <th className="text-center text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Задача</th>
+                    <th className="text-center text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Проср.</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[rgba(243,209,139,0.08)]">
@@ -593,7 +593,7 @@ export function LeadsCardTableView({
                         >
                           <td className="px-4 py-2.5">
                             <span className={cn(
-                              "text-[11px] font-semibold",
+                              "text-[11px] font-normal",
                               col === "rejection" ? "text-rose-300" : col === "success" ? "text-emerald-300" : "text-[rgba(243,225,188,0.85)]"
                             )}>
                               {stage?.name ?? "—"}
@@ -601,7 +601,7 @@ export function LeadsCardTableView({
                           </td>
                           <td className="px-4 py-2.5">
                             <span className={cn(
-                              "text-[12px] font-semibold",
+                              "text-[12px] font-normal",
                               isCritical ? "text-rose-200" : "text-[color:var(--app-text)]"
                             )}>
                               {lead.name ?? lead.id}
@@ -612,14 +612,14 @@ export function LeadsCardTableView({
                           </td>
                           <td className="px-4 py-2.5">
                             {lead.commissionUsd != null && lead.commissionUsd > 0 ? (
-                              <span className="text-[11px] font-bold text-[#ffe4a8]">{formatUsd(lead.commissionUsd)}</span>
+                              <span className="text-[11px] font-normal text-[#ffe4a8]">{formatUsd(lead.commissionUsd)}</span>
                             ) : (
                               <span className="text-[11px] text-[rgba(243,225,188,0.4)]">—</span>
                             )}
                           </td>
                           <td className="px-4 py-2.5 text-center">
                             <span className={cn(
-                              "text-[10px] font-bold uppercase",
+                              "text-[10px] font-normal uppercase",
                               lead.hasTask !== false ? "text-emerald-400" : "text-rose-400"
                             )}>
                               {lead.hasTask !== false ? "Да" : "Нет"}
@@ -627,7 +627,7 @@ export function LeadsCardTableView({
                           </td>
                           <td className="px-4 py-2.5 text-center">
                             <span className={cn(
-                              "text-[10px] font-bold uppercase",
+                              "text-[10px] font-normal uppercase",
                               lead.taskOverdue ? "text-rose-400" : "text-[rgba(243,225,188,0.5)]"
                             )}>
                               {lead.taskOverdue ? "Да" : "—"}
@@ -748,7 +748,7 @@ export function LeadsCardTableView({
               {/* header */}
               <div className="shrink-0 flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-1.5">
                 <div className="flex flex-col min-w-0">
-                  <p className="text-[11px] font-bold tracking-tight text-slate-900 truncate leading-tight">
+                  <p className="text-[11px] font-normal tracking-tight text-slate-900 truncate leading-tight">
                     {activeLead ? (activeLead.name ?? activeLead.id) : "Карточка лида"}
                   </p>
                   {activeLead && (
@@ -783,8 +783,8 @@ export function LeadsCardTableView({
             <div className="v2-dealer-block flex h-[66px] min-w-[208px] items-center gap-2 px-3 py-2">
               <span className="v2-dealer-avatar">{managerInitials(dealerName || "MN")}</span>
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[rgba(247,229,189,0.82)]">Менеджер</p>
-                <p className="truncate text-[16px] font-semibold leading-tight text-[#ffefca]">{dealerName}</p>
+                <p className="text-[10px] font-normal uppercase tracking-wide text-[rgba(247,229,189,0.82)]">Менеджер</p>
+                <p className="truncate text-[16px] font-normal leading-tight text-[#ffefca]">{dealerName}</p>
               </div>
             </div>
           </div>
@@ -818,7 +818,7 @@ export function LeadsCardTableView({
         <DialogContent className="sm:max-w-5xl w-full h-[90vh] max-h-[900px] flex flex-col p-0 border-none bg-slate-50 text-slate-900 shadow-2xl overflow-hidden rounded-xl">
           <DialogHeader className="shrink-0 px-6 py-5 border-b border-slate-200 bg-white flex flex-row items-center justify-between">
             <div className="flex flex-col gap-1">
-              <DialogTitle className="text-xl font-bold tracking-tight text-slate-900">
+              <DialogTitle className="text-xl font-normal tracking-tight text-slate-900">
                 Карточка лида
               </DialogTitle>
               <DialogDescription className="text-sm font-medium text-slate-500">
@@ -828,7 +828,7 @@ export function LeadsCardTableView({
 
             {activeLead && !isManager && (
               <div className="flex items-center gap-3 mr-8">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <span className="text-xs font-normal uppercase tracking-wide text-slate-500">
                   Передать:
                 </span>
                 <Select
@@ -1012,7 +1012,7 @@ function StageDeckPile({
         <div className={cn("mb-2 flex items-center justify-center", compact ? "h-8" : "h-5")}>
           <p
             className={cn(
-              "text-center font-bold text-[#f2dfb6]",
+              "text-center font-normal text-[#f2dfb6]",
               compact
                 ? hasCompactStageLabel
                   ? "line-clamp-2 text-[10px] leading-tight tracking-[0.01em]"
@@ -1027,13 +1027,13 @@ function StageDeckPile({
         </div>
         {!compact && showLocalStats && (
           <div className="mb-1 flex flex-col items-center gap-0.5 [text-shadow:_0_1px_3px_rgba(0,0,0,0.7)]">
-            <div className="flex items-center gap-3.5 text-[11px] font-semibold leading-none text-[#f7ecd4]">
+            <div className="flex items-center gap-3.5 text-[11px] font-normal leading-none text-[#f7ecd4]">
               <span>Всего: {totalLeads}</span>
               <span className="text-rose-300">Пробл: {criticalLeads}</span>
             </div>
             <span
               className={cn(
-                "rounded px-1.5 py-0.5 text-[10px] font-bold leading-none",
+                "rounded px-1.5 py-0.5 text-[10px] font-normal leading-none",
                 criticalLeads / Math.max(totalLeads, 1) > 0.5
                   ? "bg-rose-600 text-white"
                   : criticalLeads / Math.max(totalLeads, 1) > 0.25
@@ -1047,7 +1047,7 @@ function StageDeckPile({
         )}
         {stageName && (
           <div className="flex h-8 items-start justify-center">
-            <p className="line-clamp-2 text-center text-[11px] font-semibold leading-tight text-[#f2dfb6]">
+            <p className="line-clamp-2 text-center text-[11px] font-normal leading-tight text-[#f2dfb6]">
               {stageName}
             </p>
           </div>
@@ -1122,7 +1122,7 @@ function StageDeckPile({
       </div>
 
       {!compact && showLocalStats && columnCommission > 0 && (
-        <div className="mt-0.5 text-center text-[13px] font-bold leading-none text-[color:var(--app-text)] [text-shadow:_0_1px_3px_rgba(0,0,0,0.75)]">
+        <div className="mt-0.5 text-center text-[13px] font-normal leading-none text-[color:var(--app-text)] [text-shadow:_0_1px_3px_rgba(0,0,0,0.75)]">
           {formatUsd(columnCommission)}
         </div>
       )}

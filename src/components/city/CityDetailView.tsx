@@ -200,7 +200,7 @@ export function CityDetailView({
                   </div>
                   <div className="min-w-0">
                     <p className="text-base text-muted-foreground">{stat.label}</p>
-                    <p className="text-2xl font-semibold tracking-tight">{stat.value}</p>
+                    <p className="text-2xl font-normal tracking-tight">{stat.value}</p>
                     <p className="mt-1 truncate text-sm text-muted-foreground">{stat.note}</p>
                   </div>
                 </div>

@@ -27,7 +27,7 @@ export const S = {
 
   pageTitle: {
     fontSize: 26,
-    fontWeight: 700,
+    fontWeight: 400,
     color: C.white,
     letterSpacing: '-0.01em',
     marginBottom: 4,
@@ -69,7 +69,7 @@ export const S = {
 
   cardTitle: {
     fontSize: 11,
-    fontWeight: 700,
+    fontWeight: 400,
     letterSpacing: '0.14em',
     textTransform: 'uppercase' as const,
     color: C.goldMuted,
@@ -78,7 +78,7 @@ export const S = {
 
   sectionLabel: {
     fontSize: 10,
-    fontWeight: 700,
+    fontWeight: 400,
     letterSpacing: '0.18em',
     textTransform: 'uppercase' as const,
     color: C.goldMuted,
@@ -102,13 +102,13 @@ export function KpiCard({ label, value, sub, color, delta, deltaPositive }: KpiC
   return (
     <div style={S.card}>
       <div style={S.cardTitle}>{label}</div>
-      <div style={{ fontSize: 32, fontWeight: 700, color: color || C.white, lineHeight: 1 }}>
+      <div style={{ fontSize: 32, fontWeight: 400, color: color || C.white, lineHeight: 1 }}>
         {value}
       </div>
       {delta && (
         <div style={{
           fontSize: 11,
-          fontWeight: 600,
+          fontWeight: 400,
           color: deltaPositive ? C.green : C.red,
           marginTop: 6,
         }}>
@@ -163,7 +163,7 @@ export function StatusBadge({ label, color = 'gold' }: StatusBadgeProps) {
   return (
     <span style={{
       fontSize: 10,
-      fontWeight: 700,
+      fontWeight: 400,
       padding: '2px 8px',
       borderRadius: 20,
       background: c.bg,
@@ -203,7 +203,7 @@ export function SimpleList({ rows, title }: { rows: ListRow[]; title?: string })
               {row.middle && <div style={{ fontSize: 11, color: C.whiteLow }}>{row.middle}</div>}
             </div>
             {row.right && (
-              <div style={{ fontSize: 13, fontWeight: 700, color: row.rightColor || C.white }}>
+              <div style={{ fontSize: 13, fontWeight: 400, color: row.rightColor || C.white }}>
                 {row.right}
               </div>
             )}
@@ -234,7 +234,7 @@ export function FunnelWidget({ title, items }: { title: string; items: FunnelIte
             <div key={i}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                 <span style={{ fontSize: 12, color: C.whiteMid }}>{item.label}</span>
-                <span style={{ fontSize: 12, fontWeight: 700, color: C.white }}>{item.value}</span>
+                <span style={{ fontSize: 12, fontWeight: 400, color: C.white }}>{item.value}</span>
               </div>
               <div style={{ height: 4, background: 'rgba(255,255,255,0.08)', borderRadius: 2 }}>
                 <div style={{

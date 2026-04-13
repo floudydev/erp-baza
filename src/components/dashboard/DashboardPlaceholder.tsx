@@ -15,7 +15,7 @@ export function DashboardPlaceholder({ title, description }: DashboardPlaceholde
       <div>
         <h1
           className={cn(
-            'text-2xl font-bold tracking-tight',
+            'text-2xl font-normal tracking-tight',
             useFeltStyle ? 'text-[color:var(--app-text)]' : 'text-slate-900',
           )}
         >

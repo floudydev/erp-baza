@@ -73,7 +73,7 @@ export default function MlsRentPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">MLS аренды</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">MLS аренды</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Арендные лоты сети: ставка, залог, доступность и партнёр-источник.
             </p>
@@ -82,7 +82,7 @@ export default function MlsRentPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
               <select
@@ -129,38 +129,38 @@ export default function MlsRentPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-7">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В выборке</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.total}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Свободны</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.active}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.active}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Бронь</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.reserved}</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.reserved}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Модерация</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.moderation}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.moderation}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ср. ставка</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{money.format(kpi.avgRent)} $</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{money.format(kpi.avgRent)} $</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Вериф. лотов</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.verifiedPct}%</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.verifiedPct}%</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Партнёров</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.partners}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.partners}</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <KeyRound className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Лоты аренды</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Лоты аренды</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[980px] border-collapse text-sm">
@@ -215,7 +215,7 @@ export default function MlsRentPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <AlertTriangle className="size-4 text-amber-400" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
             </div>
             <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">Долго в выдаче или без верификации (по всей сети).</p>
             <ul className="space-y-2">

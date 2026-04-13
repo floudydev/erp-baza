@@ -64,7 +64,7 @@ export default function AiAutomationsPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">AI-автоматизации</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">AI-автоматизации</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Сценарии подсказок и summary: модули, модели, нагрузка и чувствительные данные.
             </p>
@@ -73,7 +73,7 @@ export default function AiAutomationsPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
               <select
@@ -111,30 +111,30 @@ export default function AiAutomationsPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-5">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В выборке</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.total}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Включено</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.enabled}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.enabled}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Запусков 7д</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{money.format(kpi.runs)}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{money.format(kpi.runs)}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Токенов 7д</p>
-              <p className="text-xl font-bold text-amber-300">{money.format(kpi.tokens)}</p>
+              <p className="text-xl font-normal text-amber-300">{money.format(kpi.tokens)}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Высокий приоритет</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.high}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.high}</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Sparkles className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Сценарии</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Сценарии</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] border-collapse text-sm">
@@ -178,7 +178,7 @@ export default function AiAutomationsPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <AlertTriangle className="size-4 text-amber-400" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Контроль нагрузки и ПДн</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Контроль нагрузки и ПДн</h2>
             </div>
             <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">Высокочастотные сценарии с персональными данными — проверить политики маскирования и лимиты.</p>
             <ul className="space-y-2">

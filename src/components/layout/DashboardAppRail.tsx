@@ -32,10 +32,9 @@ export function DashboardAppRail() {
   const canSettingsHub = roleCanAccessSettingsHub(currentUser?.role ?? 'manager')
 
   const productTitle = branding.name || 'Sovereign Analyst'
-  const productSub = 'baza.sale'
 
   const linkBase = cn(
-    'group flex min-w-0 font-sans text-[13px] font-semibold leading-snug tracking-tight transition-colors duration-150',
+    'group flex min-w-0 font-sans text-[13px] font-normal leading-snug tracking-tight transition-colors duration-150',
     railCollapsed ? 'items-center justify-center px-0 py-2.5' : 'items-start gap-3 px-4 py-2.5',
   )
 
@@ -69,7 +68,7 @@ export function DashboardAppRail() {
             ) : (
               <>
                 <PanelLeftClose className="size-5 shrink-0" strokeWidth={2} />
-                <span className="text-xs font-semibold">Свернуть</span>
+                <span className="text-xs font-normal">Свернуть</span>
               </>
             )}
           </button>
@@ -77,14 +76,15 @@ export function DashboardAppRail() {
           {!railCollapsed ? (
             <div className="flex items-center gap-2.5 pt-0.5">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[var(--gold)]">
-                <span className="text-sm font-extrabold text-[color:var(--hub-tile-icon-hover-fg)]">{productTitle.slice(0, 2).toUpperCase()}</span>
+                <span className="text-sm font-normal text-[color:var(--hub-tile-icon-hover-fg)]">{productTitle.slice(0, 2).toUpperCase()}</span>
               </div>
               <div className="min-w-0">
-                <h1 className="line-clamp-2 min-w-0 break-words text-base font-bold tracking-tight text-[color:var(--rail-product-title)] [overflow-wrap:anywhere]">
+                <h1 className="line-clamp-2 min-w-0 break-words text-base font-normal tracking-tight text-[color:var(--rail-product-title)] [overflow-wrap:anywhere]">
                   {productTitle}
                 </h1>
-                <p className="truncate text-[11px] font-medium uppercase tracking-wide text-[color:var(--app-text-muted)]">
-                  {productSub}
+                <p className="flex items-baseline gap-0.5 truncate">
+                  <span className="text-[13px] font-normal text-[color:var(--app-text-muted)]">База</span>
+                  <span className="text-[9px] font-normal text-[color:var(--app-text-muted)]">.sale</span>
                 </p>
               </div>
             </div>
@@ -94,7 +94,7 @@ export function DashboardAppRail() {
                 className="flex size-9 items-center justify-center rounded-md bg-[var(--gold)]"
                 title={productTitle}
               >
-                <span className="text-xs font-extrabold text-[color:var(--hub-tile-icon-hover-fg)]">{productTitle.slice(0, 2).toUpperCase()}</span>
+                <span className="text-xs font-normal text-[color:var(--hub-tile-icon-hover-fg)]">{productTitle.slice(0, 2).toUpperCase()}</span>
               </div>
             </div>
           )}
@@ -156,7 +156,7 @@ export function DashboardAppRail() {
             onClick={() => navigate('/dashboard/settings-hub')}
             title="Настройки"
             className={cn(
-              'flex w-full items-center rounded-lg py-2.5 font-sans text-[13px] font-semibold transition-colors',
+              'flex w-full items-center rounded-lg py-2.5 font-sans text-[13px] font-normal transition-colors',
               isLight
                 ? 'text-[color:var(--nav-item-text)] hover:bg-slate-100 hover:text-slate-900'
                 : 'text-emerald-100/70 hover:bg-emerald-900/25 hover:text-emerald-50',
@@ -179,7 +179,7 @@ export function DashboardAppRail() {
             className={cn(
               'flex items-center rounded-md transition-colors hover:text-[color:var(--theme-accent-link)]',
               isLight ? 'text-slate-500 hover:bg-slate-100' : 'text-emerald-100/45 hover:bg-emerald-900/25',
-              railCollapsed ? 'justify-center p-1.5' : 'w-full gap-2 px-2 py-2 text-[13px] font-semibold',
+              railCollapsed ? 'justify-center p-1.5' : 'w-full gap-2 px-2 py-2 text-[13px] font-normal',
             )}
           >
             <LogOut className="size-5" />

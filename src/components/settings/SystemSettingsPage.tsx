@@ -53,39 +53,39 @@ export default function SystemSettingsPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Настройки системы</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Настройки системы</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Параметры агентства, безопасность и статусы интеграций.
             </p>
           </div>
 
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)]/80 px-3 py-2 text-xs text-[color:var(--workspace-text-muted)]">
-            <span className="font-semibold text-[color:var(--theme-accent-heading)]">Среда:</span> production · критичные изменения требуют роли владельца.
+            <span className="font-normal text-[color:var(--theme-accent-heading)]">Среда:</span> production · критичные изменения требуют роли владельца.
           </div>
 
           <section className="grid grid-cols-2 gap-2 md:grid-cols-4">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Параметров</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.params}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.params}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Интеграции ок</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.ok}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.ok}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В очереди</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.pend}</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.pend}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">С ошибкой</p>
-              <p className="text-xl font-bold text-red-300">{kpi.err}</p>
+              <p className="text-xl font-normal text-red-300">{kpi.err}</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
               <select
@@ -115,7 +115,7 @@ export default function SystemSettingsPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-3 flex items-center gap-2">
                 <Server className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Базовые параметры</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Базовые параметры</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-sm">
@@ -130,7 +130,7 @@ export default function SystemSettingsPage() {
                     {filteredItems.map((item) => (
                       <tr key={item.key} className="border-b border-[color:var(--workspace-row-border)]">
                         <td className="px-2 py-2 text-xs text-[color:var(--app-text-subtle)]">{item.key}</td>
-                        <td className="px-2 py-2 font-semibold text-[color:var(--workspace-text)]">{item.value}</td>
+                        <td className="px-2 py-2 font-normal text-[color:var(--workspace-text)]">{item.value}</td>
                         <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">
                           {item.category === 'org' ? 'Орг.' : item.category === 'locale' ? 'Локаль' : 'Безопасн.'}
                         </td>
@@ -144,7 +144,7 @@ export default function SystemSettingsPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-3 flex items-center gap-2">
                 <Link2 className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Интеграции</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Интеграции</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[400px] border-collapse text-sm">
@@ -159,7 +159,7 @@ export default function SystemSettingsPage() {
                   <tbody>
                     {filteredInt.map((item) => (
                       <tr key={item.id} className="border-b border-[color:var(--workspace-row-border)]">
-                        <td className="px-2 py-2 font-semibold text-[color:var(--workspace-text)]">{item.name}</td>
+                        <td className="px-2 py-2 font-normal text-[color:var(--workspace-text)]">{item.name}</td>
                         <td className="px-2 py-2">
                           <span
                             className={
@@ -186,7 +186,7 @@ export default function SystemSettingsPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <AlertTriangle className="size-4 text-amber-400" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Требуют внимания</h2>
             </div>
             <ul className="space-y-2">
               {INTEGRATIONS.filter((i) => i.status !== 'ok').map((i) => (
@@ -204,7 +204,7 @@ export default function SystemSettingsPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <Shield className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Ключи API и интеграции</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Ключи API и интеграции</h2>
             </div>
             <p className="text-xs text-[color:var(--app-text-muted)]">
               Маски и срок ротации без раскрытия секретов. Подключение к хранилищу ключей — по готовности бэкенда.

@@ -123,7 +123,7 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
     ];
 
     const tickFill = isLeads ? "#e8dcc4" : "#475569";
-    const labelListClass = isLeads ? "text-[16px] font-semibold" : "fill-slate-900 text-[16px] font-semibold";
+    const labelListClass = isLeads ? "text-[16px] font-normal" : "fill-slate-900 text-[16px] font-normal";
 
     return (
         <Card className={cn(className, isLeads && "leads-card border border-[rgba(229,196,136,0.35)] bg-gradient-to-b from-[rgba(45,32,18,0.92)] to-[rgba(32,22,12,0.9)] text-[#f7ecd4] shadow-[0_4px_16px_rgba(0,0,0,0.25)]")}>
@@ -131,7 +131,7 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0 flex-1">
                         <CardTitle className={cn(
-                            "text-center text-xl font-semibold sm:text-left sm:text-3xl",
+                            "text-center text-xl font-normal sm:text-left sm:text-3xl",
                             isLeads ? "text-[color:var(--app-text)]" : "text-slate-900"
                         )}>
                             Конверсии
@@ -240,7 +240,7 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                                     <span className="h-2.5 w-2.5 shrink-0 rounded-full sm:h-3 sm:w-3" style={{ backgroundColor: item.color }} />
                                     <span className={cn("text-base font-medium break-words", isLeads ? "text-[#e8dcc4]" : "text-slate-700")}>{item.label}</span>
                                 </div>
-                                <span className={cn("shrink-0 text-xl font-bold leading-none tabular-nums", isLeads ? "text-[color:var(--app-text)]" : "text-slate-900")}>{item.value}%</span>
+                                <span className={cn("shrink-0 text-xl font-normal leading-none tabular-nums", isLeads ? "text-[color:var(--app-text)]" : "text-slate-900")}>{item.value}%</span>
                             </div>
                             <p className={cn("mt-1 text-sm leading-snug", isLeads ? "text-[#e8dcc4]" : "text-slate-700")}>{item.description}</p>
                         </div>

@@ -117,7 +117,7 @@ export default function NewBuildingsPartnersPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Партнёры первичного рынка</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Партнёры первичного рынка</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Реестр партнёров, контактов, проектных связок и качества контура.
             </p>
@@ -126,7 +126,7 @@ export default function NewBuildingsPartnersPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -161,23 +161,23 @@ export default function NewBuildingsPartnersPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-5">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">В выборке</p>
-              <p className="text-xl font-bold text-[color:var(--theme-accent-heading)]">{kpi.n}</p>
+              <p className="text-xl font-normal text-[color:var(--theme-accent-heading)]">{kpi.n}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Сделок YTD</p>
-              <p className="text-xl font-bold text-emerald-400">{kpi.deals}</p>
+              <p className="text-xl font-normal text-emerald-400">{kpi.deals}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Регистраций YTD</p>
-              <p className="text-xl font-bold text-blue-400">{kpi.reg}</p>
+              <p className="text-xl font-normal text-blue-400">{kpi.reg}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Ср. индекс</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.avgHealth}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.avgHealth}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Проектов в сети</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.projects}</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.projects}</p>
             </div>
           </section>
 
@@ -185,7 +185,7 @@ export default function NewBuildingsPartnersPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <Handshake className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Реестр партнёров</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Реестр партнёров</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[520px] border-collapse text-sm">
@@ -211,7 +211,7 @@ export default function NewBuildingsPartnersPage() {
                           onClick={() => setActiveId(partner.id)}
                         >
                           <td className="px-2 py-2">
-                            <p className="font-semibold text-[color:var(--workspace-text)]">{partner.name}</p>
+                            <p className="font-normal text-[color:var(--workspace-text)]">{partner.name}</p>
                             <p className="text-xs text-[color:var(--workspace-text-muted)]">{partner.segment}</p>
                           </td>
                           <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{partner.city}</td>
@@ -230,35 +230,35 @@ export default function NewBuildingsPartnersPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <Building2 className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Карточка партнёра</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Карточка партнёра</h2>
               </div>
               {active ? (
                 <div className="space-y-3">
                   <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-3">
-                    <p className="text-sm font-semibold text-[color:var(--workspace-text)]">{active.name}</p>
+                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{active.name}</p>
                     <p className="mt-1 text-xs text-[color:var(--workspace-text-muted)]">{active.segment} · {active.city}</p>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[11px] text-[color:var(--app-text-subtle)]">Сделки YTD</p>
-                      <p className="mt-1 text-lg font-semibold text-emerald-300">{active.dealsYtd}</p>
+                      <p className="mt-1 text-lg font-normal text-emerald-300">{active.dealsYtd}</p>
                     </div>
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[11px] text-[color:var(--app-text-subtle)]">Регистрации YTD</p>
-                      <p className="mt-1 text-lg font-semibold text-blue-300">{active.regYtd}</p>
+                      <p className="mt-1 text-lg font-normal text-blue-300">{active.regYtd}</p>
                     </div>
                   </div>
                   <div className="grid grid-cols-1 gap-2">
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[11px] text-[color:var(--app-text-subtle)]">Ответственный</p>
-                      <p className="mt-1 text-sm font-semibold text-[color:var(--workspace-text)]">{active.manager}</p>
+                      <p className="mt-1 text-sm font-normal text-[color:var(--workspace-text)]">{active.manager}</p>
                     </div>
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="flex items-center gap-1 text-[11px] text-[color:var(--app-text-subtle)]">
                         <Phone className="size-3.5" />
                         Контакт
                       </p>
-                      <p className="mt-1 text-sm font-semibold text-[color:var(--workspace-text)]">{active.phone}</p>
+                      <p className="mt-1 text-sm font-normal text-[color:var(--workspace-text)]">{active.phone}</p>
                     </div>
                     <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] p-2">
                       <p className="text-[11px] text-[color:var(--app-text-subtle)]">Проекты в работе</p>
@@ -283,7 +283,7 @@ export default function NewBuildingsPartnersPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Низкий индекс</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Низкий индекс</h2>
               </div>
               <ul className="space-y-2">
                 {atRisk.map((p) => (
@@ -299,7 +299,7 @@ export default function NewBuildingsPartnersPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <TrendingUp className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Топ по сделкам</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Топ по сделкам</h2>
               </div>
               <ul className="space-y-2">
                 {[...PRIMARY_PARTNERS]

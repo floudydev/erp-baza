@@ -110,7 +110,7 @@ export function AssignRolesDialog({
                 Отмена
               </button>
               <DialogHeader className="flex-1 min-w-0 py-0 px-1">
-                <DialogTitle className="flex items-center justify-center gap-1.5 text-base font-semibold text-slate-900">
+                <DialogTitle className="flex items-center justify-center gap-1.5 text-base font-normal text-slate-900">
                   <Shield className="size-4 text-sky-500 shrink-0" />
                   <span className="truncate">Доступы</span>
                 </DialogTitle>

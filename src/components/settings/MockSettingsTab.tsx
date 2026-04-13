@@ -29,7 +29,7 @@ export function MockSettingsTab() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold mb-2">Mock настройки</h2>
+        <h2 className="text-2xl font-normal mb-2">Mock настройки</h2>
         <p className="text-muted-foreground">
           Управление сценариями тестовых данных и симуляция различных состояний системы
         </p>

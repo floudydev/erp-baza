@@ -67,7 +67,7 @@ export class ModuleErrorBoundary extends Component<
               </div>
             </div>
 
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-xl font-normal text-gray-900 mb-2">
               Ошибка загрузки модуля
             </h2>
 
@@ -190,7 +190,7 @@ export function ModuleErrorFallback({
     <div className="flex flex-col items-center justify-center p-8">
       <div className="text-center">
         <AlertTriangle className="w-12 h-12 text-red-600 mx-auto mb-4" />
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+        <h3 className="text-lg font-normal text-gray-900 mb-2">
           Ошибка в модуле {moduleName}
         </h3>
         <p className="text-gray-600 mb-4">{error.message}</p>

@@ -143,12 +143,12 @@ export function DealCardPage() {
         <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: 24, marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
             <div>
-              <div style={{ fontSize: 22, fontWeight: 700, color: C.white }}>{deal.clientName}</div>
+              <div style={{ fontSize: 22, fontWeight: 400, color: C.white }}>{deal.clientName}</div>
               <div style={{ fontSize: 13, color: C.whiteLow, marginTop: 3 }}>{deal.propertyAddress} · {deal.propertyType}</div>
               <div style={{ marginTop: 8 }}>
                 <span style={{
                   fontSize: 11,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   padding: '4px 10px',
                   borderRadius: 20,
                   background: `${stageColor}18`,
@@ -177,7 +177,7 @@ export function DealCardPage() {
               </div>
             </div>
             <div style={{ textAlign: 'right' as const }}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: C.white }}>{formatUsdMillions(deal.price, 1)}</div>
+              <div style={{ fontSize: 24, fontWeight: 400, color: C.white }}>{formatUsdMillions(deal.price, 1)}</div>
               <div style={{ fontSize: 12, color: C.gold }}>Комиссия: {formatUsdThousands(deal.commission)}</div>
               <div style={{ fontSize: 11, color: C.whiteLow, marginTop: 4 }}>Агент: {deal.agentName}</div>
             </div>
@@ -194,7 +194,7 @@ export function DealCardPage() {
               <button
                 type="button"
                 onClick={() => navigate(clientCrmPath)}
-                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: 'pointer', background: 'rgba(96,165,250,0.08)', border: '1px solid rgba(96,165,250,0.22)', color: '#60a5fa' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 400, cursor: 'pointer', background: 'rgba(96,165,250,0.08)', border: '1px solid rgba(96,165,250,0.22)', color: '#60a5fa' }}
               >
                 <User size={11} /> Клиент в CRM
               </button>
@@ -203,7 +203,7 @@ export function DealCardPage() {
               <button
                 type="button"
                 onClick={() => navigate(leadCrmPath)}
-                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: 'pointer', background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.28)', color: '#34d399' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 400, cursor: 'pointer', background: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.28)', color: '#34d399' }}
               >
                 <Contact size={11} /> Открыть полную карточку
               </button>
@@ -212,7 +212,7 @@ export function DealCardPage() {
               <button
                 type="button"
                 onClick={() => navigate(`/dashboard/clients/list?search=${encodeURIComponent(deal.clientName)}`)}
-                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: 'pointer', background: 'rgba(96,165,250,0.06)', border: '1px solid rgba(96,165,250,0.18)', color: '#93c5fd' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 400, cursor: 'pointer', background: 'rgba(96,165,250,0.06)', border: '1px solid rgba(96,165,250,0.18)', color: '#93c5fd' }}
               >
                 <User size={11} /> Найти в клиентах
               </button>
@@ -220,14 +220,14 @@ export function DealCardPage() {
             <button
               type="button"
               onClick={() => navigate('/dashboard/objects/list')}
-              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: 'pointer', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.22)', color: C.gold }}
+              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 400, cursor: 'pointer', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.22)', color: C.gold }}
             >
               <Building2 size={11} /> Объект в каталоге
             </button>
             <button
               type="button"
               onClick={() => navigate('/dashboard/bookings/client')}
-              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: 'pointer', background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.22)', color: '#a78bfa' }}
+              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '6px 12px', borderRadius: 7, fontSize: 11, fontWeight: 400, cursor: 'pointer', background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.22)', color: '#a78bfa' }}
             >
               <Bookmark size={11} /> Создать бронь
             </button>
@@ -273,7 +273,7 @@ export function DealCardPage() {
         {/* Tab content */}
         {tab === 'checklist' && (
           <div style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: '20px 24px' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 14 }}>
+            <div style={{ fontSize: 11, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 14 }}>
               Чеклист для перехода на следующий этап
             </div>
             {deal.checklist.map(item => (
@@ -317,7 +317,7 @@ export function DealCardPage() {
                 <div style={{ fontSize: 13, color: C.white }}>{p.name}</div>
                 <span style={{
                   fontSize: 10,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   padding: '3px 8px',
                   borderRadius: 20,
                   background: 'rgba(201,168,76,0.1)',
@@ -345,7 +345,7 @@ export function DealCardPage() {
                 borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.06)' : 'none',
               }}>
                 <span style={{ fontSize: 13, color: C.whiteLow }}>{row.label}</span>
-                <span style={{ fontSize: 15, fontWeight: 700, color: row.color }}>{row.value}</span>
+                <span style={{ fontSize: 15, fontWeight: 400, color: row.color }}>{row.value}</span>
               </div>
             ))}
           </div>
@@ -358,7 +358,7 @@ export function DealCardPage() {
               <div className="flex h-[90vh] max-h-[900px] w-full max-w-5xl flex-col overflow-hidden rounded-xl border-none bg-slate-50 p-0 shadow-2xl">
                 <div className="flex shrink-0 flex-row items-center justify-between border-b border-slate-200 bg-white px-6 py-5">
                   <div className="flex flex-col gap-1">
-                    <h3 className="text-xl font-bold tracking-tight text-slate-900">Карточка лида</h3>
+                    <h3 className="text-xl font-normal tracking-tight text-slate-900">Карточка лида</h3>
                     <p className="text-sm font-medium text-slate-500">
                       {linkedLead?.name ? linkedLead.name : 'Выберите лида'}
                     </p>
@@ -366,7 +366,7 @@ export function DealCardPage() {
 
                   {linkedLead && !isManager && (
                     <div className="mr-8 flex items-center gap-3">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                      <span className="text-xs font-normal uppercase tracking-wide text-slate-500">
                         Передать:
                       </span>
                       <Select
@@ -482,14 +482,14 @@ export function DealCardPage() {
                   background: 'rgba(201,168,76,0.12)',
                   color: C.gold,
                   fontSize: 12,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   cursor: 'pointer',
                   marginBottom: 24,
                 }}
               >
                 Открыть полную карточку
               </button>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 10 }}>
+              <div style={{ fontSize: 11, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 10 }}>
                 События по сделке (локально)
               </div>
               {[
@@ -507,7 +507,7 @@ export function DealCardPage() {
 
         {deal.notes && (
           <div style={{ marginTop: 12, background: C.card, border: `1px solid ${C.border}`, borderRadius: 10, padding: '14px 20px' }}>
-            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 6 }}>Заметки</div>
+            <div style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C.whiteLow, marginBottom: 6 }}>Заметки</div>
             <div style={{ fontSize: 13, color: C.whiteMid }}>{deal.notes}</div>
           </div>
         )}

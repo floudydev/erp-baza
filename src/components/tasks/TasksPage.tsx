@@ -135,7 +135,7 @@ export function TasksPage() {
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 }}>
           <div>
-            <div style={{ fontSize: 26, fontWeight: 700, color: C.white, letterSpacing: '-0.01em' }}>Задачи</div>
+            <div style={{ fontSize: 26, fontWeight: 400, color: C.white, letterSpacing: '-0.01em' }}>Задачи</div>
             <div style={{ fontSize: 13, color: C.whiteLow, marginTop: 4 }}>Личный и командный трекер задач</div>
           </div>
           <button
@@ -149,7 +149,7 @@ export function TasksPage() {
               borderRadius: 7,
               color: '#fff',
               fontSize: 12,
-              fontWeight: 700,
+              fontWeight: 400,
               letterSpacing: '0.08em',
               textTransform: 'uppercase' as const,
               cursor: 'pointer',
@@ -187,7 +187,7 @@ export function TasksPage() {
                 {count > 0 && (
                   <span style={{
                     fontSize: 10,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     background: isOverdue ? 'rgba(248,113,113,0.2)' : 'rgba(255,255,255,0.1)',
                     color: isOverdue ? C.red : C.whiteLow,
                     padding: '1px 6px',
@@ -344,7 +344,7 @@ function TaskRow({
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
           <div style={{
             fontSize: 14,
-            fontWeight: 600,
+            fontWeight: 400,
             color: task.status === 'done' ? 'rgba(255,255,255,0.35)' : '#ffffff',
             textDecoration: task.status === 'done' ? 'line-through' : 'none',
           }}>
@@ -354,7 +354,7 @@ function TaskRow({
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
             <span style={{
               fontSize: 10,
-              fontWeight: 700,
+              fontWeight: 400,
               padding: '2px 7px',
               borderRadius: 10,
               background: priorityColor.startsWith('#') ? `${priorityColor}22` : 'rgba(255,255,255,0.08)',
@@ -372,7 +372,7 @@ function TaskRow({
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginTop: 8, flexWrap: 'wrap' as const }}>
           {task.taskCategory === 'personal' && (
-            <span style={{ fontSize: 10, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--gold)' }}>
+            <span style={{ fontSize: 10, fontWeight: 400, display: 'inline-flex', alignItems: 'center', gap: 4, color: 'var(--gold)' }}>
               <MapPin size={11} /> Личная
             </span>
           )}
@@ -456,9 +456,9 @@ function MatrixCard({
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           {icon}
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#fff' }}>{title}</div>
+          <div style={{ fontSize: 12, fontWeight: 400, color: '#fff' }}>{title}</div>
         </div>
-        <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.75)' }}>{items.length}</span>
+        <span style={{ fontSize: 10, fontWeight: 400, color: 'rgba(255,255,255,0.75)' }}>{items.length}</span>
       </div>
       <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)', marginBottom: 6 }}>{subtitle}</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 156, overflowY: 'auto', paddingRight: 2 }}>
@@ -508,12 +508,12 @@ function TaskDetailsPanel({
   return (
     <div style={{ minWidth: 0, border: '1px solid var(--green-border)', borderRadius: 10, background: 'var(--green-card)', padding: 12, display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 440, overflowY: 'auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: '#fff' }}>Карточка задачи</div>
+        <div style={{ fontSize: 16, fontWeight: 400, color: '#fff' }}>Карточка задачи</div>
         <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)' }}>В списке: {total}</span>
       </div>
 
       <div style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: 10, background: 'rgba(0,0,0,0.12)' }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: '#fff', marginBottom: 5 }}>{task.title}</div>
+        <div style={{ fontSize: 14, fontWeight: 400, color: '#fff', marginBottom: 5 }}>{task.title}</div>
         {task.description && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', marginBottom: 8 }}>{task.description}</div>}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <Meta label="Статус" value={STATUS_LABELS[task.status]} warn={isOverdue} />
@@ -533,7 +533,7 @@ function TaskDetailsPanel({
 
       {task.subtasks && task.subtasks.length > 0 && (
         <div style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: 10 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#fff', marginBottom: 6 }}>Подзадачи</div>
+          <div style={{ fontSize: 12, fontWeight: 400, color: '#fff', marginBottom: 6 }}>Подзадачи</div>
           <ul style={{ margin: 0, paddingLeft: 16, color: 'rgba(255,255,255,0.72)', fontSize: 12 }}>
             {task.subtasks.map(st => <li key={st.id}>{st.title}</li>)}
           </ul>
@@ -547,7 +547,7 @@ function Meta({ label, value, warn }: { label: string; value: string; warn?: boo
   return (
     <div style={{ border: '1px solid rgba(255,255,255,0.07)', borderRadius: 7, padding: '7px 8px', background: 'rgba(255,255,255,0.02)' }}>
       <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)' }}>{label}</div>
-      <div style={{ fontSize: 12, color: warn ? '#f87171' : 'rgba(255,255,255,0.9)', fontWeight: 600 }}>{value}</div>
+      <div style={{ fontSize: 12, color: warn ? '#f87171' : 'rgba(255,255,255,0.9)', fontWeight: 400 }}>{value}</div>
     </div>
   )
 }

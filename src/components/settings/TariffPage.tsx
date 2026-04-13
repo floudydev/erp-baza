@@ -110,20 +110,20 @@ export function TariffPage() {
     <DashboardShell>
       <div style={{ padding: '24px 28px 48px' }}>
         <div style={{ marginBottom: 28 }}>
-          <div style={{ fontSize: 20, fontWeight: 700, color: C.white, marginBottom: 4 }}>Тарифные планы</div>
-          <div style={{ fontSize: 12, color: C.whiteLow }}>Текущий тариф: <span style={{ color: C.gold, fontWeight: 700 }}>Профи</span> · Следующее списание: 22 апреля 2026</div>
+          <div style={{ fontSize: 20, fontWeight: 400, color: C.white, marginBottom: 4 }}>Тарифные планы</div>
+          <div style={{ fontSize: 12, color: C.whiteLow }}>Текущий тариф: <span style={{ color: C.gold, fontWeight: 400 }}>Профи</span> · Следующее списание: 22 апреля 2026</div>
         </div>
 
         <div className="mx-auto mb-6 max-w-6xl space-y-4">
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-            <p className="mb-2 text-sm font-semibold text-[color:var(--theme-accent-heading)]">Биллинг (UI)</p>
+            <p className="mb-2 text-sm font-normal text-[color:var(--theme-accent-heading)]">Биллинг (UI)</p>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setBilling('monthly')}
                 className={
                   billing === 'monthly'
-                    ? 'rounded-md border border-[color:var(--gold)]/50 bg-[color:var(--gold)]/10 px-3 py-2 text-xs font-semibold text-[color:var(--gold)]'
+                    ? 'rounded-md border border-[color:var(--gold)]/50 bg-[color:var(--gold)]/10 px-3 py-2 text-xs font-normal text-[color:var(--gold)]'
                     : 'rounded-md border border-[var(--hub-card-border)] bg-[var(--workspace-row-bg)] px-3 py-2 text-xs text-[color:var(--workspace-text-muted)]'
                 }
               >
@@ -134,7 +134,7 @@ export function TariffPage() {
                 onClick={() => setBilling('annual')}
                 className={
                   billing === 'annual'
-                    ? 'rounded-md border border-[color:var(--gold)]/50 bg-[color:var(--gold)]/10 px-3 py-2 text-xs font-semibold text-[color:var(--gold)]'
+                    ? 'rounded-md border border-[color:var(--gold)]/50 bg-[color:var(--gold)]/10 px-3 py-2 text-xs font-normal text-[color:var(--gold)]'
                     : 'rounded-md border border-[var(--hub-card-border)] bg-[var(--workspace-row-bg)] px-3 py-2 text-xs text-[color:var(--workspace-text-muted)]'
                 }
               >
@@ -150,7 +150,7 @@ export function TariffPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <FileText className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Последние счета</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Последние счета</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-sm">
@@ -180,7 +180,7 @@ export function TariffPage() {
             <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Лимиты</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Лимиты</h2>
               </div>
               <ul className="space-y-2">
                 {usageAlerts.map((u) => (
@@ -218,7 +218,7 @@ export function TariffPage() {
                 <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.25)' }}>Недоступно</div>
               ) : (
                 <>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: s.color, marginBottom: 6 }}>{s.used} / {s.max}</div>
+                  <div style={{ fontSize: 16, fontWeight: 400, color: s.color, marginBottom: 6 }}>{s.used} / {s.max}</div>
                   <div style={{ height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.08)' }}>
                     <div style={{ width: `${(s.used / s.max) * 100}%`, height: '100%', borderRadius: 2, background: s.color }} />
                   </div>
@@ -244,7 +244,7 @@ export function TariffPage() {
               {plan.current && (
                 <div style={{
                   position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%)',
-                  fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                  fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
                   padding: '3px 12px', borderRadius: 20,
                   background: `${plan.color}22`, border: `1px solid ${plan.color}66`, color: plan.color,
                   whiteSpace: 'nowrap',
@@ -256,12 +256,12 @@ export function TariffPage() {
               {/* Icon + name */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                 <div style={{ color: plan.color }}>{plan.icon}</div>
-                <div style={{ fontSize: 16, fontWeight: 700, color: C.white }}>{plan.name}</div>
+                <div style={{ fontSize: 16, fontWeight: 400, color: C.white }}>{plan.name}</div>
               </div>
 
               {/* Price */}
               <div style={{ marginBottom: 20 }}>
-                <span style={{ fontSize: 26, fontWeight: 800, color: plan.color }}>{plan.price}</span>
+                <span style={{ fontSize: 26, fontWeight: 400, color: plan.color }}>{plan.price}</span>
                 <span style={{ fontSize: 12, color: C.whiteLow, marginLeft: 4 }}>{plan.period}</span>
               </div>
 
@@ -282,7 +282,7 @@ export function TariffPage() {
               <button
                 style={{
                   width: '100%', padding: '10px 0', borderRadius: 10,
-                  fontSize: 12, fontWeight: 700, cursor: plan.current ? 'default' : 'pointer',
+                  fontSize: 12, fontWeight: 400, cursor: plan.current ? 'default' : 'pointer',
                   background: plan.current ? `${plan.color}10` : `${plan.color}18`,
                   border: `1px solid ${plan.current ? `${plan.color}33` : `${plan.color}55`}`,
                   color: plan.current ? `${plan.color}88` : plan.color,
@@ -297,7 +297,7 @@ export function TariffPage() {
 
         {/* Billing info */}
         <div style={{ marginTop: 24, background: C.card, border: `1px solid ${C.border}`, borderRadius: 10, padding: '16px 20px', maxWidth: 500 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.whiteLow, marginBottom: 10 }}>
+          <div style={{ fontSize: 11, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.whiteLow, marginBottom: 10 }}>
             Платёжная информация
           </div>
           {[
@@ -307,7 +307,7 @@ export function TariffPage() {
           ].map((row, i) => (
             <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 0', borderBottom: i < 2 ? `1px solid rgba(255,255,255,0.05)` : 'none' }}>
               <span style={{ fontSize: 12, color: C.whiteLow }}>{row.label}</span>
-              <span style={{ fontSize: 12, fontWeight: 600, color: C.whiteMid }}>{row.value}</span>
+              <span style={{ fontSize: 12, fontWeight: 400, color: C.whiteMid }}>{row.value}</span>
             </div>
           ))}
         </div>

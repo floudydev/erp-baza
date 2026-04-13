@@ -312,8 +312,8 @@ export function MyPropertiesPage() {
         {/* ── Header ── */}
         <div className="flex items-center gap-4 border-b border-[var(--green-border)] pb-4">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
-            <h1 className="text-lg font-bold tracking-tight text-[color:var(--app-text)]">{pageTitle}</h1>
-            <span className="rounded-full border border-[var(--hub-card-border-hover)] bg-[var(--nav-item-bg-active)] px-2.5 py-0.5 text-xs font-semibold text-[color:var(--theme-accent-heading)]">
+            <h1 className="text-lg font-normal tracking-tight text-[color:var(--app-text)]">{pageTitle}</h1>
+            <span className="rounded-full border border-[var(--hub-card-border-hover)] bg-[var(--nav-item-bg-active)] px-2.5 py-0.5 text-xs font-normal text-[color:var(--theme-accent-heading)]">
               {totalCount} объектов
             </span>
           </div>
@@ -346,7 +346,7 @@ export function MyPropertiesPage() {
                   <span className="flex items-center gap-2">
                     {a.agentName}
                     {a.overdue > 0 && (
-                      <span className="rounded-full bg-red-500/20 border border-red-500/30 px-1.5 text-[10px] font-semibold text-red-400">
+                      <span className="rounded-full bg-red-500/20 border border-red-500/30 px-1.5 text-[10px] font-normal text-red-400">
                         {a.overdue} просрочки
                       </span>
                     )}

@@ -40,7 +40,7 @@ export function PartnerDashboard() {
         <div style={S.card}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: C.white, marginBottom: 4 }}>
+              <div style={{ fontSize: 16, fontWeight: 400, color: C.white, marginBottom: 4 }}>
                 Передать лид
               </div>
               <div style={{ fontSize: 12, color: C.whiteLow }}>
@@ -59,7 +59,7 @@ export function PartnerDashboard() {
                 borderRadius: 8,
                 color: '#fff',
                 fontSize: 12,
-                fontWeight: 700,
+                fontWeight: 400,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
                 cursor: 'pointer',
@@ -117,7 +117,7 @@ export function PartnerDashboard() {
                   borderRadius: 6,
                   color: C.gold,
                   fontSize: 11,
-                  fontWeight: 700,
+                  fontWeight: 400,
                   cursor: 'pointer',
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
@@ -148,7 +148,7 @@ export function PartnerDashboard() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
                 {lead.reward && (
-                  <div style={{ fontSize: 12, fontWeight: 700, color: C.green, display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div style={{ fontSize: 12, fontWeight: 400, color: C.green, display: 'flex', alignItems: 'center', gap: 4 }}>
                     <Wallet size={12} />
                     {lead.reward}
                   </div>
@@ -170,15 +170,15 @@ export function PartnerDashboard() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 20 }}>
             <div>
               <div style={{ fontSize: 10, color: C.whiteLow, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>Начислено всего</div>
-              <div style={{ fontSize: 24, fontWeight: 700, color: C.green }}>$389,000</div>
+              <div style={{ fontSize: 24, fontWeight: 400, color: C.green }}>$389,000</div>
             </div>
             <div>
               <div style={{ fontSize: 10, color: C.whiteLow, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>Выплачено</div>
-              <div style={{ fontSize: 24, fontWeight: 700, color: C.whiteMid }}>$122,000</div>
+              <div style={{ fontSize: 24, fontWeight: 400, color: C.whiteMid }}>$122,000</div>
             </div>
             <div>
               <div style={{ fontSize: 10, color: C.whiteLow, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>Ожидает выплаты</div>
-              <div style={{ fontSize: 24, fontWeight: 700, color: C.gold }}>$267,000</div>
+              <div style={{ fontSize: 24, fontWeight: 400, color: C.gold }}>$267,000</div>
             </div>
           </div>
         </div>

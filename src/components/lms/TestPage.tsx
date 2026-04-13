@@ -58,7 +58,7 @@ export function TestPage() {
   return (
     <DashboardShell>
     <div style={S.root}>
-      <div style={{ fontSize: 22, fontWeight: 700, color: S.gold, marginBottom: 4 }}>{lesson.title}</div>
+      <div style={{ fontSize: 22, fontWeight: 400, color: S.gold, marginBottom: 4 }}>{lesson.title}</div>
       <div style={{ fontSize: 12, color: S.dim, marginBottom: 28 }}>
         Проходной балл: {course.passingScore}% · {questions.length} вопросов
       </div>
@@ -74,10 +74,10 @@ export function TestPage() {
             ? <Trophy size={40} color="#4ade80" style={{ margin: '0 auto 12px' }} />
             : <XCircle size={40} color="#ef4444" style={{ margin: '0 auto 12px' }} />
           }
-          <div style={{ fontSize: 32, fontWeight: 800, color: passed ? '#4ade80' : '#ef4444', marginBottom: 4 }}>
+          <div style={{ fontSize: 32, fontWeight: 400, color: passed ? '#4ade80' : '#ef4444', marginBottom: 4 }}>
             {score}%
           </div>
-          <div style={{ fontSize: 16, fontWeight: 700, color: S.white, marginBottom: 6 }}>
+          <div style={{ fontSize: 16, fontWeight: 400, color: S.white, marginBottom: 6 }}>
             {passed ? 'Тест пройден!' : 'Тест не пройден'}
           </div>
           <div style={{ fontSize: 13, color: S.dim, marginBottom: 24 }}>
@@ -88,7 +88,7 @@ export function TestPage() {
               <button
                 onClick={() => { setAnswers({}); setSubmitted(false) }}
                 style={{
-                  padding: '9px 20px', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer',
+                  padding: '9px 20px', borderRadius: 8, fontSize: 12, fontWeight: 400, cursor: 'pointer',
                   background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
                   color: S.white,
                 }}
@@ -99,7 +99,7 @@ export function TestPage() {
             <button
               onClick={() => navigate(`/dashboard/lms/course/${course!.id}`)}
               style={{
-                padding: '9px 20px', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer',
+                padding: '9px 20px', borderRadius: 8, fontSize: 12, fontWeight: 400, cursor: 'pointer',
                 background: passed ? 'rgba(74,222,128,0.12)' : 'rgba(201,168,76,0.1)',
                 border: `1px solid ${passed ? 'rgba(74,222,128,0.3)' : 'rgba(201,168,76,0.3)'}`,
                 color: passed ? '#4ade80' : 'var(--gold)',
@@ -130,7 +130,7 @@ export function TestPage() {
                     ? <XCircle size={16} color="#ef4444" style={{ flexShrink: 0, marginTop: 1 }} />
                     : <span style={{ width: 16, flexShrink: 0 }} />
                 )}
-                <div style={{ fontSize: 14, fontWeight: 600, color: S.white, lineHeight: 1.5 }}>
+                <div style={{ fontSize: 14, fontWeight: 400, color: S.white, lineHeight: 1.5 }}>
                   {qi + 1}. {q.question}
                 </div>
               </div>
@@ -191,7 +191,7 @@ export function TestPage() {
           disabled={!allAnswered}
           style={{
             marginTop: 24, width: '100%', padding: '12px 0', borderRadius: 10,
-            fontSize: 13, fontWeight: 700, cursor: allAnswered ? 'pointer' : 'default',
+            fontSize: 13, fontWeight: 400, cursor: allAnswered ? 'pointer' : 'default',
             background: allAnswered ? 'rgba(201,168,76,0.15)' : 'rgba(255,255,255,0.04)',
             border: `1px solid ${allAnswered ? 'rgba(201,168,76,0.4)' : 'rgba(255,255,255,0.08)'}`,
             color: allAnswered ? 'var(--gold)' : S.dim,

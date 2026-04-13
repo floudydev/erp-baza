@@ -116,7 +116,7 @@ export function ActivityComposition({ data, className }: ActivityCompositionProp
     return (
         <Card className={cn(className)}>
             <CardHeader className="px-3 pb-2 pt-4 sm:px-4">
-                <CardTitle className="text-center text-base font-semibold text-slate-900 sm:text-lg">Состав активности</CardTitle>
+                <CardTitle className="text-center text-base font-normal text-slate-900 sm:text-lg">Состав активности</CardTitle>
             </CardHeader>
             <CardContent className="px-3 pb-4 pt-2 sm:px-4">
                 <div className="flex flex-col items-center gap-6 lg:flex-row lg:justify-center lg:gap-8">
@@ -145,7 +145,7 @@ export function ActivityComposition({ data, className }: ActivityCompositionProp
                             const channel = channelMeta[item.key];
                             return (
                                 <div key={item.key} className="w-[5.25rem] rounded-md border bg-muted/20 py-2 sm:w-24">
-                                    <div className="flex flex-col items-center gap-1.5 text-sm font-semibold text-slate-900 tabular-nums sm:text-base">
+                                    <div className="flex flex-col items-center gap-1.5 text-sm font-normal text-slate-900 tabular-nums sm:text-base">
                                             <ChannelIconHint
                                                 icon={channel.Icon}
                                                 iconColor={channel.iconColor}
@@ -165,13 +165,13 @@ export function ActivityComposition({ data, className }: ActivityCompositionProp
                         <p className="text-xs font-medium text-slate-700 sm:text-sm">
                             <MetricHintLabel label="Всего активностей" hint={hints.total} />
                         </p>
-                        <p className="text-lg font-semibold text-slate-900 tabular-nums sm:text-xl">{total.toLocaleString("ru-RU")}</p>
+                        <p className="text-lg font-normal text-slate-900 tabular-nums sm:text-xl">{total.toLocaleString("ru-RU")}</p>
                     </div>
                     <div className="rounded-md border bg-muted/20 px-2.5 py-2 sm:px-3 sm:py-2.5">
                         <p className="text-xs font-medium text-slate-700 sm:text-sm">
                             <MetricHintLabel label="Ведущий канал" hint={hints.leader} />
                         </p>
-                        <div className="mt-1.5 flex items-center gap-2 text-base font-semibold text-slate-900 sm:text-lg">
+                        <div className="mt-1.5 flex items-center gap-2 text-base font-normal text-slate-900 sm:text-lg">
                             <ChannelIconHint
                                 icon={channelMeta[leader.key].Icon}
                                 iconColor={channelMeta[leader.key].iconColor}
@@ -186,7 +186,7 @@ export function ActivityComposition({ data, className }: ActivityCompositionProp
                         <p className="text-xs font-medium text-slate-700 sm:text-sm">
                             <MetricHintLabel label="Активностей на 1 лид" hint={hints.touchesPerLead} />
                         </p>
-                        <p className="text-lg font-semibold text-slate-900 tabular-nums sm:text-xl">{touchesPerLeadLabel}</p>
+                        <p className="text-lg font-normal text-slate-900 tabular-nums sm:text-xl">{touchesPerLeadLabel}</p>
                     </div>
                     <div className="rounded-md border bg-muted/20 px-2.5 py-2 sm:col-span-2 sm:px-3 sm:py-2.5">
                         <p className="text-sm font-medium text-slate-700">
@@ -199,8 +199,8 @@ export function ActivityComposition({ data, className }: ActivityCompositionProp
                                     style={{ width: `${Math.min(100, Math.max(0, touchToDeal))}%` }}
                                 />
                             </div>
-                            <span className="text-base font-semibold text-slate-900 tabular-nums">{touchToDeal}%</span>
-                            <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-semibold", touchToDealTone)}>
+                            <span className="text-base font-normal text-slate-900 tabular-nums">{touchToDeal}%</span>
+                            <span className={cn("rounded-full border px-2.5 py-0.5 text-xs font-normal", touchToDealTone)}>
                                 {touchToDealGrade}
                             </span>
                         </div>

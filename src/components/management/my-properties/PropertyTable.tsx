@@ -16,7 +16,7 @@ function TableHeader({ isArchive, showCheckbox, allSelected, onToggleAll }: {
 }) {
   return (
     <div className={cn(
-      'grid items-center gap-4 border-b border-[var(--green-border)] bg-[var(--rail-bg)]/80 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]',
+      'grid items-center gap-4 border-b border-[var(--green-border)] bg-[var(--rail-bg)]/80 px-4 py-2.5 text-xs font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]',
       showCheckbox
         ? 'grid-cols-[2rem_3.5rem_1fr_1fr_1fr_1fr_1fr_1fr_auto]'
         : 'grid-cols-[3.5rem_1fr_1fr_1fr_1fr_1fr_1fr_auto]',
@@ -102,7 +102,7 @@ function PropertyRow({
 
       {/* Название / тип */}
       <div className="min-w-0">
-        <p className="font-semibold text-sm leading-snug line-clamp-2 text-[color:var(--workspace-text)]">{property.title}</p>
+        <p className="font-normal text-sm leading-snug line-clamp-2 text-[color:var(--workspace-text)]">{property.title}</p>
         <span className="mt-0.5 text-xs font-medium text-[color:var(--theme-accent-heading)]">{property.type}</span>
         {!readOnly && (
           <p className="mt-0.5 text-[10px] text-[color:var(--theme-accent-icon-dim)]">{property.agentName}</p>
@@ -133,7 +133,7 @@ function PropertyRow({
 
       {/* Цена */}
       <div className="min-w-0">
-        <p className="text-base font-bold text-[color:var(--workspace-text)]">{priceLabel}</p>
+        <p className="text-base font-normal text-[color:var(--workspace-text)]">{priceLabel}</p>
         <p className="text-xs text-[color:var(--hub-stat-label)]">{pricePerM2Label}</p>
       </div>
 
@@ -158,14 +158,14 @@ function PropertyRow({
         <div className="flex flex-col gap-2">
           <button
             onClick={onRestore}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-600/40 bg-emerald-950/40 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-900/30 transition-colors"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-emerald-600/40 bg-emerald-950/40 px-3 py-1.5 text-xs font-normal text-emerald-300 hover:bg-emerald-900/30 transition-colors"
           >
             <RotateCcw className="size-3.5" />
             Восстановить
           </button>
           <button
             onClick={onDelete}
-            className="flex items-center gap-1.5 rounded-lg border border-red-500/25 px-3 py-1.5 text-xs font-semibold text-red-400/70 hover:bg-red-500/10 hover:text-red-300 transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 rounded-lg border border-red-500/25 px-3 py-1.5 text-xs font-normal text-red-400/70 hover:bg-red-500/10 hover:text-red-300 transition-colors whitespace-nowrap"
           >
             <Trash2 className="size-3.5" />
             Удалить
@@ -218,7 +218,7 @@ function CompactRow({
         <p className="text-xs text-[color:var(--theme-accent-heading)]">{property.type}</p>
       </div>
       <div className="text-xs text-[color:var(--hub-stat-label)] truncate">{property.city}, {property.street}</div>
-      <p className="font-bold whitespace-nowrap text-[color:var(--workspace-text)]">{priceLabel}</p>
+      <p className="font-normal whitespace-nowrap text-[color:var(--workspace-text)]">{priceLabel}</p>
       <SaleStatusBadge status={property.status} />
       {!isArchive && <ConditionBadge state={condition} />}
       {isArchive ? (
@@ -249,7 +249,7 @@ function CompactRow({
 function ActionButton({ onClick, icon, label }: { onClick: () => void; icon: React.ReactNode; label: string }) {
   return (
     <button onClick={onClick}
-      className="flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold text-[color:var(--theme-accent-heading)] transition-colors hover:bg-[var(--nav-item-bg-active)]">
+      className="flex items-center gap-1 rounded px-2 py-1 text-xs font-normal text-[color:var(--theme-accent-heading)] transition-colors hover:bg-[var(--nav-item-bg-active)]">
       {icon}{label}
     </button>
   )

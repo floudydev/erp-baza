@@ -117,11 +117,11 @@ function EmployeeCard({
     >
       {/* Углы карты */}
       <div style={{ position: 'absolute', top: 8, left: 9, lineHeight: 1, textAlign: 'center' }}>
-        <div style={{ fontSize: 13, fontWeight: 800, color: f.accent, letterSpacing: '-0.02em' }}>{initials[0]}</div>
+        <div style={{ fontSize: 13, fontWeight: 400, color: f.accent, letterSpacing: '-0.02em' }}>{initials[0]}</div>
         <div style={{ fontSize: 11, color: f.accent, opacity: 0.75, marginTop: 2 }}>{f.suit}</div>
       </div>
       <div style={{ position: 'absolute', bottom: 8, right: 9, lineHeight: 1, textAlign: 'center', transform: 'rotate(180deg)' }}>
-        <div style={{ fontSize: 13, fontWeight: 800, color: f.accent, letterSpacing: '-0.02em' }}>{initials[0]}</div>
+        <div style={{ fontSize: 13, fontWeight: 400, color: f.accent, letterSpacing: '-0.02em' }}>{initials[0]}</div>
         <div style={{ fontSize: 11, color: f.accent, opacity: 0.75, marginTop: 2 }}>{f.suit}</div>
       </div>
 
@@ -133,7 +133,7 @@ function EmployeeCard({
           background: `radial-gradient(circle at 35% 35%, ${f.badge}, rgba(3,23,18,0.5))`,
           border: `1.5px solid ${f.accent}55`,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 19, fontWeight: 800, color: f.accent, letterSpacing: '-0.02em',
+          fontSize: 19, fontWeight: 400, color: f.accent, letterSpacing: '-0.02em',
           boxShadow: `0 0 12px ${f.glow}`,
           position: 'relative', zIndex: 1,
         }}>
@@ -152,7 +152,7 @@ function EmployeeCard({
 
       {/* Роль (снизу) */}
       <div style={{
-        fontSize: 8.5, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+        fontSize: 8.5, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
         color: f.text, background: f.badge,
         border: `1px solid ${f.accent}50`,
         borderRadius: 5, padding: '3px 8px',
@@ -250,7 +250,7 @@ function EmployeeDrawer({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', background: 'var(--green-deep)', borderLeft: '1px solid var(--green-border)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px', borderBottom: '1px solid var(--green-border)' }}>
-        <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--workspace-text-dim)', margin: 0 }}>Сотрудник</p>
+        <p style={{ fontSize: 11, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--workspace-text-dim)', margin: 0 }}>Сотрудник</p>
         <button type="button" onClick={onClose} style={{ padding: 6, borderRadius: 8, color: 'var(--workspace-text-dim)', background: 'none', border: 'none', cursor: 'pointer' }}>
           <X size={16} />
         </button>
@@ -264,17 +264,17 @@ function EmployeeDrawer({
             background: `radial-gradient(circle at 35% 35%, ${f.badge}, rgba(0,0,0,0.3))`,
             border: `1.5px solid ${f.accent}50`,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 16, fontWeight: 800, color: f.accent,
+            fontSize: 16, fontWeight: 400, color: f.accent,
             boxShadow: `0 0 16px ${f.glow}`,
             flexShrink: 0,
           }}>
             {initials}
           </div>
           <div>
-            <p style={{ fontWeight: 700, color: TEXT_MAIN, fontSize: 15, lineHeight: 1.3, margin: 0 }}>{employee.name}</p>
+            <p style={{ fontWeight: 400, color: TEXT_MAIN, fontSize: 15, lineHeight: 1.3, margin: 0 }}>{employee.name}</p>
             <p style={{ fontSize: 12, color: TEXT_MUTED, marginTop: 3 }}>{employee.position}</p>
             <span style={{
-              display: 'inline-block', marginTop: 5, fontSize: 9.5, fontWeight: 700,
+              display: 'inline-block', marginTop: 5, fontSize: 9.5, fontWeight: 400,
               letterSpacing: '0.1em', textTransform: 'uppercase',
               color: f.text, background: f.badge,
               border: `1px solid ${f.accent}50`,
@@ -309,10 +309,10 @@ function EmployeeDrawer({
 
       {canEdit && (
         <div style={{ borderTop: '1px solid var(--green-border)', padding: '12px 16px', display: 'flex', gap: 8 }}>
-          <button type="button" onClick={() => onEdit(employee)} style={{ flex: 1, height: 32, borderRadius: 'var(--section-cta-radius)', border: `1px solid ${ROLE_FELT[employee.role].accent}40`, background: ROLE_FELT[employee.role].badge, color: ROLE_FELT[employee.role].text, fontSize: 12, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
+          <button type="button" onClick={() => onEdit(employee)} style={{ flex: 1, height: 32, borderRadius: 'var(--section-cta-radius)', border: `1px solid ${ROLE_FELT[employee.role].accent}40`, background: ROLE_FELT[employee.role].badge, color: ROLE_FELT[employee.role].text, fontSize: 12, fontWeight: 400, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5 }}>
             <Pencil size={12} /> Редактировать
           </button>
-          <button type="button" onClick={() => onDelete(employee.id)} style={{ height: 32, paddingInline: 12, borderRadius: 'var(--section-cta-radius)', border: '1px solid rgba(252,129,129,0.3)', background: 'rgba(252,129,129,0.08)', color: '#fc8181', fontSize: 12, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <button type="button" onClick={() => onDelete(employee.id)} style={{ height: 32, paddingInline: 12, borderRadius: 'var(--section-cta-radius)', border: '1px solid rgba(252,129,129,0.3)', background: 'rgba(252,129,129,0.08)', color: '#fc8181', fontSize: 12, fontWeight: 400, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Trash2 size={12} />
           </button>
         </div>
@@ -326,7 +326,7 @@ function EmployeeDrawer({
 const EMPTY_FORM = { name: '', role: 'manager' as EmployeeRole, position: '', managerId: '', phone: '', email: '', hireDate: '' }
 
 const iStyle: React.CSSProperties = { height: 34, width: '100%', borderRadius: 8, border: '1px solid var(--green-border)', background: 'var(--green-deep)', color: 'var(--workspace-text)', fontSize: 12, padding: '0 10px', outline: 'none' }
-const lStyle: React.CSSProperties = { display: 'block', fontSize: 10, fontWeight: 600, color: 'var(--workspace-text-dim)', marginBottom: 4 }
+const lStyle: React.CSSProperties = { display: 'block', fontSize: 10, fontWeight: 400, color: 'var(--workspace-text-dim)', marginBottom: 4 }
 const sStyle: React.CSSProperties = { ...iStyle, appearance: 'none', WebkitAppearance: 'none', cursor: 'pointer' }
 
 function EmployeeForm({ initial, employees, onSave, onCancel }: {
@@ -368,7 +368,7 @@ function EmployeeForm({ initial, employees, onSave, onCancel }: {
         <div><label style={lStyle}>Дата начала</label><input type="date" style={{ ...iStyle, colorScheme: 'dark' }} value={form.hireDate} onChange={(e) => set('hireDate', e.target.value)} /></div>
       </div>
       <div style={{ display: 'flex', gap: 8, paddingTop: 4 }}>
-        <button type="button" onClick={() => valid && onSave(form)} disabled={!valid} className={valid ? 'alphabase-section-primary flex-1' : ''} style={valid ? { flex: 1 } : { flex: 1, height: 32, borderRadius: 'var(--section-cta-radius)', border: '1px solid var(--hub-card-border)', background: 'var(--hub-card-bg)', color: 'var(--workspace-text-dim)', fontSize: 12, fontWeight: 700, cursor: 'not-allowed', opacity: 0.45 }}>
+        <button type="button" onClick={() => valid && onSave(form)} disabled={!valid} className={valid ? 'alphabase-section-primary flex-1' : ''} style={valid ? { flex: 1 } : { flex: 1, height: 32, borderRadius: 'var(--section-cta-radius)', border: '1px solid var(--hub-card-border)', background: 'var(--hub-card-bg)', color: 'var(--workspace-text-dim)', fontSize: 12, fontWeight: 400, cursor: 'not-allowed', opacity: 0.45 }}>
           Сохранить
         </button>
         <button type="button" onClick={onCancel} style={{ height: 32, paddingInline: 16, borderRadius: 'var(--section-cta-radius)', border: '1px solid var(--green-border)', background: 'transparent', color: 'var(--workspace-text-dim)', fontSize: 12, cursor: 'pointer' }}>
@@ -441,7 +441,7 @@ function AccountManagementTab({ currentUserId }: { currentUserId: string }) {
               background: `radial-gradient(circle at 35% 35%, ${style.badge}, rgba(0,0,0,0.3))`,
               border: `1.5px solid ${style.accent}50`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 15, fontWeight: 800, color: style.accent,
+              fontSize: 15, fontWeight: 400, color: style.accent,
             }}>
               {initials}
             </div>
@@ -449,9 +449,9 @@ function AccountManagementTab({ currentUserId }: { currentUserId: string }) {
             {/* Инфо */}
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 14, fontWeight: 700, color: TEXT_MAIN }}>{user.name}</span>
+                <span style={{ fontSize: 14, fontWeight: 400, color: TEXT_MAIN }}>{user.name}</span>
                 <span style={{
-                  fontSize: 9, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase',
+                  fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
                   color: style.text, background: style.badge,
                   border: `1px solid ${style.accent}40`,
                   borderRadius: 5, padding: '2px 7px',
@@ -460,7 +460,7 @@ function AccountManagementTab({ currentUserId }: { currentUserId: string }) {
                 </span>
                 {blocked && (
                   <span style={{
-                    fontSize: 9, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
+                    fontSize: 9, fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase',
                     color: '#fc8181', background: 'rgba(252,129,129,0.12)',
                     border: '1px solid rgba(252,129,129,0.3)',
                     borderRadius: 5, padding: '2px 7px',
@@ -482,7 +482,7 @@ function AccountManagementTab({ currentUserId }: { currentUserId: string }) {
               style={{
                 height: 34, paddingInline: 14, borderRadius: 8,
                 display: 'flex', alignItems: 'center', gap: 6,
-                fontSize: 12, fontWeight: 600, cursor: isSelf ? 'not-allowed' : 'pointer',
+                fontSize: 12, fontWeight: 400, cursor: isSelf ? 'not-allowed' : 'pointer',
                 opacity: isSelf ? 0.35 : 1,
                 border: blocked
                   ? '1px solid rgba(111,207,151,0.4)'
@@ -592,8 +592,8 @@ export function PersonnelPage() {
               <Users size={16} />
             </div>
             <div>
-              <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--workspace-text-dim)', margin: 0 }}>КОМАНДА</p>
-              <p style={{ fontSize: 17, fontWeight: 700, color: 'var(--workspace-text)', margin: '2px 0 0', letterSpacing: '0.02em' }}>
+              <p style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--workspace-text-dim)', margin: 0 }}>КОМАНДА</p>
+              <p style={{ fontSize: 17, fontWeight: 400, color: 'var(--workspace-text)', margin: '2px 0 0', letterSpacing: '0.02em' }}>
                 {activeTab === 'org' ? 'Оргструктура' : 'Управление командой'}
               </p>
             </div>
@@ -608,7 +608,7 @@ export function PersonnelPage() {
                     type="button"
                     onClick={() => setActiveTab(tab)}
                     style={{
-                      height: 30, paddingInline: 14, fontSize: 11, fontWeight: 700, cursor: 'pointer', border: 'none',
+                      height: 30, paddingInline: 14, fontSize: 11, fontWeight: 400, cursor: 'pointer', border: 'none',
                       background: activeTab === tab ? 'var(--nav-item-bg-active)' : 'transparent',
                       color: activeTab === tab ? 'var(--theme-accent-heading)' : 'var(--workspace-text-dim)',
                       transition: 'all 0.15s',
@@ -648,33 +648,33 @@ export function PersonnelPage() {
                   className="border-b border-[var(--green-border)]"
                   style={{ padding: '16px 24px', background: 'var(--hub-card-bg)', flexShrink: 0 }}
                 >
-                  <p className="mb-3 text-[10px] font-bold uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
+                  <p className="mb-3 text-[10px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
                     Сводка по команде
                   </p>
                   <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
                     <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--green-deep)] p-3">
                       <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Всего</p>
-                      <p className="text-lg font-bold text-[color:var(--gold)]">{personnelKpi.total}</p>
+                      <p className="text-lg font-normal text-[color:var(--gold)]">{personnelKpi.total}</p>
                     </div>
                     <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--green-deep)] p-3">
                       <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Менеджеры</p>
-                      <p className="text-lg font-bold text-emerald-300">{personnelKpi.managers}</p>
+                      <p className="text-lg font-normal text-emerald-300">{personnelKpi.managers}</p>
                     </div>
                     <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--green-deep)] p-3">
                       <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">РОП</p>
-                      <p className="text-lg font-bold text-amber-200">{personnelKpi.rops}</p>
+                      <p className="text-lg font-normal text-amber-200">{personnelKpi.rops}</p>
                     </div>
                     <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--green-deep)] p-3">
                       <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Директора</p>
-                      <p className="text-lg font-bold text-sky-300">{personnelKpi.directors}</p>
+                      <p className="text-lg font-normal text-sky-300">{personnelKpi.directors}</p>
                     </div>
                     <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--green-deep)] p-3">
                       <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Без телефона</p>
-                      <p className="text-lg font-bold text-orange-300">{personnelKpi.noPhone}</p>
+                      <p className="text-lg font-normal text-orange-300">{personnelKpi.noPhone}</p>
                     </div>
                     <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--green-deep)] p-3">
                       <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Без email</p>
-                      <p className="text-lg font-bold text-rose-300">{personnelKpi.noEmail}</p>
+                      <p className="text-lg font-normal text-rose-300">{personnelKpi.noEmail}</p>
                     </div>
                   </div>
 
@@ -704,7 +704,7 @@ export function PersonnelPage() {
 
                   {contactGaps.length > 0 && (
                     <div className="rounded-xl border border-orange-500/30 bg-orange-500/[0.07] p-4">
-                      <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-orange-200">
+                      <div className="mb-2 flex items-center gap-2 text-[11px] font-normal uppercase tracking-wide text-orange-200">
                         <AlertTriangle className="size-3.5 shrink-0" />
                         Заполните контакты
                       </div>
@@ -716,7 +716,7 @@ export function PersonnelPage() {
                               onClick={() => setSelected(e)}
                               className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--hub-card-border)] bg-[var(--green-deep)] px-3 py-2 text-left text-xs transition-colors hover:bg-[var(--green-card-hover)]"
                             >
-                              <span className="font-semibold text-[color:var(--workspace-text)]">{e.name}</span>
+                              <span className="font-normal text-[color:var(--workspace-text)]">{e.name}</span>
                               <span className="text-[10px] text-[color:var(--app-text-subtle)]">
                                 {[ !e.phone?.trim() ? 'нет телефона' : null, !e.email?.trim() ? 'нет email' : null ].filter(Boolean).join(' · ')}
                               </span>
@@ -732,7 +732,7 @@ export function PersonnelPage() {
               {/* Form */}
               {(showForm || editTarget) && (
                 <div className="border-b border-[var(--green-border)]" style={{ padding: '16px 24px', background: 'var(--hub-card-bg)', backdropFilter: 'blur(8px)', flexShrink: 0 }}>
-                  <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--workspace-text-dim)', marginBottom: 12 }}>
+                  <p style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--workspace-text-dim)', marginBottom: 12 }}>
                     {editTarget ? 'Редактировать сотрудника' : 'Новый сотрудник'}
                   </p>
                   <EmployeeForm

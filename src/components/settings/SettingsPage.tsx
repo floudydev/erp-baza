@@ -73,7 +73,7 @@ export function SettingsPage({ initialSection }: SettingsPageProps) {
         {/* Header */}
         <div className="mb-8">
           <p className="text-xs uppercase tracking-widest text-[color:var(--hub-stat-label)] mb-1">Управление</p>
-          <h1 className="text-3xl font-bold text-[color:var(--app-text)]">Настройки</h1>
+          <h1 className="text-3xl font-normal text-[color:var(--app-text)]">Настройки</h1>
         </div>
 
         {/* Body: sidebar + content */}

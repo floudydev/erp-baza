@@ -55,11 +55,11 @@ export function LoginPageSimple() {
       <div className="flex-1 flex flex-col justify-center p-6 sm:p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-slate-200/80">
         <div className="w-full max-w-md mx-auto lg:mx-0">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-foreground font-bold text-xl tracking-tight">
+            <span className="text-foreground font-normal text-xl tracking-tight">
               Baza<span className="font-normal text-muted-foreground">.sale</span>
             </span>
           </div>
-          <h2 className="text-lg font-semibold text-foreground mt-6 mb-1">
+          <h2 className="text-lg font-normal text-foreground mt-6 mb-1">
             Войти по роли (демо)
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
@@ -72,7 +72,7 @@ export function LoginPageSimple() {
             </div>
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.24em] text-slate-500">Тип кабинета</p>
-              <p className="mt-1 text-sm font-semibold text-slate-900">Агентство</p>
+              <p className="mt-1 text-sm font-normal text-slate-900">Агентство</p>
             </div>
           </div>
 
@@ -107,7 +107,7 @@ export function LoginPageSimple() {
 
       <div className="flex-1 flex items-center justify-center p-6 sm:p-8 bg-slate-50/50">
         <div className="w-full max-w-sm">
-          <h2 className="text-lg font-semibold text-foreground mb-1">Вход по логину</h2>
+          <h2 className="text-lg font-normal text-foreground mb-1">Вход по логину</h2>
           <p className="text-sm text-muted-foreground mb-6">Логин и пароль для доступа к кабинету</p>
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-1.5">

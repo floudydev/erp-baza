@@ -135,7 +135,7 @@ export function AgencyOnboarding() {
           {/* Step 1 — Agency */}
           {step === 1 && (
             <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-900 mb-1">Ваше агентство</h2>
+              <h2 className="text-2xl font-normal text-gray-900 mb-1">Ваше агентство</h2>
               <p className="text-gray-500 text-sm mb-8">Расскажите немного о компании</p>
 
               <div className="space-y-5">
@@ -212,7 +212,7 @@ export function AgencyOnboarding() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="mt-8 w-full flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition-colors"
+                className="mt-8 w-full flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-normal rounded-xl transition-colors"
               >
                 Далее
                 <ArrowRight className="size-5" />
@@ -223,7 +223,7 @@ export function AgencyOnboarding() {
           {/* Step 2 — Admin */}
           {step === 2 && (
             <div className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-gray-900 mb-1">Аккаунт администратора</h2>
+              <h2 className="text-2xl font-normal text-gray-900 mb-1">Аккаунт администратора</h2>
               <p className="text-gray-500 text-sm mb-8">Это будет главный аккаунт агентства</p>
 
               <div className="space-y-5">
@@ -289,7 +289,7 @@ export function AgencyOnboarding() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="mt-8 w-full flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition-colors"
+                className="mt-8 w-full flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-normal rounded-xl transition-colors"
               >
                 Завершить регистрацию
                 <ArrowRight className="size-5" />
@@ -303,9 +303,9 @@ export function AgencyOnboarding() {
               <div className="size-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
                 <Check className="size-10 text-green-600" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-3">Агентство создано!</h2>
+              <h2 className="text-2xl font-normal text-gray-900 mb-3">Агентство создано!</h2>
               <p className="text-gray-500 mb-2">
-                <span className="font-semibold text-gray-700">{agency.name}</span> успешно зарегистрировано.
+                <span className="font-normal text-gray-700">{agency.name}</span> успешно зарегистрировано.
               </p>
               <p className="text-gray-400 text-sm mb-10">
                 Войдите в дашборд, чтобы начать работу. Приглашения сотрудникам отправляются из раздела «Команда».
@@ -315,7 +315,7 @@ export function AgencyOnboarding() {
                 <button
                   type="button"
                   onClick={() => navigate('/dashboard')}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-normal rounded-xl transition-colors"
                 >
                   Перейти в дашборд
                   <ArrowRight className="size-5" />

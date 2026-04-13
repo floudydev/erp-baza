@@ -28,7 +28,7 @@ const inputStyle: CSSProperties = {
 const labelStyle: CSSProperties = {
   display: 'block',
   fontSize: 10,
-  fontWeight: 700,
+  fontWeight: 400,
   letterSpacing: '0.1em',
   textTransform: 'uppercase',
   color: C.gold,
@@ -64,7 +64,7 @@ export default function NewsManagementSettingsPage() {
     <DashboardShell>
       <div style={{ padding: '24px 28px 48px', maxWidth: 720 }}>
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 20, fontWeight: 700, color: C.white, marginBottom: 4 }}>Управление новостями</div>
+          <div style={{ fontSize: 20, fontWeight: 400, color: C.white, marginBottom: 4 }}>Управление новостями</div>
           <div style={{ fontSize: 12, color: C.whiteLow }}>
             Публикация сразу попадает в раздел «Новости» у всех сотрудников. Данные хранятся в браузере (демо).
           </div>
@@ -78,7 +78,7 @@ export default function NewsManagementSettingsPage() {
               alignItems: 'center',
               gap: 8,
               fontSize: 11,
-              fontWeight: 700,
+              fontWeight: 400,
               letterSpacing: '0.06em',
               textTransform: 'uppercase' as const,
               color: C.gold,
@@ -93,7 +93,7 @@ export default function NewsManagementSettingsPage() {
           onSubmit={handlePublish}
           style={{ background: C.card, border: `1px solid ${C.border}`, borderRadius: 12, padding: '20px 22px', marginBottom: 24 }}
         >
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.gold, marginBottom: 16 }}>
+          <div style={{ fontSize: 11, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.gold, marginBottom: 16 }}>
             Новая новость
           </div>
 
@@ -152,7 +152,7 @@ export default function NewsManagementSettingsPage() {
                 border: 'none',
                 cursor: 'pointer',
                 fontSize: 12,
-                fontWeight: 700,
+                fontWeight: 400,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase' as const,
                 background: 'rgba(201,168,76,0.25)',
@@ -175,7 +175,7 @@ export default function NewsManagementSettingsPage() {
                 padding: '12px 18px',
                 borderBottom: `1px solid ${C.border}`,
                 fontSize: 10,
-                fontWeight: 700,
+                fontWeight: 400,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase' as const,
                 color: C.whiteLow,
@@ -197,7 +197,7 @@ export default function NewsManagementSettingsPage() {
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: C.white }}>
+                    <div style={{ fontSize: 13, fontWeight: 400, color: C.white }}>
                       {a.emoji} {a.title}
                     </div>
                     <div style={{ fontSize: 11, color: C.whiteLow, marginTop: 4, lineHeight: 1.4 }}>

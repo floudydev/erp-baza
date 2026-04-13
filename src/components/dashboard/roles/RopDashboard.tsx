@@ -76,7 +76,7 @@ export function RopDashboard() {
             {/* Шапка */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 80px 80px 90px 100px', gap: 8, padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
               {['Менеджер', 'Звонки', 'Встречи', 'Подборки', '% плана'].map(h => (
-                <div key={h} style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.whiteLow }}>{h}</div>
+                <div key={h} style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.whiteLow }}>{h}</div>
               ))}
             </div>
             {AGENTS.map((a, i) => (
@@ -93,7 +93,7 @@ export function RopDashboard() {
                 <div style={{ fontSize: 13, color: C.whiteMid }}>{a.meetings}</div>
                 <div style={{ fontSize: 13, color: C.whiteMid }}>{a.selections}</div>
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: a.color, marginBottom: 3 }}>{a.plan}%</div>
+                  <div style={{ fontSize: 13, fontWeight: 400, color: a.color, marginBottom: 3 }}>{a.plan}%</div>
                   <div style={{ height: 3, background: 'rgba(255,255,255,0.08)', borderRadius: 2 }}>
                     <div style={{ height: '100%', width: `${a.plan}%`, background: a.color, borderRadius: 2 }} />
                   </div>

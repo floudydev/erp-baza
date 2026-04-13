@@ -96,7 +96,7 @@ export function Toolbar({
         <SlidersHorizontal className="size-3.5" />
         Фильтры
         {activeFiltersCount > 0 && (
-          <span className="flex size-4 items-center justify-center rounded-full bg-[var(--gold)] text-[10px] font-bold text-[color:var(--hub-tile-icon-hover-fg)]">
+          <span className="flex size-4 items-center justify-center rounded-full bg-[var(--gold)] text-[10px] font-normal text-[color:var(--hub-tile-icon-hover-fg)]">
             {activeFiltersCount}
           </span>
         )}

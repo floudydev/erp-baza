@@ -87,7 +87,7 @@ export function PartnerAnalyticsPage() {
               type="button"
               onClick={() => setPeriod(item.value)}
               className={
-                'rounded-full px-3 py-1.5 text-base font-semibold transition-colors ' +
+                'rounded-full px-3 py-1.5 text-base font-normal transition-colors ' +
                 (item.value === period
                   ? 'bg-slate-900 text-white'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900')
@@ -103,7 +103,7 @@ export function PartnerAnalyticsPage() {
         <CardContent className="flex min-w-0 flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="max-w-full break-words text-[clamp(1.25rem,3vw,1.75rem)] font-semibold leading-tight">
+              <h2 className="max-w-full break-words text-[clamp(1.25rem,3vw,1.75rem)] font-normal leading-tight">
                 {partner.name}
               </h2>
               {partner.type === 'master' && <Crown className="size-5 text-amber-500" />}
@@ -123,21 +123,21 @@ export function PartnerAnalyticsPage() {
           <div className="grid grid-cols-2 gap-3 text-base md:min-w-[340px]">
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
               <p className="text-sm font-medium text-slate-700">Время в системе</p>
-              <p className="text-lg font-semibold text-slate-900 tabular-nums">{formatCrmTime(partner.crmMinutes)}</p>
+              <p className="text-lg font-normal text-slate-900 tabular-nums">{formatCrmTime(partner.crmMinutes)}</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
               <p className="text-sm font-medium text-slate-700">Активность</p>
-              <p className="text-lg font-semibold text-slate-900 tabular-nums">
+              <p className="text-lg font-normal text-slate-900 tabular-nums">
                 {row?.activityTotal?.toLocaleString('ru-RU') ?? 0}
               </p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
               <p className="text-sm font-medium text-slate-700">Сделки</p>
-              <p className="text-lg font-semibold text-slate-900 tabular-nums">{row?.deals?.toLocaleString('ru-RU') ?? 0}</p>
+              <p className="text-lg font-normal text-slate-900 tabular-nums">{row?.deals?.toLocaleString('ru-RU') ?? 0}</p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
               <p className="text-sm font-medium text-slate-700">Комиссия</p>
-              <p className="text-lg font-semibold text-slate-900 tabular-nums">
+              <p className="text-lg font-normal text-slate-900 tabular-nums">
                 ${row?.commissionUsd?.toLocaleString('ru-RU') ?? 0}
               </p>
             </div>
@@ -154,7 +154,7 @@ export function PartnerAnalyticsPage() {
               </div>
               <div>
                 <p className="text-base font-medium text-slate-700">Лиды</p>
-                <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">
+                <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">
                   {row?.leadsAdded?.toLocaleString('ru-RU') ?? 0}
                 </p>
               </div>
@@ -170,7 +170,7 @@ export function PartnerAnalyticsPage() {
               </div>
               <div>
                 <p className="text-base font-medium text-slate-700">Конверсия лид → сделка</p>
-                <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">
+                <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">
                   {conversions?.leadToDeal ?? 0}%
                 </p>
               </div>
@@ -186,7 +186,7 @@ export function PartnerAnalyticsPage() {
               </div>
               <div>
                 <p className="text-base font-medium text-slate-700">Онлайн за 7 дней</p>
-                <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">{row?.onlineDaysLast7 ?? 0} дней</p>
+                <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">{row?.onlineDaysLast7 ?? 0} дней</p>
               </div>
             </div>
           </CardContent>
@@ -200,7 +200,7 @@ export function PartnerAnalyticsPage() {
               </div>
               <div>
                 <p className="text-base font-medium text-slate-700">Комиссия</p>
-                <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">
+                <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">
                   ${row?.commissionUsd?.toLocaleString('ru-RU') ?? 0}
                 </p>
               </div>
@@ -258,7 +258,7 @@ export function PartnerAnalyticsPage() {
                     <item.icon className="size-3.5" />
                     {item.label}
                   </span>
-                  <span className="font-semibold text-slate-900 tabular-nums">{item.value.toLocaleString('ru-RU')}</span>
+                  <span className="font-normal text-slate-900 tabular-nums">{item.value.toLocaleString('ru-RU')}</span>
                 </div>
                 <div className="h-2 rounded-full bg-slate-100">
                   <div
@@ -288,27 +288,27 @@ export function PartnerAnalyticsPage() {
         <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
             <p className="text-sm font-medium text-slate-700">Новые лиды</p>
-            <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">
+            <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">
               {funnel?.newLeads?.toLocaleString('ru-RU') ?? 0}
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
             <p className="text-sm font-medium text-slate-700">Презентации</p>
-            <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">
+            <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">
               {funnel?.presentations?.toLocaleString('ru-RU') ?? 0}
             </p>
             <p className="mt-1 text-sm text-slate-700">Конверсия: {conversions?.leadToPresentation ?? 0}%</p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
             <p className="text-sm font-medium text-slate-700">Показы</p>
-            <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">
+            <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">
               {funnel?.showings?.toLocaleString('ru-RU') ?? 0}
             </p>
             <p className="mt-1 text-sm text-slate-700">Конверсия: {conversions?.presentationToShowing ?? 0}%</p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
             <p className="text-sm font-medium text-slate-700">Сделки</p>
-            <p className="text-2xl font-semibold leading-tight text-slate-900 tabular-nums">
+            <p className="text-2xl font-normal leading-tight text-slate-900 tabular-nums">
               {funnel?.deals?.toLocaleString('ru-RU') ?? 0}
             </p>
             <p className="mt-1 text-sm text-slate-700">Конверсия: {conversions?.showingToDeal ?? 0}%</p>

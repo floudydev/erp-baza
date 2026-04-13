@@ -102,7 +102,7 @@ export function MarketerDashboard() {
               <div key={i} style={{ marginBottom: 12 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                   <span style={{ fontSize: 12, color: C.whiteMid }}>{b.channel}</span>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: b.pct > 100 ? C.red : b.pct > 90 ? C.orange : C.green }}>
+                  <span style={{ fontSize: 12, fontWeight: 400, color: b.pct > 100 ? C.red : b.pct > 90 ? C.orange : C.green }}>
                     {b.pct}%
                   </span>
                 </div>

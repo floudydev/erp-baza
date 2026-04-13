@@ -24,7 +24,7 @@ export function SaleStatusBadge({ status }: { status: SaleStatus }) {
   }
   return (
     <span className={cn(
-      'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
+      'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-normal whitespace-nowrap',
       cfg.className,
     )}>
       {cfg.label}
@@ -56,7 +56,7 @@ export function ConditionBadge({ state }: { state: ConditionState }) {
   const cfg = conditionMap[state]
   return (
     <span className={cn(
-      'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
+      'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-normal whitespace-nowrap',
       cfg.className,
     )}>
       <span>{cfg.icon}</span>

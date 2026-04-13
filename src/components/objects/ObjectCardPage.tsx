@@ -55,7 +55,7 @@ export function ObjectCardPage() {
           <div style={{ flex: 1, minWidth: 240 }}>
             {/* Status */}
             <span style={{
-              display: 'inline-block', fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+              display: 'inline-block', fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
               color: STATUS_COLORS[property.status], background: `${STATUS_COLORS[property.status]}18`,
               border: `1px solid ${STATUS_COLORS[property.status]}44`,
               padding: '3px 8px', borderRadius: 5, marginBottom: 10,
@@ -63,7 +63,7 @@ export function ObjectCardPage() {
               {STATUS_LABELS[property.status]}
             </span>
 
-            <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--gold)', marginBottom: 6, lineHeight: 1.3 }}>
+            <div style={{ fontSize: 20, fontWeight: 400, color: 'var(--gold)', marginBottom: 6, lineHeight: 1.3 }}>
               {property.title}
             </div>
 
@@ -74,7 +74,7 @@ export function ObjectCardPage() {
 
             {/* Price block */}
             <div style={{ marginBottom: 20 }}>
-              <div style={{ fontSize: 28, fontWeight: 800, color: 'var(--gold)' }}>{FMT_USD.format(property.price)}</div>
+              <div style={{ fontSize: 28, fontWeight: 400, color: 'var(--gold)' }}>{FMT_USD.format(property.price)}</div>
               <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)' }}>{FMT_M2.format(property.pricePerM2)} $/м²</div>
             </div>
 
@@ -97,14 +97,14 @@ export function ObjectCardPage() {
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <button
                 onClick={() => navigate('/dashboard/deals/kanban')}
-                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 8, fontSize: 11, fontWeight: 700, cursor: 'pointer', background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.3)', color: 'var(--gold)', letterSpacing: '0.05em' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 8, fontSize: 11, fontWeight: 400, cursor: 'pointer', background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.3)', color: 'var(--gold)', letterSpacing: '0.05em' }}
               >
                 <TrendingUp size={12} />
                 Открыть сделку
               </button>
               <button
                 onClick={() => navigate('/dashboard/bookings/client')}
-                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 8, fontSize: 11, fontWeight: 700, cursor: 'pointer', background: 'rgba(96,165,250,0.1)', border: '1px solid rgba(96,165,250,0.25)', color: '#60a5fa', letterSpacing: '0.05em' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 8, fontSize: 11, fontWeight: 400, cursor: 'pointer', background: 'rgba(96,165,250,0.1)', border: '1px solid rgba(96,165,250,0.25)', color: '#60a5fa', letterSpacing: '0.05em' }}
               >
                 <Bookmark size={12} />
                 Забронировать
@@ -163,11 +163,11 @@ export function ObjectCardPage() {
               <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 12, padding: '16px 20px' }}>
                 <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.35)', marginBottom: 14 }}>Ответственный</div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 700, color: 'var(--gold)' }}>
+                  <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 400, color: 'var(--gold)' }}>
                     {property.agentName[0]}
                   </div>
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}>{property.agentName}</div>
+                    <div style={{ fontSize: 13, fontWeight: 400, color: 'rgba(255,255,255,0.85)' }}>{property.agentName}</div>
                     <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>Агент</div>
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export function ObjectCardPage() {
             ].map((row, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: i === 0 ? 'var(--gold)' : 'rgba(255,255,255,0.7)' }}>{FMT_USD.format(row.price)}</div>
+                  <div style={{ fontSize: 13, fontWeight: 400, color: i === 0 ? 'var(--gold)' : 'rgba(255,255,255,0.7)' }}>{FMT_USD.format(row.price)}</div>
                   <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)' }}>{new Date(row.date).toLocaleDateString('ru')} · {row.note}</div>
                 </div>
                 {i > 0 && (
@@ -227,7 +227,7 @@ export function ObjectCardPage() {
           <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 12, padding: '20px 24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.35)' }}>Документы</div>
-              <button style={{ padding: '6px 14px', borderRadius: 7, fontSize: 11, fontWeight: 700, background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: 'var(--gold)', cursor: 'pointer' }}>
+              <button style={{ padding: '6px 14px', borderRadius: 7, fontSize: 11, fontWeight: 400, background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)', color: 'var(--gold)', cursor: 'pointer' }}>
                 + Загрузить
               </button>
             </div>

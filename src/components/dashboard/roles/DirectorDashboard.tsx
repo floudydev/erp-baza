@@ -58,7 +58,7 @@ export function DirectorDashboard() {
               ].map((d, i) => (
                 <div key={i}>
                   <div style={{ fontSize: 10, color: C.whiteLow, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>{d.l}</div>
-                  <div style={{ fontSize: 16, fontWeight: 700, color: d.c }}>{d.v}</div>
+                  <div style={{ fontSize: 16, fontWeight: 400, color: d.c }}>{d.v}</div>
                 </div>
               ))}
             </div>
@@ -108,7 +108,7 @@ export function DirectorDashboard() {
                 <div key={i} style={{ padding: '8px 0', borderBottom: i < 3 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                     <span style={{ fontSize: 12, color: C.whiteMid }}>{item.label}</span>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: item.color }}>{item.count} / {item.total} ({pct}%)</span>
+                    <span style={{ fontSize: 12, fontWeight: 400, color: item.color }}>{item.count} / {item.total} ({pct}%)</span>
                   </div>
                   <div style={{ height: 3, background: 'rgba(255,255,255,0.08)', borderRadius: 2 }}>
                     <div style={{ height: '100%', width: `${pct}%`, background: item.color, borderRadius: 2 }} />

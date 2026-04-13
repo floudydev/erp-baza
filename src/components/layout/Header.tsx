@@ -98,7 +98,7 @@ export function Header({ title, breadcrumbs, countries, activeCityId, citiesInAc
                     className={
                       `rounded-full border font-medium transition-colors ${isLarge ? 'px-3 py-1.5 text-sm' : 'px-2 py-0.5 text-[11px]'} ` +
                       (isActive
-                        ? 'border-slate-400 bg-slate-900 text-white'
+                        ? 'border-slate-400 bg-slate-900 text-slate-100'
                         : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50')
                     }
                   >

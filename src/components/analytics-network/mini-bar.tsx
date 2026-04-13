@@ -25,7 +25,7 @@ export function MiniBar({
     return (
         <div className={cn("flex items-center gap-2", className)}>
             {showValue && (
-                <span className="min-w-0 text-right text-[0.9375rem] font-semibold tabular-nums text-[color:var(--app-text)] sm:min-w-[2.25rem]">
+                <span className="min-w-0 text-right text-[0.9375rem] font-normal tabular-nums text-[color:var(--app-text)] sm:min-w-[2.25rem]">
                     {value.toLocaleString("ru-RU")}
                 </span>
             )}

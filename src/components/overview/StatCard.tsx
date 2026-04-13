@@ -47,7 +47,7 @@ export function StatCard({
         <span className="truncate">{label}</span>
       </div>
 
-      <div className="truncate text-[28px] font-semibold leading-none tracking-tight text-slate-900 sm:text-[30px]">
+      <div className="truncate text-[28px] font-normal leading-none tracking-tight text-slate-900 sm:text-[30px]">
         {typeof value === 'number' ? value.toLocaleString('ru-RU') : value}
       </div>
 
@@ -72,7 +72,7 @@ export function StatCard({
           className="max-w-[220px] rounded-md border border-slate-200 bg-white px-2.5 py-2 text-center text-[11px] font-medium text-slate-900 shadow-md"
         >
           <div className="mb-1.5 flex items-center justify-center border-b border-slate-200 pb-1.5">
-            <span className={cn('inline-flex items-center gap-1.5 text-[22px] font-bold leading-none', trendTextColor)}>
+            <span className={cn('inline-flex items-center gap-1.5 text-[22px] font-normal leading-none', trendTextColor)}>
               <TrendIcon className="size-5 shrink-0 stroke-[2.5px]" />
               {formattedPercent}
             </span>

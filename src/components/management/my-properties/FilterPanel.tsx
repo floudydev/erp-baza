@@ -38,7 +38,7 @@ function CheckboxGroup<T extends string>({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]">{label}</p>
+      <p className="text-xs font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]">{label}</p>
       <div className="flex flex-wrap gap-2">
         {items.map((item) => {
           const active = selected.includes(item.value)
@@ -80,7 +80,7 @@ function RangeInputs({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--app-text-subtle)]">
+      <p className="text-xs font-normal uppercase tracking-wide text-[color:var(--app-text-subtle)]">
         {label}, {unit}
       </p>
       <div className="flex items-center gap-2">

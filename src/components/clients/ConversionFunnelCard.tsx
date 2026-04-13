@@ -102,7 +102,7 @@ export function ConversionFunnelCard({ tileMinHeight }: ConversionFunnelCardProp
     background: 'var(--green-deep)',
     color: 'var(--app-text)',
     fontSize: 15,
-    fontWeight: 600,
+    fontWeight: 400,
     outline: 'none',
     cursor: 'pointer',
     fontFamily: 'inherit',
@@ -162,7 +162,7 @@ export function ConversionFunnelCard({ tileMinHeight }: ConversionFunnelCardProp
               }}
               onClick={e => e.stopPropagation()}
             >
-            <h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 700, color: 'var(--app-text)' }}>
+            <h3 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 400, color: 'var(--app-text)' }}>
               Конверсия по этапам воронки
             </h3>
             <p style={{ margin: '0 0 18px', fontSize: 14, color: 'var(--app-text-muted)', lineHeight: 1.55 }}>
@@ -172,7 +172,7 @@ export function ConversionFunnelCard({ tileMinHeight }: ConversionFunnelCardProp
               Период: <strong style={{ color: 'var(--app-text)' }}>{monthLabelRu()}</strong>.
             </p>
 
-            <div style={{ fontSize: 12, fontWeight: 700, color: PRIMARY, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>
+            <div style={{ fontSize: 12, fontWeight: 400, color: PRIMARY, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>
               Быстрые пресеты
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 22 }}>
@@ -197,12 +197,12 @@ export function ConversionFunnelCard({ tileMinHeight }: ConversionFunnelCardProp
               })}
             </div>
 
-            <div style={{ fontSize: 12, fontWeight: 700, color: PRIMARY, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 12 }}>
+            <div style={{ fontSize: 12, fontWeight: 400, color: PRIMARY, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 12 }}>
               Своя связка
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--app-text-muted)' }}>С этапа</span>
+                <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--app-text-muted)' }}>С этапа</span>
                 <select
                   value={fromId}
                   style={selectStyle}
@@ -214,7 +214,7 @@ export function ConversionFunnelCard({ tileMinHeight }: ConversionFunnelCardProp
                 </select>
               </label>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--app-text-muted)' }}>До этапа</span>
+                <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--app-text-muted)' }}>До этапа</span>
                 <select
                   value={toOptions.some(s => s.id === toId) ? toId : (toOptions[0]?.id ?? '')}
                   style={selectStyle}
@@ -243,7 +243,7 @@ export function ConversionFunnelCard({ tileMinHeight }: ConversionFunnelCardProp
                 background: 'var(--nav-item-bg-active)',
                 color: 'var(--theme-accent-heading)',
                 fontSize: 15,
-                fontWeight: 700,
+                fontWeight: 400,
                 cursor: 'pointer',
                 fontFamily: 'inherit',
               }}
@@ -309,21 +309,21 @@ export function ConversionFunnelCard({ tileMinHeight }: ConversionFunnelCardProp
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-              <span style={{ fontSize: 9, fontWeight: 700, color: PRIMARY, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: 9, fontWeight: 400, color: PRIMARY, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                 Конверсия базы
               </span>
               <BarChart3 size={18} color="var(--gold)" />
             </div>
-            <h4 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: 'var(--app-text)', lineHeight: 1.2 }}>
+            <h4 style={{ margin: 0, fontSize: 18, fontWeight: 400, color: 'var(--app-text)', lineHeight: 1.2 }}>
               {value === '—' ? '—' : `${value}%`}
             </h4>
             <div style={{ marginTop: 6, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--app-text-muted)', lineHeight: 1.35 }}>
+                <div style={{ fontSize: 11, fontWeight: 400, color: 'var(--app-text-muted)', lineHeight: 1.35 }}>
                   {pairLabel}
                 </div>
                 {delta ? (
-                  <div style={{ marginTop: 2, fontSize: 11, fontWeight: 600, color: deltaColor }}>
+                  <div style={{ marginTop: 2, fontSize: 11, fontWeight: 400, color: deltaColor }}>
                     {delta} к прошлому месяцу
                   </div>
                 ) : null}

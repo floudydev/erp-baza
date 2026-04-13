@@ -30,7 +30,7 @@ export function MyReportPage() {
   return (
     <DashboardShell>
       <div style={{ padding: '16px 28px 48px', width: '100%', maxWidth: 'none', fontFamily: "'Montserrat', sans-serif" }}>
-        <h1 style={{ fontSize: 26, fontWeight: 800, color: 'var(--theme-accent-heading)', marginBottom: 4 }}>
+        <h1 style={{ fontSize: 26, fontWeight: 400, color: 'var(--theme-accent-heading)', marginBottom: 4 }}>
           Мой отчёт
         </h1>
         <p style={{ fontSize: 14, color: 'var(--app-text-muted)', marginBottom: 24 }}>
@@ -54,8 +54,8 @@ export function MyReportPage() {
                 padding: '14px 16px',
               }}
             >
-              <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--app-text-muted)', marginBottom: 6 }}>{c.label}</p>
-              <p style={{ fontSize: 24, fontWeight: 800, color: 'var(--app-text)', lineHeight: 1 }}>
+              <p style={{ fontSize: 11, fontWeight: 400, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--app-text-muted)', marginBottom: 6 }}>{c.label}</p>
+              <p style={{ fontSize: 24, fontWeight: 400, color: 'var(--app-text)', lineHeight: 1 }}>
                 {c.value}
                 {c.sub && <span style={{ fontSize: 12, fontWeight: 500, color: c.color || 'var(--app-text-muted)', marginLeft: 6 }}>{c.sub}</span>}
               </p>
@@ -68,7 +68,7 @@ export function MyReportPage() {
 
         {/* ── Activity KPIs ── */}
         <div style={{ background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)', borderRadius: 10, padding: '18px 20px', marginBottom: 24 }}>
-          <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--app-text)', marginBottom: 14 }}>Нормативы активности — сегодня</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)', marginBottom: 14 }}>Нормативы активности — сегодня</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px 20px' }}>
             {p.activityKpis.map((k) => {
               const pct = k.plan > 0 ? Math.round((k.current / k.plan) * 100) : 0
@@ -76,7 +76,7 @@ export function MyReportPage() {
                 <div key={k.label}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: 'var(--app-text)', marginBottom: 4 }}>
                     <span>{k.label}</span>
-                    <span style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{k.current}/{k.plan}</span>
+                    <span style={{ fontWeight: 400, fontVariantNumeric: 'tabular-nums' }}>{k.current}/{k.plan}</span>
                   </div>
                   <Bar pct={pct} color={pct >= 100 ? '#4ade80' : 'var(--gold)'} h="h-2.5" />
                 </div>
@@ -87,24 +87,24 @@ export function MyReportPage() {
 
         {/* ── Weekly history ── */}
         <div style={{ background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)', borderRadius: 10, padding: '18px 20px', marginBottom: 24 }}>
-          <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--app-text)', marginBottom: 14 }}>История по дням недели</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)', marginBottom: 14 }}>История по дням недели</h2>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--hub-card-border)' }}>
-                <th style={{ textAlign: 'left', padding: '6px 0', fontWeight: 700, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em' }}>День</th>
-                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 700, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>% плана</th>
-                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 700, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Лиды</th>
-                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 700, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Звонки</th>
-                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 700, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Встречи</th>
-                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 700, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Задачи</th>
+                <th style={{ textAlign: 'left', padding: '6px 0', fontWeight: 400, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em' }}>День</th>
+                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 400, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>% плана</th>
+                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 400, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Лиды</th>
+                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 400, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Звонки</th>
+                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 400, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Встречи</th>
+                <th style={{ textAlign: 'center', padding: '6px 8px', fontWeight: 400, color: 'var(--app-text-muted)', fontSize: 11, textTransform: 'uppercase' }}>Задачи</th>
               </tr>
             </thead>
             <tbody>
               {WEEKLY_HISTORY.map((d) => (
                 <tr key={d.day} style={{ borderBottom: '1px solid var(--hub-card-border)' }}>
-                  <td style={{ padding: '8px 0', fontWeight: 600, color: 'var(--app-text)' }}>{d.day}</td>
+                  <td style={{ padding: '8px 0', fontWeight: 400, color: 'var(--app-text)' }}>{d.day}</td>
                   <td style={{ textAlign: 'center', padding: '8px' }}>
-                    <span style={{ fontWeight: 700, color: d.dayPct >= 80 ? '#4ade80' : d.dayPct >= 60 ? 'var(--gold)' : '#ef4444' }}>{d.dayPct}%</span>
+                    <span style={{ fontWeight: 400, color: d.dayPct >= 80 ? '#4ade80' : d.dayPct >= 60 ? 'var(--gold)' : '#ef4444' }}>{d.dayPct}%</span>
                   </td>
                   <td style={{ textAlign: 'center', padding: '8px', color: 'var(--app-text)' }}>{d.kpis.leads}</td>
                   <td style={{ textAlign: 'center', padding: '8px', color: 'var(--app-text)' }}>{d.kpis.calls}</td>
@@ -118,14 +118,14 @@ export function MyReportPage() {
 
         {/* ── Streak ── */}
         <div style={{ background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)', borderRadius: 10, padding: '18px 20px' }}>
-          <h2 style={{ fontSize: 15, fontWeight: 700, color: 'var(--app-text)', marginBottom: 10 }}>Серия активности</h2>
+          <h2 style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)', marginBottom: 10 }}>Серия активности</h2>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <div>
-              <span style={{ fontSize: 36, fontWeight: 900, color: '#fb923c' }}>{streak.currentStreak}</span>
-              <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--app-text-muted)', marginLeft: 6 }}>дн. подряд</span>
+              <span style={{ fontSize: 36, fontWeight: 400, color: '#fb923c' }}>{streak.currentStreak}</span>
+              <span style={{ fontSize: 14, fontWeight: 400, color: 'var(--app-text-muted)', marginLeft: 6 }}>дн. подряд</span>
             </div>
             <div style={{ fontSize: 13, color: 'var(--app-text-muted)' }}>
-              Рекорд: <span style={{ fontWeight: 700, color: 'var(--app-text)' }}>{streak.bestStreak}</span> дн.
+              Рекорд: <span style={{ fontWeight: 400, color: 'var(--app-text)' }}>{streak.bestStreak}</span> дн.
             </div>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
               {streak.slots.map((s, i) => (
@@ -134,7 +134,7 @@ export function MyReportPage() {
                   style={{
                     width: 28, height: 28, borderRadius: '50%',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 11, fontWeight: 700,
+                    fontSize: 11, fontWeight: 400,
                     background: s.active ? '#f59e0b' : 'rgba(255,255,255,0.06)',
                     color: s.active ? '#422006' : 'var(--app-text-muted)',
                     border: s.isToday ? '2px dashed #fb923c' : '1px solid transparent',

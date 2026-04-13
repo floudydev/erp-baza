@@ -49,7 +49,7 @@ const inputBase = {
   fontFamily: 'inherit',
 }
 
-const labelStyle = { fontSize: 13, fontWeight: 600 as const, color: 'rgba(220,230,224,0.92)', marginBottom: 6 }
+const labelStyle = { fontSize: 13, fontWeight: 400 as const, color: 'rgba(220,230,224,0.92)', marginBottom: 6 }
 
 type Props = {
   open: boolean
@@ -228,7 +228,7 @@ export function CreateClientModal({
         onClick={e => e.stopPropagation()}
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 6 }}>
-          <h2 id="create-client-title" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: '#fff', lineHeight: 1.25 }}>
+          <h2 id="create-client-title" style={{ margin: 0, fontSize: 18, fontWeight: 400, color: '#fff', lineHeight: 1.25 }}>
             Новый клиент
           </h2>
           <button
@@ -444,7 +444,7 @@ export function CreateClientModal({
                 <Megaphone size={20} color={PRIMARY} />
               </div>
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: PRIMARY, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: 12, fontWeight: 400, color: PRIMARY, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                   Источник обращения
                 </div>
                 <div style={{ fontSize: 12, color: 'rgba(194,200,196,0.65)', marginTop: 2, lineHeight: 1.4 }}>
@@ -522,7 +522,7 @@ export function CreateClientModal({
                 background: 'transparent',
                 color: 'rgba(220,230,224,0.9)',
                 fontSize: 14,
-                fontWeight: 600,
+                fontWeight: 400,
                 cursor: 'pointer',
                 fontFamily: 'inherit',
               }}
@@ -539,7 +539,7 @@ export function CreateClientModal({
                 background: '#a07828',
                 color: '#fff',
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 400,
                 cursor: 'pointer',
                 fontFamily: 'inherit',
                 letterSpacing: '0.04em',

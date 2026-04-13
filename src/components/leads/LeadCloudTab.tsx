@@ -248,8 +248,8 @@ export function LeadCloudTab() {
             >
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="text-base font-semibold">{SOURCE_LABELS[source]}</CardTitle>
-                  <span className="text-2xl font-bold tabular-nums text-slate-800">
+                  <CardTitle className="text-base font-normal">{SOURCE_LABELS[source]}</CardTitle>
+                  <span className="text-2xl font-normal tabular-nums text-slate-800">
                     {leads.length}
                   </span>
                 </div>
@@ -299,7 +299,7 @@ export function LeadCloudTab() {
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-base">Всего в облаке</CardTitle>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold tabular-nums text-slate-800">{leadPool.length}</span>
+            <span className="text-3xl font-normal tabular-nums text-slate-800">{leadPool.length}</span>
             <span className="text-slate-600">лидов</span>
           </div>
         </CardHeader>
@@ -428,8 +428,8 @@ export function LeadCloudTab() {
             <AlertDialogTitle>Подтвердите передачу лида</AlertDialogTitle>
             <AlertDialogDescription>
               Вы действительно хотите передать лид{' '}
-              <span className="font-semibold text-slate-800">{pendingAssign?.leadId}</span> менеджеру{' '}
-              <span className="font-semibold text-slate-800">{pendingAssign?.managerName}</span>?
+              <span className="font-normal text-slate-800">{pendingAssign?.leadId}</span> менеджеру{' '}
+              <span className="font-normal text-slate-800">{pendingAssign?.managerName}</span>?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

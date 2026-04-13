@@ -48,7 +48,7 @@ export function CompanyTab() {
     <div className="space-y-8 max-w-xl">
       <p className="rounded-xl border border-[color:var(--hub-tile-icon-border)] bg-[var(--hub-action-hover)] px-4 py-3 text-xs leading-relaxed text-[color:var(--hub-desc)]">
         Название и логотип для шапки CRM, главного экрана и клиентских материалов настраиваются в разделе{' '}
-        <Link to="/dashboard/settings/branding" className="font-semibold text-[rgba(201,168,76,0.85)] underline-offset-2 hover:underline">
+        <Link to="/dashboard/settings/branding" className="font-normal text-[rgba(201,168,76,0.85)] underline-offset-2 hover:underline">
           Брендинг агентства
         </Link>
         .
@@ -66,7 +66,7 @@ export function CompanyTab() {
 
       <button
         onClick={handleSave}
-        className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors"
+        className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-normal text-white hover:bg-emerald-500 transition-colors"
       >
         {saved ? <><Check className="size-4" /> Сохранено</> : 'Сохранить'}
       </button>

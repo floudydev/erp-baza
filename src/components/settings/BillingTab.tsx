@@ -18,7 +18,7 @@ function UsageBar({ label, used, total, icon }: UsageBarProps) {
           <span className="text-[color:var(--hub-stat-label)]">{icon}</span>
           {label}
         </div>
-        <span className="text-sm font-semibold text-[color:var(--app-text)]">
+        <span className="text-sm font-normal text-[color:var(--app-text)]">
           {used.toLocaleString('ru-RU')} <span className="text-[color:var(--workspace-text-muted)] font-normal">/ {total.toLocaleString('ru-RU')}</span>
         </span>
       </div>
@@ -48,8 +48,8 @@ export function BillingTab() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-[color:var(--app-text)]">Бизнес</span>
-              <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 uppercase tracking-wide">
+              <span className="text-lg font-normal text-[color:var(--app-text)]">Бизнес</span>
+              <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-normal text-emerald-400 uppercase tracking-wide">
                 Активен
               </span>
             </div>
@@ -58,7 +58,7 @@ export function BillingTab() {
             </p>
           </div>
           <div className="text-right">
-            <p className="text-2xl font-bold text-[color:var(--app-text)]">54 $</p>
+            <p className="text-2xl font-normal text-[color:var(--app-text)]">54 $</p>
             <p className="text-xs text-[color:var(--hub-stat-label)]">в месяц</p>
           </div>
         </div>
@@ -102,7 +102,7 @@ export function BillingTab() {
               {HISTORY.map((row) => (
                 <tr key={row.id} className="hover:bg-[var(--hub-action-hover)] transition-colors">
                   <td className="px-4 py-3 text-[color:var(--theme-accent-link-dim)]">{row.date}</td>
-                  <td className="px-4 py-3 font-semibold text-[color:var(--app-text)]">{row.amount}</td>
+                  <td className="px-4 py-3 font-normal text-[color:var(--app-text)]">{row.amount}</td>
                   <td className="px-4 py-3">
                     <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
                       {row.status}

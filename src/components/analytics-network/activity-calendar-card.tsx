@@ -207,7 +207,7 @@ export function ActivityCalendarCard({
         <Card className={cn(className)}>
             <CardHeader className="pb-2">
                 <div className="flex flex-col items-center gap-1 text-center">
-                    <CardTitle className={cn("text-center text-xl font-semibold text-slate-900 sm:text-2xl", highContrast && "text-2xl sm:text-3xl")}>
+                    <CardTitle className={cn("text-center text-xl font-normal text-slate-900 sm:text-2xl", highContrast && "text-2xl sm:text-3xl")}>
                         Календарь активности
                     </CardTitle>
                     <span className={cn("text-base font-medium text-slate-700 sm:text-lg", highContrast && "text-lg text-slate-900")}>
@@ -219,7 +219,7 @@ export function ActivityCalendarCard({
                 {period !== "allTime" ? (
                     <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
                         {weekDayLabels.map((dayLabel) => (
-                            <div key={dayLabel} className={cn("pb-2 text-center text-base font-bold text-slate-800", highContrast && "text-lg text-slate-900")}>
+                            <div key={dayLabel} className={cn("pb-2 text-center text-base font-normal text-slate-800", highContrast && "text-lg text-slate-900")}>
                                 {dayLabel}
                             </div>
                         ))}
@@ -258,10 +258,10 @@ export function ActivityCalendarCard({
                                     }
                                 >
                                     <div className="flex items-center justify-between mb-2">
-                                        <span className="text-2xl font-bold leading-none opacity-100 text-slate-900">
+                                        <span className="text-2xl font-normal leading-none opacity-100 text-slate-900">
                                             {entry.dateNumber}
                                         </span>
-                                        <span className="text-lg font-bold opacity-100 text-slate-900">
+                                        <span className="text-lg font-normal opacity-100 text-slate-900">
                                             {entry.total}
                                         </span>
                                     </div>
@@ -289,7 +289,7 @@ export function ActivityCalendarCard({
                                     )}
                                 >
                                     <p className={cn("truncate text-xs font-medium", highContrast && "text-sm text-foreground/90")}>{entry.labelShort}</p>
-                                    <p className={cn("mt-1 text-xs font-medium", highContrast && "text-sm font-semibold")}>{entry.total.toLocaleString("ru-RU")}</p>
+                                    <p className={cn("mt-1 text-xs font-medium", highContrast && "text-sm font-normal")}>{entry.total.toLocaleString("ru-RU")}</p>
                                 </button>
                             );
                         })}
@@ -323,12 +323,12 @@ export function ActivityCalendarCard({
 
                 {selectedEntry && (
                     <div className="rounded-xl border border-slate-300 bg-slate-50 p-4">
-                        <p className={cn("text-lg font-bold text-slate-900", highContrast && "text-xl")}>{selectedEntry.labelLong}</p>
+                        <p className={cn("text-lg font-normal text-slate-900", highContrast && "text-xl")}>{selectedEntry.labelLong}</p>
                         <div className={cn("mt-2 flex flex-wrap items-center gap-4 text-base text-slate-800", highContrast && "text-lg text-slate-900")}>
-                            <span className="font-semibold">Всего: {selectedEntry.total.toLocaleString("ru-RU")}</span>
-                            <span className="font-semibold">Звонки: {selectedEntry.calls.toLocaleString("ru-RU")}</span>
-                            <span className="font-semibold">Чаты: {selectedEntry.chats.toLocaleString("ru-RU")}</span>
-                            <span className="font-semibold">Рассылки: {selectedEntry.selections.toLocaleString("ru-RU")}</span>
+                            <span className="font-normal">Всего: {selectedEntry.total.toLocaleString("ru-RU")}</span>
+                            <span className="font-normal">Звонки: {selectedEntry.calls.toLocaleString("ru-RU")}</span>
+                            <span className="font-normal">Чаты: {selectedEntry.chats.toLocaleString("ru-RU")}</span>
+                            <span className="font-normal">Рассылки: {selectedEntry.selections.toLocaleString("ru-RU")}</span>
                         </div>
                     </div>
                 )}
@@ -337,7 +337,7 @@ export function ActivityCalendarCard({
             <Dialog open={isDrilldownOpen} onOpenChange={setIsDrilldownOpen}>
                 <DialogContent className="sm:max-w-lg">
                     <DialogHeader>
-                        <DialogTitle className="text-xl font-bold text-slate-900">
+                        <DialogTitle className="text-xl font-normal text-slate-900">
                             {selectedEntry
                                 ? `Состав активностей: ${selectedEntry.labelLong}`
                                 : "Состав активностей"}
@@ -352,29 +352,29 @@ export function ActivityCalendarCard({
                     {selectedEntry ? (
                         <div className="grid gap-4 sm:grid-cols-3">
                             <div className="rounded-xl border border-slate-300 bg-slate-50 p-4">
-                                <p className="text-base font-bold text-slate-900">Звонки</p>
-                                <p className="text-2xl font-bold text-slate-900">{selectedEntry.calls.toLocaleString("ru-RU")}</p>
-                                <p className="text-base font-semibold text-slate-800">
+                                <p className="text-base font-normal text-slate-900">Звонки</p>
+                                <p className="text-2xl font-normal text-slate-900">{selectedEntry.calls.toLocaleString("ru-RU")}</p>
+                                <p className="text-base font-normal text-slate-800">
                                     {selectedEntry.total > 0
                                         ? `${Math.round((selectedEntry.calls / selectedEntry.total) * 100)}% от активностей`
                                         : "—"}
                                 </p>
                             </div>
                             <div className="rounded-xl border border-slate-300 bg-slate-50 p-4">
-                                <p className="text-base font-bold text-slate-900">Рассылки</p>
-                                <p className="text-2xl font-bold text-slate-900">
+                                <p className="text-base font-normal text-slate-900">Рассылки</p>
+                                <p className="text-2xl font-normal text-slate-900">
                                     {selectedEntry.selections.toLocaleString("ru-RU")}
                                 </p>
-                                <p className="text-base font-semibold text-slate-800">
+                                <p className="text-base font-normal text-slate-800">
                                     {selectedEntry.total > 0
                                         ? `${Math.round((selectedEntry.selections / selectedEntry.total) * 100)}% от активностей`
                                         : "—"}
                                 </p>
                             </div>
                             <div className="rounded-xl border border-slate-300 bg-slate-50 p-4">
-                                <p className="text-base font-bold text-slate-900">Чаты</p>
-                                <p className="text-2xl font-bold text-slate-900">{selectedEntry.chats.toLocaleString("ru-RU")}</p>
-                                <p className="text-base font-semibold text-slate-800">
+                                <p className="text-base font-normal text-slate-900">Чаты</p>
+                                <p className="text-2xl font-normal text-slate-900">{selectedEntry.chats.toLocaleString("ru-RU")}</p>
+                                <p className="text-base font-normal text-slate-800">
                                     {selectedEntry.total > 0
                                         ? `${Math.round((selectedEntry.chats / selectedEntry.total) * 100)}% от активностей`
                                         : "—"}

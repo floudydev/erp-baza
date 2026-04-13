@@ -46,7 +46,7 @@ function PlanBar({ pct }: { pct: number }) {
     <div style={{ marginTop: 4 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
         <span style={{ fontSize: 10, color: C.whiteLow }}>Выполнение плана</span>
-        <span style={{ fontSize: 10, fontWeight: 700, color }}>{pct}%</span>
+        <span style={{ fontSize: 10, fontWeight: 400, color }}>{pct}%</span>
       </div>
       <div style={{ height: 4, borderRadius: 2, background: 'rgba(255,255,255,0.08)' }}>
         <div style={{ width: `${Math.min(pct, 100)}%`, height: '100%', borderRadius: 2, background: color, transition: 'width 0.4s' }} />
@@ -73,16 +73,16 @@ function KpiCard({ emp }: { emp: Employee }) {
           background: `${accent}1a`,
           border: `2px solid ${accent}55`,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 14, fontWeight: 700, color: accent, flexShrink: 0,
+          fontSize: 14, fontWeight: 400, color: accent, flexShrink: 0,
         }}>
           {getInitials(emp.name)}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: C.white, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{emp.name}</div>
+          <div style={{ fontSize: 13, fontWeight: 400, color: C.white, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{emp.name}</div>
           <div style={{ fontSize: 10, color: C.whiteLow }}>{emp.position}</div>
         </div>
         <span style={{
-          fontSize: 9, fontWeight: 700, letterSpacing: '0.07em', textTransform: 'uppercase',
+          fontSize: 9, fontWeight: 400, letterSpacing: '0.07em', textTransform: 'uppercase',
           padding: '3px 8px', borderRadius: 20,
           background: `${accent}18`, border: `1px solid ${accent}44`, color: accent, flexShrink: 0,
         }}>
@@ -100,7 +100,7 @@ function KpiCard({ emp }: { emp: Employee }) {
         ].map(({ icon: Icon, label, value, color }) => (
           <div key={label} style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 7, padding: '7px 8px', textAlign: 'center' }}>
             <Icon size={12} color={color} style={{ marginBottom: 3 }} />
-            <div style={{ fontSize: 14, fontWeight: 700, color }}>{value}</div>
+            <div style={{ fontSize: 14, fontWeight: 400, color }}>{value}</div>
             <div style={{ fontSize: 9, color: C.whiteLow }}>{label}</div>
           </div>
         ))}
@@ -180,12 +180,12 @@ export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
       <div style={{ padding: embedded ? '0' : '24px 28px 40px', width: '100%', maxWidth: 'none' }}>
         <div style={{ marginBottom: embedded ? 16 : 20 }}>
           {embedded ? (
-            <div style={{ fontSize: 13, fontWeight: 600, color: C.whiteMid }}>
+            <div style={{ fontSize: 13, fontWeight: 400, color: C.whiteMid }}>
               Карточки сотрудников по текущим фильтрам отчёта
             </div>
           ) : (
             <>
-              <div style={{ fontSize: 20, fontWeight: 700, color: C.white, marginBottom: 4 }}>KPI команды</div>
+              <div style={{ fontSize: 20, fontWeight: 400, color: C.white, marginBottom: 4 }}>KPI команды</div>
               <div style={{ fontSize: 12, color: C.whiteLow }}>Показатели за текущий месяц · сводка по текущей выдаче</div>
             </>
           )}
@@ -194,19 +194,19 @@ export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
         <div className="mb-6 grid grid-cols-2 gap-2 md:grid-cols-4">
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Выручка (не owner)</p>
-            <p className="text-xl font-bold text-emerald-300">{formatUsdMillions(strip.totalRevenue, 1)}</p>
+            <p className="text-xl font-normal text-emerald-300">{formatUsdMillions(strip.totalRevenue, 1)}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Сделок за месяц</p>
-            <p className="text-xl font-bold text-[color:var(--gold)]">{strip.totalDeals}</p>
+            <p className="text-xl font-normal text-[color:var(--gold)]">{strip.totalDeals}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ср. план</p>
-            <p className={`text-xl font-bold ${strip.avgPlan >= 80 ? 'text-emerald-300' : 'text-orange-300'}`}>{strip.avgPlan}%</p>
+            <p className={`text-xl font-normal ${strip.avgPlan >= 80 ? 'text-emerald-300' : 'text-orange-300'}`}>{strip.avgPlan}%</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">≥100% плана</p>
-            <p className="text-xl font-bold text-violet-300">
+            <p className="text-xl font-normal text-violet-300">
               {strip.overplan}
               <span className="text-sm font-normal text-[color:var(--app-text-subtle)]"> / {strip.nonOwnerCount}</span>
             </p>
@@ -252,7 +252,7 @@ export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
 
         {needAttention.length > 0 && (
           <div className="mb-5 rounded-xl border border-orange-500/30 bg-orange-500/[0.07] p-4">
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-orange-200">
+            <div className="mb-2 flex items-center gap-2 text-[11px] font-normal uppercase tracking-wide text-orange-200">
               <AlertTriangle className="size-3.5 shrink-0" />
               Нужно внимание
             </div>
@@ -267,7 +267,7 @@ export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
                     key={e.id}
                     className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] px-3 py-2 text-xs"
                   >
-                    <span className="font-semibold text-[color:var(--workspace-text)]">{e.name}</span>
+                    <span className="font-normal text-[color:var(--workspace-text)]">{e.name}</span>
                     <span className="text-[10px] text-[color:var(--app-text-subtle)]">{bits.join(' · ')}</span>
                   </li>
                 )

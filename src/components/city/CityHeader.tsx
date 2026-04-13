@@ -1,4 +1,4 @@
-﻿import { Clock, Users } from 'lucide-react'
+import { Clock, Users } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { formatCrmTime } from '@/data/mock'
 import type { City } from '@/types/dashboard'
@@ -19,7 +19,7 @@ export function CityHeader({ city, totalCrmMinutes }: CityHeaderProps) {
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Время в системе</p>
-              <p className="text-xl font-semibold tracking-tight">{formatCrmTime(totalCrmMinutes)}</p>
+              <p className="text-xl font-normal tracking-tight">{formatCrmTime(totalCrmMinutes)}</p>
             </div>
           </div>
         </CardContent>
@@ -33,7 +33,7 @@ export function CityHeader({ city, totalCrmMinutes }: CityHeaderProps) {
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Партнеров в городе</p>
-              <p className="text-xl font-semibold tracking-tight">{city.partners.length}</p>
+              <p className="text-xl font-normal tracking-tight">{city.partners.length}</p>
             </div>
           </div>
         </CardContent>

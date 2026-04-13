@@ -54,7 +54,7 @@ export function CoursePage() {
       {/* Hero */}
       <div style={{ marginBottom: 32 }}>
         <div style={{ fontSize: 40, marginBottom: 8 }}>{course.emoji}</div>
-        <div style={{ fontSize: 24, fontWeight: 700, color: S.gold, marginBottom: 6 }}>{course.title}</div>
+        <div style={{ fontSize: 24, fontWeight: 400, color: S.gold, marginBottom: 6 }}>{course.title}</div>
         <div style={{ fontSize: 13, color: S.dim, maxWidth: 540, lineHeight: 1.6, marginBottom: 20 }}>{course.description}</div>
 
         {/* Progress bar */}
@@ -66,7 +66,7 @@ export function CoursePage() {
               borderRadius: 3, transition: 'width 0.3s',
             }} />
           </div>
-          <span style={{ fontSize: 12, fontWeight: 700, color: progress === 100 ? '#4ade80' : S.gold }}>
+          <span style={{ fontSize: 12, fontWeight: 400, color: progress === 100 ? '#4ade80' : S.gold }}>
             {progress}% пройдено
           </span>
           <span style={{ fontSize: 11, color: S.dim }}>
@@ -77,7 +77,7 @@ export function CoursePage() {
 
       {/* Lessons list */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 680 }}>
-        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: S.dim, marginBottom: 4 }}>
+        <div style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase', color: S.dim, marginBottom: 4 }}>
           Программа курса
         </div>
         {course.lessons.map((lesson, idx) => {
@@ -105,14 +105,14 @@ export function CoursePage() {
               }}>
                 {done
                   ? <CheckCircle2 size={16} color="#4ade80" />
-                  : <span style={{ fontSize: 12, fontWeight: 700, color: S.dim }}>{idx + 1}</span>
+                  : <span style={{ fontSize: 12, fontWeight: 400, color: S.dim }}>{idx + 1}</span>
                 }
               </div>
 
               {/* Info */}
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: done ? '#4ade80' : S.white }}>{lesson.title}</span>
+                  <span style={{ fontSize: 13, fontWeight: 400, color: done ? '#4ade80' : S.white }}>{lesson.title}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{
@@ -140,7 +140,7 @@ export function CoursePage() {
           <button
             onClick={() => setCompleted(new Set(course.lessons.map(l => l.id)))}
             style={{
-              padding: '8px 18px', borderRadius: 8, fontSize: 11, fontWeight: 700,
+              padding: '8px 18px', borderRadius: 8, fontSize: 11, fontWeight: 400,
               background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)',
               color: 'var(--gold)', cursor: 'pointer', letterSpacing: '0.05em',
             }}

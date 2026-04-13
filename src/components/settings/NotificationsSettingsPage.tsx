@@ -119,7 +119,7 @@ export function NotificationsSettingsPage() {
     <DashboardShell>
       <div style={{ padding: '24px 28px 48px' }}>
         <div style={{ marginBottom: 24 }}>
-          <div style={{ fontSize: 20, fontWeight: 700, color: C.white, marginBottom: 4 }}>Настройки уведомлений</div>
+          <div style={{ fontSize: 20, fontWeight: 400, color: C.white, marginBottom: 4 }}>Настройки уведомлений</div>
           <div style={{ fontSize: 12, color: C.whiteLow }}>Управляйте каналами доставки для каждого типа события</div>
         </div>
 
@@ -127,25 +127,25 @@ export function NotificationsSettingsPage() {
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Событий в списке</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.total}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">С push</p>
-              <p className="text-xl font-bold text-blue-300">{kpi.withPush}</p>
+              <p className="text-xl font-normal text-blue-300">{kpi.withPush}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">С SMS</p>
-              <p className="text-xl font-bold text-amber-300">{kpi.withSms}</p>
+              <p className="text-xl font-normal text-amber-300">{kpi.withSms}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Хотя бы 1 канал</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.anyChannel}</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.anyChannel}</p>
             </div>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <span className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтр таблицы</span>
+              <span className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтр таблицы</span>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <select
@@ -174,13 +174,13 @@ export function NotificationsSettingsPage() {
           <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 640 }}>
             <thead>
               <tr style={{ borderBottom: `1px solid ${C.border}` }}>
-                <th style={{ padding: '14px 18px', textAlign: 'left', fontSize: 11, color: C.whiteLow, fontWeight: 600, width: '40%' }}>
+                <th style={{ padding: '14px 18px', textAlign: 'left', fontSize: 11, color: C.whiteLow, fontWeight: 400, width: '40%' }}>
                   Событие
                 </th>
                 {CHANNELS.map(ch => (
                   <th key={ch.key} style={{ padding: '14px 10px', textAlign: 'center', minWidth: 90 }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 700, color: ch.color }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, fontWeight: 400, color: ch.color }}>
                         {ch.icon} {ch.label}
                       </div>
                       <div style={{ display: 'flex', gap: 4, fontSize: 9, color: C.whiteLow }}>
@@ -198,7 +198,7 @@ export function NotificationsSettingsPage() {
                 <Fragment key={group}>
                   <tr>
                     <td colSpan={5} style={{
-                      padding: '10px 18px 6px', fontSize: 10, fontWeight: 700,
+                      padding: '10px 18px 6px', fontSize: 10, fontWeight: 400,
                       letterSpacing: '0.12em', textTransform: 'uppercase',
                       color: C.gold, background: 'rgba(201,168,76,0.04)',
                       borderTop: `1px solid ${C.border}`,
@@ -228,7 +228,7 @@ export function NotificationsSettingsPage() {
           <button
             onClick={() => { setSaved(true); setTimeout(() => setSaved(false), 2000) }}
             style={{
-              padding: '10px 28px', borderRadius: 10, fontSize: 13, fontWeight: 700,
+              padding: '10px 28px', borderRadius: 10, fontSize: 13, fontWeight: 400,
               background: saved ? 'rgba(74,222,128,0.15)' : 'rgba(201,168,76,0.15)',
               border: `1px solid ${saved ? 'rgba(74,222,128,0.4)' : 'rgba(201,168,76,0.4)'}`,
               color: saved ? '#4ade80' : C.gold, cursor: 'pointer', transition: 'all 0.2s',

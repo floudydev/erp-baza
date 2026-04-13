@@ -49,15 +49,15 @@ export function ProcurementDashboard() {
             <div style={{ marginTop: 12, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
               <div>
                 <div style={{ fontSize: 10, color: C.whiteLow, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Вторичка</div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: C.blue }}>58 дн.</div>
+                <div style={{ fontSize: 18, fontWeight: 400, color: C.blue }}>58 дн.</div>
               </div>
               <div>
                 <div style={{ fontSize: 10, color: C.whiteLow, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Первичка</div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: C.gold }}>32 дн.</div>
+                <div style={{ fontSize: 18, fontWeight: 400, color: C.gold }}>32 дн.</div>
               </div>
               <div>
                 <div style={{ fontSize: 10, color: C.whiteLow, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Целевой</div>
-                <div style={{ fontSize: 18, fontWeight: 700, color: C.green }}>45 дн.</div>
+                <div style={{ fontSize: 18, fontWeight: 400, color: C.green }}>45 дн.</div>
               </div>
             </div>
           </div>
@@ -112,7 +112,7 @@ export function ProcurementDashboard() {
                   <div style={{ fontSize: 12, color: C.white, fontWeight: 500 }}>{row.segment}</div>
                   <div style={{ fontSize: 11, color: C.whiteLow }}>Портфель: {row.portfolio} · Рынок: {row.market}</div>
                 </div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: row.up ? C.red : C.orange }}>{row.delta}</div>
+                <div style={{ fontSize: 13, fontWeight: 400, color: row.up ? C.red : C.orange }}>{row.delta}</div>
               </div>
             ))}
           </div>

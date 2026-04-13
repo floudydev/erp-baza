@@ -94,7 +94,7 @@ export function ObjectsListPage() {
     <DashboardShell hideSidebar>
       <div style={{ padding: '28px 28px 64px', minHeight: '100vh', fontFamily: "'Montserrat', sans-serif", background: 'var(--app-bg)' }}>
         {/* Header */}
-        <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--theme-accent-heading)', marginBottom: 16 }}>Каталог объектов</div>
+        <div style={{ fontSize: 22, fontWeight: 400, color: 'var(--theme-accent-heading)', marginBottom: 16 }}>Каталог объектов</div>
 
         {/* Сегмент рынка: отдельные вкладки, по умолчанию — первичка */}
         <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', borderBottom: '1px solid var(--divider-subtle)', marginBottom: 22, paddingBottom: 2 }}>
@@ -139,7 +139,7 @@ export function ObjectsListPage() {
           ].map(k => (
             <div key={k.label} style={{ background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)', borderRadius: 12, padding: '14px 18px' }}>
               <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--app-text-subtle)', marginBottom: 4 }}>{k.label}</div>
-              <div style={{ fontSize: 20, fontWeight: 700, color: k.color }}>{k.value}</div>
+              <div style={{ fontSize: 20, fontWeight: 400, color: k.color }}>{k.value}</div>
             </div>
           ))}
         </div>
@@ -171,7 +171,7 @@ export function ObjectsListPage() {
           <button
             type="button"
             onClick={() => setShowFilters(v => !v)}
-            style={{ display: 'flex', alignItems: 'center', gap: 5, height: 36, padding: '0 14px', background: showFilters ? 'var(--nav-item-bg-active)' : 'var(--shell-search-bg)', border: `1px solid ${showFilters ? 'var(--hub-card-border-hover)' : 'var(--shell-search-border)'}`, borderRadius: 8, color: showFilters ? 'var(--gold)' : 'var(--app-text-muted)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 5, height: 36, padding: '0 14px', background: showFilters ? 'var(--nav-item-bg-active)' : 'var(--shell-search-bg)', border: `1px solid ${showFilters ? 'var(--hub-card-border-hover)' : 'var(--shell-search-border)'}`, borderRadius: 8, color: showFilters ? 'var(--gold)' : 'var(--app-text-muted)', fontSize: 12, fontWeight: 400, cursor: 'pointer' }}
           >
             <SlidersHorizontal size={13} />
             Фильтры
@@ -264,7 +264,7 @@ export function ObjectsListPage() {
                   {/* Status badge */}
                   <span style={{
                     position: 'absolute', top: 10, right: 10,
-                    fontSize: 9, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+                    fontSize: 9, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase',
                     color: STATUS_COLORS[prop.status], background: `${STATUS_COLORS[prop.status]}22`,
                     border: `1px solid ${STATUS_COLORS[prop.status]}44`,
                     padding: '3px 7px', borderRadius: 5,
@@ -277,7 +277,7 @@ export function ObjectsListPage() {
                 <div style={{ padding: '14px 16px' }}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: 6 }}>
                     <span style={{ color: 'var(--app-text-subtle)', flexShrink: 0, marginTop: 1 }}>{TYPE_ICON[prop.type] ?? <Building2 size={14} />}</span>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--app-text)', lineHeight: 1.4 }}>{prop.title}</span>
+                    <span style={{ fontSize: 13, fontWeight: 400, color: 'var(--app-text)', lineHeight: 1.4 }}>{prop.title}</span>
                   </div>
 
                   <div style={{ fontSize: 11, color: 'var(--app-text-muted)', marginBottom: 12 }}>
@@ -301,7 +301,7 @@ export function ObjectsListPage() {
                   {/* Price row */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div>
-                      <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--gold)' }}>{FMT_USD.format(prop.price)}</div>
+                      <div style={{ fontSize: 16, fontWeight: 400, color: 'var(--gold)' }}>{FMT_USD.format(prop.price)}</div>
                       <div style={{ fontSize: 10, color: 'var(--app-text-subtle)' }}>{FMT_M2.format(prop.pricePerM2)} $/м²</div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, color: 'var(--app-text-subtle)' }}>

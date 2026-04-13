@@ -102,8 +102,8 @@ export function DynamicKpiCards({ data, todayData, periodLabel, variant = "full"
     return (
         <div className="space-y-3">
             <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-slate-800">Период:</h3>
-                <Badge variant="secondary" className="text-sm font-semibold text-slate-900">
+                <h3 className="text-sm font-normal text-slate-800">Период:</h3>
+                <Badge variant="secondary" className="text-sm font-normal text-slate-900">
                     {periodLabel}
                 </Badge>
             </div>
@@ -117,7 +117,7 @@ export function DynamicKpiCards({ data, todayData, periodLabel, variant = "full"
                         <Card key={kpi.key} className="p-4">
                             <CardContent className="flex min-h-[136px] flex-col gap-2 p-0">
                                 <div className="flex items-center justify-between">
-                                    <Badge className="max-w-[76%] bg-slate-100 text-slate-700 shadow-none text-sm font-semibold border border-slate-200">
+                                    <Badge className="max-w-[76%] bg-slate-100 text-slate-700 shadow-none text-sm font-normal border border-slate-200">
                                         +{todayValue.toLocaleString("ru-RU")} за сегодня
                                     </Badge>
                                     <div className={`rounded-md p-2 ${kpi.iconBg}`}>
@@ -125,10 +125,10 @@ export function DynamicKpiCards({ data, todayData, periodLabel, variant = "full"
                                     </div>
                                 </div>
                                 <div className="mt-1 text-center">
-                                    <p className="text-xl font-bold leading-none text-slate-900 tabular-nums">
+                                    <p className="text-xl font-normal leading-none text-slate-900 tabular-nums">
                                         {value.toLocaleString("ru-RU")}
                                     </p>
-                                    <p className="mt-1 text-base font-semibold leading-snug text-slate-800 break-words">
+                                    <p className="mt-1 text-base font-normal leading-snug text-slate-800 break-words">
                                         {kpi.label}
                                     </p>
                                     <p className="text-sm font-medium text-slate-700">за {periodLabelLower}</p>

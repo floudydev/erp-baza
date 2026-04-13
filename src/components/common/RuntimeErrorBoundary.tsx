@@ -33,7 +33,7 @@ export class RuntimeErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="m-6 rounded-lg border border-rose-300 bg-rose-50 p-4 text-rose-900">
-          <p className="text-sm font-semibold">Ошибка рендера страницы аналитики</p>
+          <p className="text-sm font-normal">Ошибка рендера страницы аналитики</p>
           <p className="mt-2 text-xs">{this.state.message}</p>
         </div>
       )

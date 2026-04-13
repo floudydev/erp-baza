@@ -108,7 +108,7 @@ export function SelectionCardPage() {
           }}
         >
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--app-text)', marginBottom: 4 }}>
+            <div style={{ fontSize: 20, fontWeight: 400, color: 'var(--app-text)', marginBottom: 4 }}>
               {selection.title}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -116,7 +116,7 @@ export function SelectionCardPage() {
                 display: 'inline-flex', alignItems: 'center', gap: 5,
                 padding: '3px 10px', borderRadius: 12,
                 background: `${statusColor}18`, border: `1px solid ${statusColor}40`,
-                fontSize: 10, fontWeight: 700, color: statusColor, letterSpacing: '0.06em',
+                fontSize: 10, fontWeight: 400, color: statusColor, letterSpacing: '0.06em',
               }}>
                 {SELECTION_STATUS_LABELS[selection.status].toUpperCase()}
               </span>
@@ -137,7 +137,7 @@ export function SelectionCardPage() {
                   background: copied ? 'rgba(34,197,94,0.12)' : 'var(--hub-tile-icon-bg)',
                   border: `1px solid ${copied ? 'rgba(34,197,94,0.35)' : 'var(--hub-card-border)'}`,
                   color: copied ? 'var(--corporate-green)' : 'var(--app-text-muted)',
-                  fontSize: 11, fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s',
+                  fontSize: 11, fontWeight: 400, cursor: 'pointer', transition: 'all 0.2s',
                 }}
               >
                 {copied ? <CheckCircle2 size={13} /> : <Copy size={13} />}
@@ -152,7 +152,7 @@ export function SelectionCardPage() {
                 background: sendSuccess ? 'rgba(34,197,94,0.15)' : 'var(--nav-item-bg-active)',
                 border: `1px solid ${sendSuccess ? 'rgba(34,197,94,0.4)' : 'var(--hub-card-border-hover)'}`,
                 color: sendSuccess ? 'var(--corporate-green)' : 'var(--theme-accent-heading)',
-                fontSize: 11, fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s',
+                fontSize: 11, fontWeight: 400, cursor: 'pointer', transition: 'all 0.2s',
                 letterSpacing: '0.04em',
               }}
             >
@@ -175,7 +175,7 @@ export function SelectionCardPage() {
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
               }}>
                 <div style={{ fontSize: 12, color: 'var(--app-text-muted)' }}>
-                  <span style={{ color: 'var(--gold)', fontWeight: 600 }}>Клиентский портал:</span>
+                  <span style={{ color: 'var(--gold)', fontWeight: 400 }}>Клиентский портал:</span>
                   {' '}{selection.portalUrl}
                 </div>
                 <a
@@ -184,7 +184,7 @@ export function SelectionCardPage() {
                   rel="noopener noreferrer"
                   style={{
                     display: 'flex', alignItems: 'center', gap: 5,
-                    fontSize: 11, color: 'var(--theme-accent-heading)', fontWeight: 600,
+                    fontSize: 11, color: 'var(--theme-accent-heading)', fontWeight: 400,
                     textDecoration: 'none',
                   }}
                 >
@@ -202,19 +202,19 @@ export function SelectionCardPage() {
                 borderRadius: 10,
               }}>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--app-text)' }}>{selection.viewCount}</div>
+                  <div style={{ fontSize: 18, fontWeight: 400, color: 'var(--app-text)' }}>{selection.viewCount}</div>
                   <div style={{ fontSize: 10, color: 'var(--app-text-subtle)', letterSpacing: '0.06em' }}>просмотров</div>
                 </div>
                 <div style={{ width: 1, background: 'var(--divider-subtle)' }} />
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: likedCount > 0 ? 'var(--corporate-green)' : 'var(--app-text)' }}>
+                  <div style={{ fontSize: 18, fontWeight: 400, color: likedCount > 0 ? 'var(--corporate-green)' : 'var(--app-text)' }}>
                     {likedCount}
                   </div>
                   <div style={{ fontSize: 10, color: 'var(--app-text-subtle)', letterSpacing: '0.06em' }}>понравилось</div>
                 </div>
                 <div style={{ width: 1, background: 'var(--divider-subtle)' }} />
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: 18, fontWeight: 700, color: '#ef4444' }}>
+                  <div style={{ fontSize: 18, fontWeight: 400, color: '#ef4444' }}>
                     {selection.properties.filter(p => p.hidden).length}
                   </div>
                   <div style={{ fontSize: 10, color: 'var(--app-text-subtle)', letterSpacing: '0.06em' }}>скрыто</div>
@@ -239,7 +239,7 @@ export function SelectionCardPage() {
                   display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10,
                 }}>
                   <Building2 size={14} color={MARKET_COLORS.primary} />
-                  <span style={{ fontSize: 12, fontWeight: 700, color: MARKET_COLORS.primary, letterSpacing: '0.08em' }}>
+                  <span style={{ fontSize: 12, fontWeight: 400, color: MARKET_COLORS.primary, letterSpacing: '0.08em' }}>
                     НОВОСТРОЙКИ — {primaryProps.length}
                   </span>
                 </div>
@@ -259,7 +259,7 @@ export function SelectionCardPage() {
                   marginTop: primaryProps.length > 0 ? 8 : 0,
                 }}>
                   <Home size={14} color={MARKET_COLORS.secondary} />
-                  <span style={{ fontSize: 12, fontWeight: 700, color: MARKET_COLORS.secondary, letterSpacing: '0.08em' }}>
+                  <span style={{ fontSize: 12, fontWeight: 400, color: MARKET_COLORS.secondary, letterSpacing: '0.08em' }}>
                     ВТОРИЧКА — {secondaryProps.length}
                   </span>
                 </div>
@@ -301,7 +301,7 @@ export function SelectionCardPage() {
               background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)',
               borderRadius: 10, padding: '14px 16px',
             }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 10 }}>
+              <div style={{ fontSize: 10, fontWeight: 400, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 10 }}>
                 КЛИЕНТ
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
@@ -313,7 +313,7 @@ export function SelectionCardPage() {
                   <User size={14} color={MARKET_COLORS.secondary} />
                 </div>
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--app-text)' }}>{selection.clientName}</div>
+                  <div style={{ fontSize: 12, fontWeight: 400, color: 'var(--app-text)' }}>{selection.clientName}</div>
                   <div style={{ fontSize: 11, color: 'var(--app-text-muted)' }}>{selection.clientPhone}</div>
                 </div>
               </div>
@@ -322,7 +322,7 @@ export function SelectionCardPage() {
                 style={{
                   width: '100%', padding: '6px', borderRadius: 6,
                   background: 'rgba(96,165,250,0.08)', border: '1px solid rgba(96,165,250,0.2)',
-                  color: MARKET_COLORS.secondary, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+                  color: MARKET_COLORS.secondary, fontSize: 11, fontWeight: 400, cursor: 'pointer',
                 }}
               >
                 Карточка клиента →
@@ -335,12 +335,12 @@ export function SelectionCardPage() {
                 background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)',
                 borderRadius: 10, padding: '14px 16px',
               }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 8 }}>
+                <div style={{ fontSize: 10, fontWeight: 400, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 8 }}>
                   БЮДЖЕТ КЛИЕНТА
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <Wallet size={14} color="var(--gold)" />
-                  <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--gold)' }}>
+                  <span style={{ fontSize: 16, fontWeight: 400, color: 'var(--gold)' }}>
                     {formatPrice(selection.budget)}
                   </span>
                 </div>
@@ -352,10 +352,10 @@ export function SelectionCardPage() {
               background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)',
               borderRadius: 10, padding: '14px 16px',
             }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 8 }}>
+              <div style={{ fontSize: 10, fontWeight: 400, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 8 }}>
                 АГЕНТ
               </div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--app-text)' }}>{selection.agentName}</div>
+              <div style={{ fontSize: 12, fontWeight: 400, color: 'var(--app-text)' }}>{selection.agentName}</div>
             </div>
 
             {/* Timeline */}
@@ -363,7 +363,7 @@ export function SelectionCardPage() {
               background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)',
               borderRadius: 10, padding: '14px 16px',
             }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 10 }}>
+              <div style={{ fontSize: 10, fontWeight: 400, color: 'var(--app-text-subtle)', letterSpacing: '0.1em', marginBottom: 10 }}>
                 ХРОНОЛОГИЯ
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -385,7 +385,7 @@ export function SelectionCardPage() {
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                   <MessageSquare size={12} color="var(--app-text-subtle)" />
-                  <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--app-text-subtle)', letterSpacing: '0.1em' }}>
+                  <span style={{ fontSize: 10, fontWeight: 400, color: 'var(--app-text-subtle)', letterSpacing: '0.1em' }}>
                     ЗАМЕТКИ
                   </span>
                 </div>
@@ -402,7 +402,7 @@ export function SelectionCardPage() {
                 style={{
                   padding: '10px 16px', borderRadius: 8, width: '100%',
                   background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)',
-                  color: 'var(--corporate-green)', fontSize: 12, fontWeight: 700, cursor: 'pointer',
+                  color: 'var(--corporate-green)', fontSize: 12, fontWeight: 400, cursor: 'pointer',
                   letterSpacing: '0.04em',
                 }}
               >
@@ -445,7 +445,7 @@ function PropertyRow({ prop }: { prop: SelectionProperty }) {
       {/* Address */}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
-          fontSize: 12, fontWeight: 600, color: isHidden ? 'var(--app-text-subtle)' : 'var(--app-text)',
+          fontSize: 12, fontWeight: 400, color: isHidden ? 'var(--app-text-subtle)' : 'var(--app-text)',
           overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', marginBottom: 2,
         }}>
           {prop.address}
@@ -457,7 +457,7 @@ function PropertyRow({ prop }: { prop: SelectionProperty }) {
       </div>
 
       {/* Price */}
-      <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--app-text)', flexShrink: 0 }}>
+      <div style={{ fontSize: 13, fontWeight: 400, color: 'var(--app-text)', flexShrink: 0 }}>
         {formatPrice(prop.price)}
       </div>
 
@@ -469,7 +469,7 @@ function PropertyRow({ prop }: { prop: SelectionProperty }) {
 
       {/* Market label */}
       <div style={{
-        fontSize: 9, fontWeight: 700, color: marketColor,
+        fontSize: 9, fontWeight: 400, color: marketColor,
         letterSpacing: '0.08em', flexShrink: 0,
       }}>
         {MARKET_LABELS[prop.market].toUpperCase()}

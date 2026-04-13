@@ -112,7 +112,7 @@ export function DashboardTopHeader() {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-[var(--section-cta-radius)] px-3.5 py-2 text-[13px] font-light uppercase text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98]',
+            'inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-[var(--section-cta-radius)] px-3.5 py-2 text-[13px] font-light uppercase text-[#d4f5c4] transition-[filter,transform] hover:brightness-110 active:scale-[0.98]',
             'bg-[var(--corporate-green)] shadow-sm shadow-black/20',
             'tracking-[0.26em]',
           )}
@@ -226,21 +226,21 @@ export function DashboardTopHeader() {
               <Link
                 to="/dashboard/leads"
                 onClick={() => setAiOpen(false)}
-                className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 text-[13px] font-medium text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
+                className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 text-[13px] font-normal text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
               >
                 Лиды и воронка
               </Link>
               <Link
                 to="/dashboard/deals"
                 onClick={() => setAiOpen(false)}
-                className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 text-[13px] font-medium text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
+                className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 text-[13px] font-normal text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
               >
                 Сделки
               </Link>
               <Link
                 to="/dashboard/objects/list"
                 onClick={() => setAiOpen(false)}
-                className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 text-[13px] font-medium text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
+                className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 text-[13px] font-normal text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
               >
                 Объекты
               </Link>

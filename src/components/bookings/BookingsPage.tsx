@@ -146,7 +146,7 @@ function BookingHoursField({
             key={h}
             type="button"
             onClick={() => onChange(String(h))}
-            className={`rounded-[var(--section-cta-radius)] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`rounded-[var(--section-cta-radius)] border px-3 py-1.5 text-xs font-normal transition-colors ${
               safe === h
                 ? 'border-[var(--gold)] bg-[var(--nav-item-bg-active)] text-[color:var(--theme-accent-heading)]'
                 : 'border-[var(--green-border)] bg-transparent text-[color:var(--app-text-muted)] hover:bg-[var(--dropdown-hover)]'
@@ -203,7 +203,7 @@ function CountdownTimer({ expiresAt, status }: { expiresAt: string; status: Book
     <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
       {isUrgent && <AlertTriangle size={12} color={C.red} />}
       <Clock size={12} color={color} />
-      <span style={{ fontSize: 11, fontWeight: 700, color }}>
+      <span style={{ fontSize: 11, fontWeight: 400, color }}>
         {isExpired ? 'Истекла' : `${totalHours}ч ${minutes}мин`}
       </span>
     </div>
@@ -485,7 +485,7 @@ export function BookingsPage() {
             }}
           >
             <div style={{ textAlign: 'left' as const, flex: '1 1 240px' }}>
-              <div style={{ fontSize: 26, fontWeight: 700, color: C.white, letterSpacing: '-0.01em' }}>
+              <div style={{ fontSize: 26, fontWeight: 400, color: C.white, letterSpacing: '-0.01em' }}>
                 {variant === 'client'
                   ? 'Регистрация клиента'
                   : variant === 'buyer'
@@ -508,7 +508,7 @@ export function BookingsPage() {
                     Бронь клиента — только новостройки (фиксация в ЖК). Бронь квартиры — первичка (шахматка) или вторичка (лот из своей базы и лид). ·{' '}
                   </>
                 )}
-                <span style={{ color: C.gold, fontWeight: 600 }}>{activeCount}</span> активных
+                <span style={{ color: C.gold, fontWeight: 400 }}>{activeCount}</span> активных
               </div>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
@@ -530,7 +530,7 @@ export function BookingsPage() {
                     borderRadius: 'var(--section-cta-radius)',
                     color: 'var(--theme-accent-heading)',
                     fontSize: 12,
-                    fontWeight: 700,
+                    fontWeight: 400,
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase' as const,
                     cursor: 'pointer',
@@ -605,7 +605,7 @@ export function BookingsPage() {
                 background: 'var(--hub-card-bg)',
               }}
             >
-              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: C.whiteLow, alignSelf: 'center', textTransform: 'uppercase' as const }}>
+              <span style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.12em', color: C.whiteLow, alignSelf: 'center', textTransform: 'uppercase' as const }}>
                 Брони квартиры
               </span>
               {(['primary', 'secondary'] as const).map(m => (
@@ -680,7 +680,7 @@ export function BookingsPage() {
           <div className="grid gap-4 py-1">
             {variant === 'all' && (
               <div className="flex flex-wrap gap-2">
-                <span className="w-full text-[10px] font-bold uppercase tracking-wider text-[color:var(--app-text-subtle)]">Что бронируем</span>
+                <span className="w-full text-[10px] font-normal uppercase tracking-wider text-[color:var(--app-text-subtle)]">Что бронируем</span>
                 {(['client', 'apartment'] as const).map(k => (
                   <button
                     key={k}
@@ -689,7 +689,7 @@ export function BookingsPage() {
                       setPrimKind(k)
                       setPrimAptId('')
                     }}
-                    className={`rounded-[var(--section-cta-radius)] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`rounded-[var(--section-cta-radius)] border px-3 py-1.5 text-xs font-normal transition-colors ${
                       primKind === k
                         ? 'border-[var(--gold)] bg-[var(--nav-item-bg-active)] text-[color:var(--theme-accent-heading)]'
                         : 'border-[var(--green-border)] bg-transparent text-[color:var(--app-text-muted)] hover:bg-[var(--dropdown-hover)]'
@@ -867,13 +867,13 @@ function BookingCard({ booking }: { booking: Booking }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
         <div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: booking.type === 'client' ? C.blue : C.gold }}>
+            <span style={{ fontSize: 10, fontWeight: 400, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: booking.type === 'client' ? C.blue : C.gold }}>
               {booking.type === 'client' ? 'Бронь клиента · новостройки' : 'Бронь квартиры'}
             </span>
             {booking.type === 'apartment' && (
               <span style={{
                 fontSize: 10,
-                fontWeight: 700,
+                fontWeight: 400,
                 padding: '2px 8px',
                 borderRadius: 20,
                 background: market === 'primary' ? 'rgba(96,165,250,0.12)' : 'rgba(201,168,76,0.12)',
@@ -885,7 +885,7 @@ function BookingCard({ booking }: { booking: Booking }) {
             )}
             <span style={{
               fontSize: 10,
-              fontWeight: 700,
+              fontWeight: 400,
               padding: '2px 8px',
               borderRadius: 20,
               background: `${statusColor}18`,
@@ -895,7 +895,7 @@ function BookingCard({ booking }: { booking: Booking }) {
               {BOOKING_STATUS_LABELS[booking.status]}
             </span>
           </div>
-          <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--app-text)' }}>{booking.clientName}</div>
+          <div style={{ fontSize: 16, fontWeight: 400, color: 'var(--app-text)' }}>{booking.clientName}</div>
           <div style={{ fontSize: 13, color: 'var(--app-text-muted)', marginTop: 2 }}>
             {booking.propertyAddress} · {booking.propertyType}
           </div>
@@ -941,7 +941,7 @@ function BookingCard({ booking }: { booking: Booking }) {
               borderRadius: 'var(--section-cta-radius)',
               color: '#4ade80',
               fontSize: 11,
-              fontWeight: 600,
+              fontWeight: 400,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -956,7 +956,7 @@ function BookingCard({ booking }: { booking: Booking }) {
               borderRadius: 'var(--section-cta-radius)',
               color: '#f87171',
               fontSize: 11,
-              fontWeight: 600,
+              fontWeight: 400,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',

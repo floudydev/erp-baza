@@ -69,7 +69,7 @@ export function BuyerRegistrationForm({
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <FileText className="w-4 h-4 text-[#0d3d2f]" />
-          <h3 className="text-sm font-semibold text-slate-800">Регистрация покупателя</h3>
+          <h3 className="text-sm font-normal text-slate-800">Регистрация покупателя</h3>
         </div>
         <button
           type="button"

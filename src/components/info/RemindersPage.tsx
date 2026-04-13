@@ -107,7 +107,7 @@ export function RemindersPage() {
       <div style={{ padding: '24px 28px 48px', maxWidth: 900 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 }}>
           <div>
-            <div style={{ fontSize: 20, fontWeight: 700, color: C.white, marginBottom: 4 }}>Напоминания</div>
+            <div style={{ fontSize: 20, fontWeight: 400, color: C.white, marginBottom: 4 }}>Напоминания</div>
             <div style={{ fontSize: 12, color: C.whiteLow }}>
               {overdueCount > 0
                 ? <span style={{ color: '#f87171' }}>⚠ {overdueCount} просрочено · </span>
@@ -120,7 +120,7 @@ export function RemindersPage() {
             onClick={() => setShowAdd(v => !v)}
             style={{
               display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px',
-              borderRadius: 8, fontSize: 11, fontWeight: 700, cursor: 'pointer',
+              borderRadius: 8, fontSize: 11, fontWeight: 400, cursor: 'pointer',
               background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.3)',
               color: C.gold,
             }}
@@ -149,7 +149,7 @@ export function RemindersPage() {
                 />
                 {(['high', 'medium', 'low'] as Reminder['priority'][]).map(p => (
                   <button key={p} onClick={() => setNewPriority(p)} style={{
-                    padding: '5px 10px', borderRadius: 20, fontSize: 10, fontWeight: 700, cursor: 'pointer',
+                    padding: '5px 10px', borderRadius: 20, fontSize: 10, fontWeight: 400, cursor: 'pointer',
                     background: newPriority === p ? `${PRIORITY_META[p].color}18` : 'rgba(255,255,255,0.04)',
                     border: `1px solid ${newPriority === p ? `${PRIORITY_META[p].color}55` : 'rgba(255,255,255,0.1)'}`,
                     color: newPriority === p ? PRIORITY_META[p].color : C.whiteLow,
@@ -161,7 +161,7 @@ export function RemindersPage() {
                   onClick={addReminder}
                   disabled={!newTitle.trim() || !newDue}
                   style={{
-                    padding: '7px 16px', borderRadius: 8, fontSize: 11, fontWeight: 700, cursor: !newTitle.trim() || !newDue ? 'default' : 'pointer',
+                    padding: '7px 16px', borderRadius: 8, fontSize: 11, fontWeight: 400, cursor: !newTitle.trim() || !newDue ? 'default' : 'pointer',
                     background: 'rgba(74,222,128,0.1)', border: '1px solid rgba(74,222,128,0.3)',
                     color: '#4ade80', opacity: !newTitle.trim() || !newDue ? 0.4 : 1,
                   }}
@@ -189,26 +189,26 @@ export function RemindersPage() {
         <div className="mb-4 grid grid-cols-2 gap-2 md:grid-cols-4">
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В списке</p>
-            <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.shown}</p>
+            <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.shown}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Просрочено (в выдаче)</p>
-            <p className="text-xl font-bold text-red-300">{kpi.overdueInView}</p>
+            <p className="text-xl font-normal text-red-300">{kpi.overdueInView}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Высокий приоритет</p>
-            <p className="text-xl font-bold text-amber-300">{kpi.high}</p>
+            <p className="text-xl font-normal text-amber-300">{kpi.high}</p>
           </div>
           <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">С привязкой</p>
-            <p className="text-xl font-bold text-blue-300">{kpi.linked}</p>
+            <p className="text-xl font-normal text-blue-300">{kpi.linked}</p>
           </div>
         </div>
 
         <div className="mb-4 rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
           <div className="mb-2 flex items-center gap-2">
             <Filter className="size-4 text-[color:var(--gold)]" />
-            <span className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Уточнение списка</span>
+            <span className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Уточнение списка</span>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">
             <select
@@ -267,7 +267,7 @@ export function RemindersPage() {
                   </button>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: r.done ? C.whiteLow : C.white, textDecoration: r.done ? 'line-through' : 'none', marginBottom: 4 }}>
+                    <div style={{ fontSize: 13, fontWeight: 400, color: r.done ? C.whiteLow : C.white, textDecoration: r.done ? 'line-through' : 'none', marginBottom: 4 }}>
                       {r.title}
                     </div>
                     {r.body && !r.done && (
@@ -277,7 +277,7 @@ export function RemindersPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 10, color: due.color }}>
                         <AlarmClock size={10} /> {due.text}
                       </div>
-                      <span style={{ fontSize: 9, fontWeight: 700, padding: '1px 6px', borderRadius: 20, background: `${pMeta.color}15`, border: `1px solid ${pMeta.color}40`, color: pMeta.color }}>
+                      <span style={{ fontSize: 9, fontWeight: 400, padding: '1px 6px', borderRadius: 20, background: `${pMeta.color}15`, border: `1px solid ${pMeta.color}40`, color: pMeta.color }}>
                         {pMeta.label}
                       </span>
                       {r.entityType && r.entityLabel && (

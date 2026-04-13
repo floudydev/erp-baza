@@ -78,7 +78,7 @@ export default function AgencyStatusesPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Статусы агентства по регионам</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Статусы агентства по регионам</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               UI-контроль статусной модели: один тип статуса в регионе может принадлежать только одному агентству.
             </p>
@@ -87,7 +87,7 @@ export default function AgencyStatusesPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -130,26 +130,26 @@ export default function AgencyStatusesPage() {
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">В выборке</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{stats.total}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{stats.total}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Наши статусы</p>
-              <p className="text-xl font-bold text-emerald-400">{stats.mine}</p>
+              <p className="text-xl font-normal text-emerald-400">{stats.mine}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Свободные</p>
-              <p className="text-xl font-bold text-blue-400">{stats.free}</p>
+              <p className="text-xl font-normal text-blue-400">{stats.free}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Занятые другими</p>
-              <p className="text-xl font-bold text-amber-300">{stats.occupied}</p>
+              <p className="text-xl font-normal text-amber-300">{stats.occupied}</p>
             </div>
           </div>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <MapPinned className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Матрица статусов</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Матрица статусов</h2>
             </div>
 
             <div className="overflow-x-auto">
@@ -232,7 +232,7 @@ export default function AgencyStatusesPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-2 flex items-center gap-2">
               <Sparkles className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Доступно к закреплению</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Доступно к закреплению</h2>
             </div>
             <p className="mb-2 text-xs text-[color:var(--app-text-muted)]">Свободные ячейки матрицы по всем регионам (без фильтра таблицы).</p>
             <ul className="space-y-2">

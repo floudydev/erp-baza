@@ -73,7 +73,7 @@ export function ProfileTab() {
       {/* Avatar */}
       <div className="flex items-center gap-5">
         <div className="relative">
-          <div className="flex size-20 items-center justify-center rounded-full border-2 border-[color:var(--hub-card-border-hover)] bg-[var(--hub-tile-icon-bg)] text-2xl font-bold text-[color:var(--app-text)]">
+          <div className="flex size-20 items-center justify-center rounded-full border-2 border-[color:var(--hub-card-border-hover)] bg-[var(--hub-tile-icon-bg)] text-2xl font-normal text-[color:var(--app-text)]">
             {(currentUser?.name ?? 'U').slice(0, 1).toUpperCase()}
           </div>
           <button className="absolute -bottom-1 -right-1 flex size-7 items-center justify-center rounded-full border border-[color:var(--hub-card-border-hover)] bg-[rgba(9,47,38,0.9)] text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--app-text)] transition-colors">
@@ -81,7 +81,7 @@ export function ProfileTab() {
           </button>
         </div>
         <div>
-          <p className="font-semibold text-[color:var(--app-text)]">{currentUser?.name}</p>
+          <p className="font-normal text-[color:var(--app-text)]">{currentUser?.name}</p>
           <p className="text-sm text-[color:var(--hub-desc)]">{currentUser?.companyName}</p>
           <span className="mt-1 inline-block rounded-full border border-[color:var(--hub-tile-icon-border)] bg-[var(--nav-item-bg-active)] px-2.5 py-0.5 text-xs font-medium text-[color:var(--theme-accent-link-dim)]">
             {roleLabel}
@@ -101,7 +101,7 @@ export function ProfileTab() {
       <div className="flex items-center gap-3 pt-2">
         <button
           onClick={handleSave}
-          className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500 transition-colors"
+          className="flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-normal text-white hover:bg-emerald-500 transition-colors"
         >
           {saved ? <><Check className="size-4" /> Сохранено</> : 'Сохранить изменения'}
         </button>
@@ -132,7 +132,7 @@ export function ProfileTab() {
             <button
               onClick={handlePasswordSave}
               disabled={!oldPwd || !newPwd || newPwd !== confPwd}
-              className="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-normal text-white hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               Сохранить
             </button>

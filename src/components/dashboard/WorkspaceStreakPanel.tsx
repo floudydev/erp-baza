@@ -28,15 +28,15 @@ export function WorkspaceStreakPanel({ streak, gamificationHint, className, comp
       {compact ? (
         <div className="mb-0.5 flex items-center gap-1.5">
           <div className="relative flex size-7 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#fb923c] to-[#ea580c] shadow shadow-orange-900/30">
-            <Flame className="size-3.5 text-white" strokeWidth={2.2} fill="rgba(255,255,255,0.25)" />
+            <Flame className="size-3.5 text-[#fef3c7]" strokeWidth={2.2} fill="rgba(254,243,199,0.25)" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-1 gap-y-0">
-              <span className="text-base font-black tabular-nums leading-none text-[#fff7ed]">{streak.currentStreak}</span>
-              <span className="text-[7px] font-bold uppercase text-orange-100/75">дн</span>
+              <span className="text-base font-normal tabular-nums leading-none text-[#fde8c8]">{streak.currentStreak}</span>
+              <span className="text-[7px] font-normal uppercase text-orange-100/75">дн</span>
               <span className="text-[7px] text-orange-100/55">·</span>
               <span className="text-[7px] text-orange-100/65">
-                рек. <span className="font-semibold text-orange-100">{streak.bestStreak}</span>
+                рек. <span className="font-normal text-orange-100">{streak.bestStreak}</span>
               </span>
               <Tooltip delayDuration={300}>
                 <TooltipTrigger asChild>
@@ -60,12 +60,12 @@ export function WorkspaceStreakPanel({ streak, gamificationHint, className, comp
         <>
           <div className="mb-1.5 flex items-start gap-1.5">
             <div className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#fb923c] to-[#ea580c] shadow-md shadow-orange-900/25 sm:size-11">
-              <Flame className="size-6 text-white" strokeWidth={2.2} fill="rgba(255,255,255,0.25)" />
+              <Flame className="size-6 text-[#fef3c7]" strokeWidth={2.2} fill="rgba(254,243,199,0.25)" />
               <Sparkles className="absolute -right-0.5 -top-0.5 size-3 text-amber-200" strokeWidth={2} />
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
               <div className="flex items-start gap-1">
-                <p className="text-xl font-black tabular-nums leading-none tracking-tight text-[#fff7ed] sm:text-2xl">
+                <p className="text-xl font-normal tabular-nums leading-none tracking-tight text-[#fde8c8] sm:text-2xl">
                   {streak.currentStreak}
                 </p>
                 <Tooltip delayDuration={300}>
@@ -84,21 +84,21 @@ export function WorkspaceStreakPanel({ streak, gamificationHint, className, comp
                   </TooltipContent>
                 </Tooltip>
               </div>
-              <p className="mt-0.5 text-[9px] font-bold uppercase leading-tight tracking-wide text-orange-100/85">
+              <p className="mt-0.5 text-[9px] font-normal uppercase leading-tight tracking-wide text-orange-100/85">
                 дней серии
               </p>
               <p className="mt-0.5 text-[8px] leading-snug text-orange-100/65">
-                Рекорд: <span className="font-semibold text-orange-100">{streak.bestStreak}</span>
+                Рекорд: <span className="font-normal text-orange-100">{streak.bestStreak}</span>
               </p>
             </div>
           </div>
 
-          <p className="mb-1.5 line-clamp-2 text-[9px] font-semibold leading-snug text-orange-50/90">{streak.streakTagline}</p>
+          <p className="mb-1.5 line-clamp-2 text-[9px] font-normal leading-snug text-orange-50/90">{streak.streakTagline}</p>
         </>
       )}
 
       <div className={compact ? 'mb-0.5' : 'mb-1.5'}>
-        <p className={cn('mb-0.5 font-bold uppercase tracking-wider text-orange-200/80', compact ? 'text-[6px]' : 'text-[8px]')}>
+        <p className={cn('mb-0.5 font-normal uppercase tracking-wider text-orange-200/80', compact ? 'text-[6px]' : 'text-[8px]')}>
           Неделя
         </p>
         <div className="flex justify-between gap-px sm:gap-0.5">
@@ -121,7 +121,7 @@ export function WorkspaceStreakPanel({ streak, gamificationHint, className, comp
                 ) : (
                   <span
                     className={cn(
-                      'font-bold text-orange-100/50',
+                      'font-normal text-orange-100/50',
                       compact ? 'text-[6px]' : 'text-[8px] sm:text-[9px]',
                     )}
                   >
@@ -130,7 +130,7 @@ export function WorkspaceStreakPanel({ streak, gamificationHint, className, comp
                 )}
               </div>
               {!compact ? (
-                <span className="text-[7px] font-semibold uppercase leading-none text-orange-100/55 sm:text-[8px]">
+                <span className="text-[7px] font-normal uppercase leading-none text-orange-100/55 sm:text-[8px]">
                   {s.weekday}
                 </span>
               ) : null}
@@ -146,10 +146,10 @@ export function WorkspaceStreakPanel({ streak, gamificationHint, className, comp
         )}
       >
         <div className="mb-px flex items-center justify-between gap-1">
-          <span className={cn('font-bold uppercase tracking-wide text-orange-100/80', compact ? 'text-[7px]' : 'text-[9px]')}>
+          <span className={cn('font-normal uppercase tracking-wide text-orange-100/80', compact ? 'text-[7px]' : 'text-[9px]')}>
             Цель дня
           </span>
-          <span className={cn('font-bold tabular-nums text-orange-50', compact ? 'text-[7px]' : 'text-[9px]')}>
+          <span className={cn('font-normal tabular-nums text-orange-50', compact ? 'text-[7px]' : 'text-[9px]')}>
             {streak.xpToday.current}/{streak.xpToday.goal}
           </span>
         </div>
@@ -171,7 +171,7 @@ export function WorkspaceStreakPanel({ streak, gamificationHint, className, comp
             tabIndex={0}
           >
             <p
-              className={cn('font-bold uppercase tracking-wider text-[#fde68a]/90', compact ? 'text-[6px]' : 'mb-0.5 text-[8px]')}
+              className={cn('font-normal uppercase tracking-wider text-[#fde68a]/90', compact ? 'text-[6px]' : 'mb-0.5 text-[8px]')}
             >
               Бонусы
             </p>

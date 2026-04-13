@@ -97,7 +97,7 @@ export function SelectionsListPage() {
 
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-          <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--app-text)', letterSpacing: '0.02em' }}>
+          <div style={{ fontSize: 22, fontWeight: 400, color: 'var(--app-text)', letterSpacing: '0.02em' }}>
             {market === 'newbuild' ? 'Подборки · новостройки' : 'Подборки · вторичка'}
           </div>
           <button
@@ -137,7 +137,7 @@ export function SelectionsListPage() {
                 key={f.value}
                 onClick={() => setStatusFilter(f.value)}
                 style={{
-                  padding: '5px 12px', borderRadius: 20, fontSize: 11, fontWeight: 600,
+                  padding: '5px 12px', borderRadius: 20, fontSize: 11, fontWeight: 400,
                   cursor: 'pointer', border: '1px solid',
                   background: statusFilter === f.value ? 'var(--nav-item-bg-active)' : 'transparent',
                   borderColor: statusFilter === f.value ? 'var(--hub-card-border-hover)' : 'var(--green-border)',
@@ -157,7 +157,7 @@ export function SelectionsListPage() {
                 key={f.value}
                 onClick={() => setMarketFilter(f.value)}
                 style={{
-                  padding: '5px 12px', borderRadius: 20, fontSize: 11, fontWeight: 600,
+                  padding: '5px 12px', borderRadius: 20, fontSize: 11, fontWeight: 400,
                   cursor: 'pointer', border: '1px solid',
                   background: marketFilter === f.value ? 'rgba(96,165,250,0.12)' : 'transparent',
                   borderColor: marketFilter === f.value ? 'rgba(96,165,250,0.4)' : 'var(--green-border)',
@@ -225,7 +225,7 @@ export function SelectionsListPage() {
                 {/* Main info */}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{
-                    fontSize: 13, fontWeight: 600, color: 'var(--app-text)',
+                    fontSize: 13, fontWeight: 400, color: 'var(--app-text)',
                     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                     marginBottom: 3,
                   }}>
@@ -251,7 +251,7 @@ export function SelectionsListPage() {
                       display: 'flex', alignItems: 'center', gap: 4,
                       padding: '3px 8px', borderRadius: 12,
                       background: 'var(--hub-tile-icon-bg)', border: '1px solid var(--hub-tile-icon-border)',
-                      fontSize: 10, fontWeight: 700, color: MARKET_COLORS.primary,
+                      fontSize: 10, fontWeight: 400, color: MARKET_COLORS.primary,
                     }}>
                       <Building2 size={10} />
                       {primaryCount} нов.
@@ -262,7 +262,7 @@ export function SelectionsListPage() {
                       display: 'flex', alignItems: 'center', gap: 4,
                       padding: '3px 8px', borderRadius: 12,
                       background: 'rgba(96,165,250,0.08)', border: '1px solid rgba(96,165,250,0.2)',
-                      fontSize: 10, fontWeight: 700, color: MARKET_COLORS.secondary,
+                      fontSize: 10, fontWeight: 400, color: MARKET_COLORS.secondary,
                     }}>
                       <Home size={10} />
                       {secondaryCount} втор.
@@ -273,21 +273,21 @@ export function SelectionsListPage() {
                 {/* Stats */}
                 <div style={{ display: 'flex', gap: 16, flexShrink: 0, minWidth: 120 }}>
                   <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--app-text)' }}>{sel.properties.length}</div>
+                    <div style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)' }}>{sel.properties.length}</div>
                     <div style={{ fontSize: 9, color: 'var(--app-text-subtle)', letterSpacing: '0.06em' }}>объектов</div>
                   </div>
                   {sel.viewCount > 0 && (
                     <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
                         <Eye size={12} color="var(--app-text-muted)" />
-                        <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--app-text)' }}>{sel.viewCount}</span>
+                        <span style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)' }}>{sel.viewCount}</span>
                       </div>
                       <div style={{ fontSize: 9, color: 'var(--app-text-subtle)', letterSpacing: '0.06em' }}>просмотров</div>
                     </div>
                   )}
                   {likedCount > 0 && (
                     <div style={{ textAlign: 'center' }}>
-                      <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--corporate-green)' }}>+{likedCount}</div>
+                      <div style={{ fontSize: 15, fontWeight: 400, color: 'var(--corporate-green)' }}>+{likedCount}</div>
                       <div style={{ fontSize: 9, color: 'var(--app-text-subtle)', letterSpacing: '0.06em' }}>лайков</div>
                     </div>
                   )}
@@ -299,7 +299,7 @@ export function SelectionsListPage() {
                     display: 'inline-flex', alignItems: 'center', gap: 5,
                     padding: '3px 10px', borderRadius: 12,
                     background: `${statusColor}18`, border: `1px solid ${statusColor}40`,
-                    fontSize: 10, fontWeight: 700, color: statusColor,
+                    fontSize: 10, fontWeight: 400, color: statusColor,
                     letterSpacing: '0.06em', marginBottom: 4,
                   }}>
                     {sel.status === 'sent' && <Send size={9} />}

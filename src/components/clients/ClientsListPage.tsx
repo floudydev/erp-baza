@@ -94,7 +94,7 @@ function SegmentBadge({ segment }: { segment: ClientSegment }) {
         background: s.bg,
         color: s.text,
         fontSize: 11,
-        fontWeight: 700,
+        fontWeight: 400,
         letterSpacing: '0.06em',
         textTransform: 'uppercase',
         border: `1px solid ${s.border}`,
@@ -164,7 +164,7 @@ export function ClientsListPage() {
         {/* Page header */}
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 12, flexShrink: 0 }}>
           <div>
-            <h1 style={{ fontSize: 22, fontWeight: 700, color: 'var(--app-text)', letterSpacing: '-0.02em', margin: 0, lineHeight: 1.2 }}>
+            <h1 style={{ fontSize: 22, fontWeight: 400, color: 'var(--app-text)', letterSpacing: '-0.02em', margin: 0, lineHeight: 1.2 }}>
               Клиенты
             </h1>
             <p style={{ fontSize: 12, color: 'var(--hub-desc)', margin: '4px 0 0' }}>
@@ -387,7 +387,7 @@ export function ClientsListPage() {
                     style={{
                       padding: '10px 16px',
                       fontSize: 10,
-                      fontWeight: 700,
+                      fontWeight: 400,
                       letterSpacing: '0.12em',
                       textTransform: 'uppercase' as const,
                       color: 'var(--app-text-subtle)',
@@ -571,7 +571,7 @@ function BatumiSegmentsHoverDetail() {
       <div
         style={{
           fontSize: 12,
-          fontWeight: 700,
+          fontWeight: 400,
           color: PRIMARY,
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
@@ -594,12 +594,12 @@ function BatumiSegmentsHoverDetail() {
             }}
           >
             <div>
-              <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--app-text)' }}>{r.seg}</div>
+              <div style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)' }}>{r.seg}</div>
               {r.note && (
                 <div style={{ fontSize: 13, color: 'var(--hub-body)', marginTop: 4, lineHeight: 1.4 }}>{r.note}</div>
               )}
             </div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: PRIMARY, whiteSpace: 'nowrap', textAlign: 'right' }}>{r.range}</div>
+            <div style={{ fontSize: 15, fontWeight: 400, color: PRIMARY, whiteSpace: 'nowrap', textAlign: 'right' }}>{r.range}</div>
           </div>
         ))}
       </div>
@@ -711,12 +711,12 @@ function BentoCard({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-            <span style={{ fontSize: 10, fontWeight: 700, color: PRIMARY, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 10, fontWeight: 400, color: PRIMARY, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
               {kicker}
             </span>
             {icon}
           </div>
-          <h4 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--app-text)', lineHeight: 1.2 }}>{value}</h4>
+          <h4 style={{ margin: 0, fontSize: 20, fontWeight: 400, color: 'var(--app-text)', lineHeight: 1.2 }}>{value}</h4>
           {sub != null && sub !== false ? <div style={{ marginTop: 6 }}>{sub}</div> : null}
         </div>
         {decorative && (
@@ -786,7 +786,7 @@ function ClientTableRow({
             <div
               style={{
                 fontSize: 13,
-                fontWeight: 600,
+                fontWeight: 400,
                 color: hover ? PRIMARY : 'var(--app-text)',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -846,7 +846,7 @@ function ClientTableRow({
           <span
             style={{
               fontSize: 13,
-              fontWeight: 700,
+              fontWeight: 400,
               color: client.dealsCount > 0 ? PRIMARY : 'var(--app-text-subtle)',
             }}
           >

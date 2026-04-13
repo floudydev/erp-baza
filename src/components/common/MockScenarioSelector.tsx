@@ -140,19 +140,19 @@ export function MockScenarioInfo() {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-lg border">
       <div className="text-center">
-        <div className="text-lg font-bold text-slate-900">{config.leadCount}</div>
+        <div className="text-lg font-normal text-slate-900">{config.leadCount}</div>
         <div className="text-xs text-slate-600">Всего лидов</div>
       </div>
       <div className="text-center">
-        <div className="text-lg font-bold text-blue-600">{config.newLeadsPercentage}%</div>
+        <div className="text-lg font-normal text-blue-600">{config.newLeadsPercentage}%</div>
         <div className="text-xs text-slate-600">Новые лиды</div>
       </div>
       <div className="text-center">
-        <div className="text-lg font-bold text-orange-600">{config.overdueTasksPercentage}%</div>
+        <div className="text-lg font-normal text-orange-600">{config.overdueTasksPercentage}%</div>
         <div className="text-xs text-slate-600">Просрочено</div>
       </div>
       <div className="text-center">
-        <div className="text-lg font-bold text-green-600">{Math.round(config.conversionRate * 100)}%</div>
+        <div className="text-lg font-normal text-green-600">{Math.round(config.conversionRate * 100)}%</div>
         <div className="text-xs text-slate-600">Конверсия</div>
       </div>
     </div>

@@ -71,7 +71,7 @@ export default function LeadSourcesPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-bold text-[color:var(--theme-accent-heading)]">Источники лидов</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Источники лидов</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
               Каналы привлечения: объём, CPL, конверсия в квалификацию и динамика расходов.
             </p>
@@ -80,7 +80,7 @@ export default function LeadSourcesPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Фильтры</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
               <select
@@ -111,30 +111,30 @@ export default function LeadSourcesPage() {
           <section className="grid grid-cols-2 gap-2 md:grid-cols-5">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Лидов (фильтр)</p>
-              <p className="text-xl font-bold text-blue-300">{kpi.leads}</p>
+              <p className="text-xl font-normal text-blue-300">{kpi.leads}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Расход $</p>
-              <p className="text-xl font-bold text-amber-300">{money.format(kpi.spend)}</p>
+              <p className="text-xl font-normal text-amber-300">{money.format(kpi.spend)}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ср. CPL</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">${kpi.avgCpl}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">${kpi.avgCpl}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Ср. конверсия</p>
-              <p className="text-xl font-bold text-emerald-300">{kpi.avgConv}%</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.avgConv}%</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Каналов</p>
-              <p className="text-xl font-bold text-[color:var(--workspace-text)]">{kpi.channels}</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{kpi.channels}</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Radio className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Каналы</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Каналы</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[800px] border-collapse text-sm">
@@ -170,7 +170,7 @@ export default function LeadSourcesPage() {
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Динамика (агрегат)</h2>
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Динамика (агрегат)</h2>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] border-collapse text-sm">
@@ -207,7 +207,7 @@ export default function LeadSourcesPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <AlertTriangle className="size-4 text-amber-400" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Дорогой CPL</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Дорогой CPL</h2>
               </div>
               <ul className="space-y-2">
                 {expensive.map((s) => (
@@ -224,7 +224,7 @@ export default function LeadSourcesPage() {
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
                 <TrendingUp className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-semibold text-[color:var(--theme-accent-heading)]">Топ по конверсии</h2>
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Топ по конверсии</h2>
               </div>
               <ul className="space-y-2">
                 {[...SOURCES]

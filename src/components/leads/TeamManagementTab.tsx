@@ -116,7 +116,7 @@ export function TeamManagementTab() {
               <div className="flex items-start gap-4">
                 {/* Avatar */}
                 <div className={cn(
-                  'w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0',
+                  'w-10 h-10 rounded-full flex items-center justify-center text-sm font-normal shrink-0',
                   isUnavailable
                     ? 'bg-amber-100 text-amber-600'
                     : 'bg-slate-100 text-slate-600',
@@ -127,7 +127,7 @@ export function TeamManagementTab() {
                 {/* Info */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="text-sm font-semibold text-slate-900">{manager.name}</p>
+                    <p className="text-sm font-normal text-slate-900">{manager.name}</p>
                     {isUnavailable && (
                       <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">
                         <BedDouble className="w-3 h-3" />
@@ -151,7 +151,7 @@ export function TeamManagementTab() {
                 {/* Stats + actions */}
                 <div className="shrink-0 flex flex-col items-end gap-2">
                   <div className="text-right">
-                    <p className="text-lg font-bold text-slate-900 leading-none">{count}</p>
+                    <p className="text-lg font-normal text-slate-900 leading-none">{count}</p>
                     <p className="text-xs text-slate-400">лидов</p>
                   </div>
                   <div className="flex gap-2">
@@ -210,7 +210,7 @@ export function TeamManagementTab() {
                     </SelectContent>
                   </Select>
                   {substituteName && (
-                    <p className="text-xs font-semibold text-amber-800 shrink-0">
+                    <p className="text-xs font-normal text-amber-800 shrink-0">
                       → {substituteName}
                     </p>
                   )}

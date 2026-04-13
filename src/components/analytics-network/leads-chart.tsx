@@ -42,7 +42,7 @@ export function LeadsChart({ data, period, onPeriodChange }: LeadsChartProps) {
         <Card className="w-full">
             <CardHeader className="px-4 pb-2 pt-4">
                 <div className="flex flex-col items-center gap-2">
-                    <CardTitle className="text-center text-lg font-semibold text-slate-900 sm:text-xl">Динамика лидов</CardTitle>
+                    <CardTitle className="text-center text-lg font-normal text-slate-900 sm:text-xl">Динамика лидов</CardTitle>
                     <div className="flex items-center justify-center gap-2">
                         <Tabs
                             value={period}
@@ -64,7 +64,7 @@ export function LeadsChart({ data, period, onPeriodChange }: LeadsChartProps) {
                     </div>
                 </div>
                 <div className="mt-1 text-center">
-                    <span className="text-4xl font-bold leading-none text-slate-900">{totalLeads.toLocaleString("ru-RU")}</span>
+                    <span className="text-4xl font-normal leading-none text-slate-900">{totalLeads.toLocaleString("ru-RU")}</span>
                 </div>
             </CardHeader>
             <CardContent className="px-4 pb-4 pt-2">
