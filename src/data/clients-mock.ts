@@ -149,7 +149,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
 
 /** Группы для формы «Новый клиент» и отчётов по каналам */
 export const CLIENT_SOURCE_GROUPS: { label: string; sources: string[] }[] = [
-  { label: 'Онлайн-площадка', sources: ['Baza.sale'] },
+  { label: 'Онлайн-площадка', sources: ['BAZA.sale'] },
   {
     label: 'Рекламные кабинеты',
     sources: ['Яндекс.Директ', 'Google Ads (личный кабинет)', 'Рекламный кабинет Meta'],

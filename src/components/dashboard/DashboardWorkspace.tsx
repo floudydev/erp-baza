@@ -2,6 +2,7 @@ import { useMemo, useState, useCallback, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   AlertTriangle,
+  Archive,
   Bell,
   CalendarClock,
   CalendarDays,
@@ -25,6 +26,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
 import { useAuth } from '@/context/AuthContext'
 import {
   getVisibleDashboardRailItems,
@@ -34,7 +36,7 @@ import { useLeads } from '@/context/LeadsContext'
 import { cn } from '@/lib/utils'
 import { useNewsFeed } from '@/context/NewsFeedContext'
 import { TASKS_MOCK } from '@/data/tasks-mock'
-import { REMINDERS_MOCK, type NewsArticle } from '@/data/info-mock'
+import { REMINDERS_MOCK, type NewsArticle, type Reminder } from '@/data/info-mock'
 import { DEALS_MOCK } from '@/data/deals-mock'
 import {
   DASHBOARD_NOTIFICATIONS_PREVIEW,
@@ -42,14 +44,16 @@ import {
   HOME_STREAK_MOCK,
 } from '@/data/home-workspace-mock'
 import { INITIAL_LEAD_MANAGERS } from '@/data/leads-mock'
-import { mockProperties } from '@/components/management/my-properties/mock-data'
-import { getConditionState } from '@/components/management/my-properties/utils'
 import { MiniCalendar } from '@/components/dashboard/MiniCalendar'
 import {
   formatWorkspaceDayShort,
   WorkspaceDayEventsMenu,
   WorkspaceDayEventsPanel,
 } from '@/components/dashboard/WorkspaceDayEventsMenu'
+import { DeskFortuneWheel } from '@/components/dashboard/DeskFortuneWheel'
+import { DeskQualityDay } from '@/components/dashboard/DeskQualityDay'
+import { ScreenTwo } from '@/components/dashboard/ScreenTwo'
+import { SetPlansModal } from '@/components/dashboard/SetPlansModal'
 import { PRIORITY_LABELS, STATUS_LABELS, type Task } from '@/types/tasks'
 import { LEAD_STATUS_LABELS, LEAD_STATUS_COLORS, type Lead, type LeadSource } from '@/types/leads'
 import { buildDeskBootstrapSeen, useDeskSeenState } from '@/hooks/useDeskSeenState'
@@ -78,14 +82,10 @@ const FEED_META_CLASS =
   'text-[11px] font-normal leading-snug text-[color:var(--workspace-text-muted)] sm:text-[12px]'
 const FEED_STACK_CLASS = 'flex min-w-0 flex-1 flex-col gap-1'
 
-/** Покер: предвыбор «Не назначен» — LeadsCardTableView `distribution` */
-const LEADS_DISTRIBUTION_HREF = '/dashboard/leads/poker?distribution=1'
 /** Обзор CRM / контроль лидов (LeadsAdminPage) */
 const LEADS_CRM_OVERVIEW_HREF = '/dashboard/leads'
 /** Рабочий стол воронки */
 const LEADS_POKER_HREF = '/dashboard/leads/poker'
-/** Покер с фильтром «лиды с нарушением» — LeadsCardTableView `violations` */
-const LEADS_SLA_VIOLATIONS_HREF = '/dashboard/leads/poker?violations=1'
 
 const DESK_HEADER_LINK_CLASS =
   'text-[13px] font-normal uppercase tracking-wide text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] sm:text-[14px]'
@@ -274,6 +274,18 @@ function formatReminderDue(iso: string) {
   return d.toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 }
 
+function isoToDatetimeLocalValue(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
+}
+
+function datetimeLocalToDueAt(value: string): string {
+  if (!value) return ''
+  return value.length === 16 ? `${value}:00` : value
+}
+
 function isTaskOverdue(t: Task, todayIso: string): boolean {
   if (t.status === 'done') return false
   if (t.status === 'overdue') return true
@@ -306,95 +318,6 @@ function MiniBar({ pct, color }: { pct: number; color: string }) {
   )
 }
 
-const SIGNAL_PREVIEW = 4
-
-const SIGNAL_ROW_CLASS =
-  'line-clamp-1 rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1.5 text-[12px] leading-snug text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)] hover:bg-[rgba(255,255,255,0.05)] sm:text-[13px]'
-
-function SignalWidget({
-  title,
-  accent,
-  items,
-  emptyText,
-  linkTo,
-  rowNavigateTo,
-  className,
-  emptyState = 'normal',
-}: {
-  title: string
-  accent: string
-  items: string[]
-  emptyText: string
-  linkTo: string
-  rowNavigateTo?: string
-  className?: string
-  emptyState?: 'normal' | 'ok' | 'warn'
-}) {
-  const emptyBoxClass =
-    emptyState === 'ok'
-      ? 'border border-dashed border-emerald-500/35 bg-emerald-500/[0.07] text-emerald-100/90'
-      : emptyState === 'warn'
-        ? 'border border-dashed border-amber-500/40 bg-amber-500/[0.08] text-amber-100/90'
-        : 'border border-dashed border-[color:var(--workspace-row-border)] text-[color:var(--workspace-text-muted)]'
-  return (
-    <HubWidgetShell
-      accent={accent}
-      className={cn('flex min-h-0 flex-col rounded-lg', className)}
-    >
-      <div className="flex shrink-0 items-center justify-between gap-1.5 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5 sm:px-3 sm:py-2">
-        <div className="flex min-w-0 items-center gap-1.5">
-          <AlertTriangle className="size-4 shrink-0 text-[color:var(--workspace-widget-title)]" strokeWidth={2} style={{ color: accent }} />
-          <h3 className="line-clamp-1 text-[12px] font-normal leading-snug tracking-tight text-[color:var(--workspace-widget-title)] sm:text-[13px]">
-            {title}
-          </h3>
-        </div>
-        <Link
-          to={linkTo}
-          className="shrink-0 text-[10px] font-normal uppercase tracking-wide text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] sm:text-[11px]"
-        >
-          Открыть →
-        </Link>
-      </div>
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-2 py-1.5 sm:px-2.5 sm:py-2">
-        {items.length === 0 ? (
-          rowNavigateTo ? (
-            <Link
-              to={rowNavigateTo}
-              className={cn(
-                'flex flex-1 items-center rounded-md px-2 py-1.5 text-[12px] leading-snug transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_35%,transparent)] sm:text-[13px]',
-                emptyBoxClass,
-                emptyState === 'normal' && 'hover:text-[color:var(--workspace-text)]',
-              )}
-            >
-              {emptyText}
-            </Link>
-          ) : (
-            <p className={cn('flex flex-1 items-center rounded-md px-2 py-1.5 text-[12px] leading-snug sm:text-[13px]', emptyBoxClass)}>
-              {emptyText}
-            </p>
-          )
-        ) : (
-          <ul className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
-            {items.slice(0, SIGNAL_PREVIEW).map((item, i) =>
-              rowNavigateTo ? (
-                <li key={`${i}-${item}`}>
-                  <Link to={rowNavigateTo} className={cn(SIGNAL_ROW_CLASS, 'block')}>
-                    {item}
-                  </Link>
-                </li>
-              ) : (
-                <li key={`${i}-${item}`} className={SIGNAL_ROW_CLASS}>
-                  {item}
-                </li>
-              ),
-            )}
-          </ul>
-        )}
-      </div>
-    </HubWidgetShell>
-  )
-}
-
 /* ════════════════════════════════════════════════════════════════
    ГЛАВНЫЙ КОМПОНЕНТ
    ════════════════════════════════════════════════════════════════ */
@@ -414,6 +337,10 @@ export function DashboardWorkspace() {
   const deskShowCalendar = isDashboardPathAllowedForRole('/dashboard/calendar/personal', deskRole)
   const deskShowInfo = isDashboardPathAllowedForRole('/dashboard/settings/info', deskRole)
   const canOpenMyReport = isDashboardPathAllowedForRole('/dashboard/my-report', deskRole)
+  const canAccessTeamPlans =
+    currentUser?.role === 'owner' ||
+    currentUser?.role === 'director' ||
+    currentUser?.role === 'rop'
 
   const todayIso = useMemo(() => new Date().toISOString().split('T')[0], [])
   const [workspaceCalDate, setWorkspaceCalDate] = useState(() => workspaceCalDateInitial())
@@ -421,6 +348,9 @@ export function DashboardWorkspace() {
   const workspaceCalPrevRef = useRef(workspaceCalDate)
   const isManager = currentUser?.role === 'manager'
   const managerId = isManager ? currentUser?.id ?? null : null
+
+  const [reminderEdits, setReminderEdits] = useState<Record<string, { archived?: boolean; dueAt?: string }>>({})
+  const [notifHiddenIds, setNotifHiddenIds] = useState<Set<string>>(() => new Set())
 
   /* ── подготовка данных ── */
 
@@ -466,7 +396,20 @@ export function DashboardWorkspace() {
   )
   const newsIdsOrdered = useMemo(() => newsSorted.map((a) => a.id), [newsSorted])
 
-  const undoneReminderIds = useMemo(() => REMINDERS_MOCK.filter((r) => !r.done).map((r) => r.id), [])
+  const deskRemindersList = useMemo(
+    () =>
+      REMINDERS_MOCK.filter((r) => !r.done && !reminderEdits[r.id]?.archived).map((r) => ({
+        ...r,
+        dueAt: reminderEdits[r.id]?.dueAt ?? r.dueAt,
+      })),
+    [reminderEdits],
+  )
+  const undoneReminderIds = useMemo(() => deskRemindersList.map((r) => r.id), [deskRemindersList])
+
+  const visibleNotifications = useMemo(
+    () => DASHBOARD_NOTIFICATIONS_PREVIEW.filter((n) => !notifHiddenIds.has(n.id)),
+    [notifHiddenIds],
+  )
   const notifIds = useMemo(() => DASHBOARD_NOTIFICATIONS_PREVIEW.map((n) => n.id), [])
 
   const bootstrapSeen = useMemo(
@@ -494,10 +437,14 @@ export function DashboardWorkspace() {
   const [activeScreen, setActiveScreen] = useState<1 | 2>(1)
   const [selectedNews, setSelectedNews] = useState<NewsArticle | null>(null)
   const [mainTab, setMainTab] = useState<'tasks' | 'leads'>('tasks')
+  const [deskMotivationTab, setDeskMotivationTab] = useState<'game' | 'quality' | 'quant'>('game')
+  const [showSetPlans, setShowSetPlans] = useState(false)
   const [taskMode, setTaskMode] = useState<'all' | 'today' | 'overdue'>('today')
   const [infoTab, setInfoTab] = useState<'notifs' | 'reminders' | 'news'>('notifs')
   const [todayTasksOverlayOpen, setTodayTasksOverlayOpenState] = useState(false)
   const [workspaceEventsOpen, setWorkspaceEventsOpenState] = useState(false)
+  const [rescheduleReminder, setRescheduleReminder] = useState<Reminder | null>(null)
+  const [rescheduleDraft, setRescheduleDraft] = useState('')
 
   const setTodayTasksOverlayOpen = useCallback((value: boolean | ((b: boolean) => boolean)) => {
     setTodayTasksOverlayOpenState((prev) => {
@@ -518,6 +465,10 @@ export function DashboardWorkspace() {
   useEffect(() => {
     if (!deskShowCalendar) setWorkspaceEventsOpenState(false)
   }, [deskShowCalendar])
+
+  useEffect(() => {
+    if (rescheduleReminder) setRescheduleDraft(isoToDatetimeLocalValue(rescheduleReminder.dueAt))
+  }, [rescheduleReminder])
 
   useEffect(() => {
     if (!deskShowLeads && mainTab === 'leads') setMainTab('tasks')
@@ -578,7 +529,7 @@ export function DashboardWorkspace() {
   const badgeLeads = mainTab === 'tasks' ? unread.leads(leadTabIds) : 0
   const badgeTasks = mainTab === 'leads' ? unread.tasks(attentionTaskIds) : 0
 
-  const remindersPreview = useMemo(() => REMINDERS_MOCK.filter((r) => !r.done).slice(0, DESK_PREVIEW), [])
+  const remindersPreview = useMemo(() => deskRemindersList.slice(0, DESK_PREVIEW), [deskRemindersList])
   const newsPreview = useMemo(() => newsSorted.slice(0, DESK_PREVIEW), [newsSorted])
 
   const badgeNotifs = infoTab !== 'notifs' ? unread.notifs(notifIds) : 0
@@ -609,24 +560,27 @@ export function DashboardWorkspace() {
   const focusDeskLinkLabel =
     focusGap > 0 && deskShowTasks ? 'Открыть задачи →' : canOpenMyReport ? 'К отчёту →' : null
 
-  const controlDeals = useMemo(
-    () => DEALS_MOCK.filter((d) => d.stage === 'showing' || d.stage === 'deposit'),
-    [],
-  )
-  const unassignedLeads = useMemo(() => pool.filter((l) => !l.managerId), [pool])
-  const slaBreachLeads = useMemo(() => pool.filter((l) => l.taskOverdue), [pool])
-  const staleObjects = useMemo(
-    () =>
-      mockProperties.filter(
-        (p) => p.status !== 'archive' && p.status !== 'sold' && getConditionState(p.updatedAt) === 'needs_update',
-      ),
-    [],
-  )
-  const riskyDeals = useMemo(
-    () =>
-      DEALS_MOCK.filter((d) => d.checklist.some((c) => c.required && !c.done) && d.stage === 'deal'),
-    [],
-  )
+  const removeNotification = useCallback((id: string) => {
+    setNotifHiddenIds((prev) => new Set(prev).add(id))
+  }, [])
+
+  const archiveReminder = useCallback((id: string) => {
+    setReminderEdits((prev) => ({ ...prev, [id]: { ...prev[id], archived: true } }))
+  }, [])
+
+  const applyReschedule = useCallback(() => {
+    if (!rescheduleReminder) return
+    const next = datetimeLocalToDueAt(rescheduleDraft)
+    if (!next) return
+    setReminderEdits((prev) => ({
+      ...prev,
+      [rescheduleReminder.id]: { ...prev[rescheduleReminder.id], dueAt: next },
+    }))
+    setRescheduleReminder(null)
+  }, [rescheduleReminder, rescheduleDraft])
+
+  const feedHoverActionBtnClass =
+    'inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-card-bg)] text-[color:var(--workspace-text-dim)] shadow-sm transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)] hover:text-[color:var(--workspace-text)]'
 
   /* ═══════════════════ ОТРИСОВКА ═══════════════════ */
 
@@ -662,7 +616,7 @@ export function DashboardWorkspace() {
       {/* ╔══════════════════════════════════════════╗
          ║  1. ЗАДАЧИ / НОВЫЕ ЛИДЫ  (сверху слева) ║
          ╚══════════════════════════════════════════╝ */}
-      <HubWidgetShell accent="color-mix(in srgb, var(--gold) 60%, transparent)" className="flex h-full min-h-0 flex-col rounded-xl">
+      <HubWidgetShell accent="color-mix(in srgb, var(--gold) 60%, transparent)" className="order-2 flex h-full min-h-0 flex-col rounded-xl lg:order-2">
         <WidgetHeader
           icon={<ListTodo className="size-5" strokeWidth={2} />}
           title={
@@ -917,7 +871,7 @@ export function DashboardWorkspace() {
       {/* ╔══════════════════════════════════════════╗
          ║  2–4. Центр: календарь + планы (оверлей дел) ║
          ╚══════════════════════════════════════════╝ */}
-      <div className="flex h-full min-h-0 flex-col gap-1.5">
+      <div className="order-3 flex h-full min-h-0 flex-col gap-1.5 lg:order-3">
       <HubWidgetShell accent="rgba(96,165,250,0.6)" className="flex min-h-0 flex-[1.1] flex-col rounded-xl">
         <WidgetHeader
           icon={<CalendarDays className="size-5" strokeWidth={2} />}
@@ -987,7 +941,7 @@ export function DashboardWorkspace() {
       <HubWidgetShell accent="rgba(251,146,60,0.6)" className="flex min-h-0 flex-1 flex-col rounded-xl">
         <WidgetHeader
           icon={<Target className="size-5" strokeWidth={2} />}
-          title="Выполнение планов"
+          title="Планы и мотивация"
           titleClassName="!text-[15px] sm:!text-base"
           accentColor="#fb923c"
           right={
@@ -998,8 +952,90 @@ export function DashboardWorkspace() {
             ) : null
           }
         />
+        <div className="flex shrink-0 flex-wrap gap-1 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5 sm:px-3">
+          <TabBtn variant="deskMain" active={deskMotivationTab === 'game'} onClick={() => setDeskMotivationTab('game')}>
+            Игра дня
+          </TabBtn>
+          <TabBtn variant="deskMain" active={deskMotivationTab === 'quality'} onClick={() => setDeskMotivationTab('quality')}>
+            Качество дня
+          </TabBtn>
+          <TabBtn variant="deskMain" active={deskMotivationTab === 'quant'} onClick={() => setDeskMotivationTab('quant')}>
+            Цифры от руководителя
+          </TabBtn>
+        </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-x-hidden overflow-y-auto px-2.5 py-2 sm:px-3 sm:py-2.5">
+          {deskMotivationTab === 'game' ? (
+            <div className="flex min-h-0 flex-1 flex-col gap-2">
+              <DeskFortuneWheel className="py-1" />
+              <div className="shrink-0 rounded-md border border-orange-400/25 bg-gradient-to-r from-[#f97316]/[0.12] via-[#f97316]/[0.06] to-transparent px-2.5 py-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#fb923c] to-[#ea580c] shadow-sm shadow-orange-900/30">
+                    <Flame className="size-4 text-[#fef3c7]" strokeWidth={2.2} fill="rgba(254,243,199,0.25)" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-[18px] font-normal tabular-nums leading-none text-[#fde8c8]">{streak.currentStreak}</span>
+                      <span className="text-[10px] font-normal uppercase text-orange-200/80">дн. подряд</span>
+                    </div>
+                    <p className="text-[9px] text-orange-100/55">
+                      рек. <span className="font-normal text-orange-100">{streak.bestStreak}</span>
+                    </p>
+                  </div>
+                  <div className="ml-auto flex shrink-0 gap-0.5">
+                    {streak.slots.map((s, i) => (
+                      <div
+                        key={i}
+                        className={cn(
+                          'flex size-5 items-center justify-center rounded-full border text-[7px] font-normal',
+                          s.active
+                            ? 'border-[#fbbf24] bg-gradient-to-b from-[#fbbf24] to-[#f59e0b] text-[#422006]'
+                            : s.isToday
+                              ? 'border-dashed border-[#fdba74] bg-[#f97316]/15'
+                              : 'border-orange-200/20 bg-black/10 text-orange-100/40',
+                        )}
+                        title={s.weekday}
+                      >
+                        {s.active ? <Check className="size-3" strokeWidth={3} /> : s.weekday[0].toUpperCase()}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="text-[9px] font-normal uppercase text-orange-100/60">Цель: {streak.xpToday.current}/{streak.xpToday.goal}</span>
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/25">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] transition-all"
+                      style={{ width: `${xpPct}%` }}
+                    />
+                  </div>
+                </div>
+                <p className="mt-1.5 text-[10px] leading-snug text-orange-100/50">{streak.streakTagline}</p>
+              </div>
+            </div>
+          ) : null}
+
+          {deskMotivationTab === 'quality' ? <DeskQualityDay /> : null}
+
+          {deskMotivationTab === 'quant' ? (
+            <>
+          {canAccessTeamPlans ? (
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowSetPlans(true)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[color:color-mix(in_srgb,var(--gold)_35%,transparent)] bg-[color-mix(in_srgb,var(--gold)_10%,transparent)] px-2.5 py-1 text-[11px] font-normal text-[color:var(--gold)] transition-colors hover:bg-[color-mix(in_srgb,var(--gold)_18%,transparent)]"
+              >
+                Поставить планы сотрудникам
+              </button>
+              <Link
+                to="/dashboard/team/kpi"
+                className="text-[11px] font-normal text-[color:var(--workspace-text-muted)] hover:text-[color:var(--workspace-text)]"
+              >
+                Отчёт →
+              </Link>
+            </div>
+          ) : null}
           <div className="grid shrink-0 grid-cols-2 gap-1.5">
             <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
               <div className="flex items-center justify-between text-[10px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
@@ -1078,51 +1114,8 @@ export function DashboardWorkspace() {
               ) : null}
             </div>
           </div>
-
-          <div className="shrink-0 rounded-md border border-orange-400/25 bg-gradient-to-r from-[#f97316]/[0.12] via-[#f97316]/[0.06] to-transparent px-2.5 py-2">
-            <div className="flex items-center gap-2">
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#fb923c] to-[#ea580c] shadow-sm shadow-orange-900/30">
-                <Flame className="size-4 text-[#fef3c7]" strokeWidth={2.2} fill="rgba(254,243,199,0.25)" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-[18px] font-normal tabular-nums leading-none text-[#fde8c8]">{streak.currentStreak}</span>
-                  <span className="text-[10px] font-normal uppercase text-orange-200/80">дн. подряд</span>
-                </div>
-                <p className="text-[9px] text-orange-100/55">
-                  рек. <span className="font-normal text-orange-100">{streak.bestStreak}</span>
-                </p>
-              </div>
-
-                <div className="ml-auto flex shrink-0 gap-0.5">
-                  {streak.slots.map((s, i) => (
-                    <div
-                      key={i}
-                      className={cn(
-                        'flex size-5 items-center justify-center rounded-full border text-[7px] font-normal',
-                        s.active
-                          ? 'border-[#fbbf24] bg-gradient-to-b from-[#fbbf24] to-[#f59e0b] text-[#422006]'
-                          : s.isToday
-                            ? 'border-dashed border-[#fdba74] bg-[#f97316]/15'
-                            : 'border-orange-200/20 bg-black/10 text-orange-100/40',
-                      )}
-                      title={s.weekday}
-                    >
-                      {s.active ? <Check className="size-3" strokeWidth={3} /> : s.weekday[0].toUpperCase()}
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="mt-1 flex items-center gap-2">
-                <span className="text-[9px] font-normal uppercase text-orange-100/60">Цель: {streak.xpToday.current}/{streak.xpToday.goal}</span>
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/25">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] transition-all"
-                    style={{ width: `${xpPct}%` }}
-                  />
-                </div>
-              </div>
-          </div>
+            </>
+          ) : null}
         </div>
       </HubWidgetShell>
 
@@ -1242,7 +1235,7 @@ export function DashboardWorkspace() {
       {/* ╔══════════════════════════════════════════╗
          ║  3. УВЕДОМЛЕНИЯ / НАПОМИНАНИЯ / НОВОСТИ  ║
          ╚══════════════════════════════════════════╝ */}
-      <HubWidgetShell accent="rgba(52,211,153,0.5)" className="flex h-full min-h-0 flex-col rounded-xl">
+      <HubWidgetShell accent="rgba(52,211,153,0.5)" className="order-1 flex h-full min-h-0 flex-col rounded-xl lg:order-1">
         <div className="flex shrink-0 flex-col gap-2 border-b border-[color:var(--workspace-row-border)] px-2.5 py-2 sm:px-3 sm:py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
             <div
@@ -1287,13 +1280,38 @@ export function DashboardWorkspace() {
                 </Link>
               ) : null}
               <ul className="min-h-0 flex-1 space-y-1.5 overflow-hidden">
-                {DASHBOARD_NOTIFICATIONS_PREVIEW.slice(0, NOTIFS_PREVIEW).map((n) => (
-                  <li key={n.id} className={FEED_ITEM_CLASS}>
+                {visibleNotifications.length === 0 ? (
+                  <li className="rounded-lg border border-dashed border-[color:var(--workspace-row-border)] px-3 py-4 text-center text-[13px] text-[color:var(--workspace-text-muted)]">
+                    Нет уведомлений
+                  </li>
+                ) : null}
+                {visibleNotifications.slice(0, NOTIFS_PREVIEW).map((n) => (
+                  <li key={n.id} className={cn(FEED_ITEM_CLASS, 'group relative pr-1')}>
                     <span className="mt-0.5 shrink-0">{notifIcon(n.type)}</span>
-                    <div className={FEED_STACK_CLASS}>
+                    <div className={cn(FEED_STACK_CLASS, 'min-w-0 pr-[4.5rem]')}>
                       <p className={FEED_TITLE_CLASS}>{n.title}</p>
                       <p className={FEED_BODY_CLASS}>{n.body}</p>
                       <p className={FEED_META_CLASS}>{n.time}</p>
+                    </div>
+                    <div className="absolute right-2 top-1/2 flex -translate-y-1/2 gap-0.5 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                      <button
+                        type="button"
+                        title="Выполнено"
+                        aria-label="Выполнено"
+                        className={cn(feedHoverActionBtnClass, 'hover:border-emerald-500/35 hover:text-emerald-300')}
+                        onClick={() => removeNotification(n.id)}
+                      >
+                        <Check className="size-3.5" strokeWidth={2.25} />
+                      </button>
+                      <button
+                        type="button"
+                        title="Удалить"
+                        aria-label="Удалить"
+                        className={cn(feedHoverActionBtnClass, 'hover:border-red-500/35 hover:text-red-300')}
+                        onClick={() => removeNotification(n.id)}
+                      >
+                        <X className="size-3.5" strokeWidth={2.25} />
+                      </button>
                     </div>
                   </li>
                 ))}
@@ -1312,17 +1330,42 @@ export function DashboardWorkspace() {
                 </Link>
               ) : null}
               <ul className="min-h-0 flex-1 space-y-1.5 overflow-hidden">
+                {remindersPreview.length === 0 ? (
+                  <li className="rounded-lg border border-dashed border-[color:var(--workspace-row-border)] px-3 py-4 text-center text-[13px] text-[color:var(--workspace-text-muted)]">
+                    Нет активных напоминаний
+                  </li>
+                ) : null}
                 {remindersPreview.map((r) => (
-                  <li key={r.id} className={FEED_ITEM_CLASS}>
+                  <li key={r.id} className={cn(FEED_ITEM_CLASS, 'group relative pr-1')}>
                     <span className="mt-0.5 shrink-0">
                       <Clock className="size-3.5 text-[color:var(--workspace-text-dim)]" />
                     </span>
-                    <div className={FEED_STACK_CLASS}>
+                    <div className={cn(FEED_STACK_CLASS, 'min-w-0 pr-[4.5rem]')}>
                       <p className={FEED_TITLE_CLASS}>{r.title}</p>
                       {r.body ? <p className={FEED_BODY_CLASS}>{r.body}</p> : null}
                       <p className={FEED_META_CLASS}>
                         {formatReminderDue(r.dueAt)}{r.entityLabel ? ` · ${r.entityLabel}` : ''}
                       </p>
+                    </div>
+                    <div className="absolute right-2 top-1/2 flex -translate-y-1/2 gap-0.5 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                      <button
+                        type="button"
+                        title="Перенести и выбрать время"
+                        aria-label="Перенести и выбрать время"
+                        className={feedHoverActionBtnClass}
+                        onClick={() => setRescheduleReminder(r)}
+                      >
+                        <CalendarClock className="size-3.5" strokeWidth={2.25} />
+                      </button>
+                      <button
+                        type="button"
+                        title="В архив"
+                        aria-label="В архив"
+                        className={feedHoverActionBtnClass}
+                        onClick={() => archiveReminder(r.id)}
+                      >
+                        <Archive className="size-3.5" strokeWidth={2.25} />
+                      </button>
                     </div>
                   </li>
                 ))}
@@ -1350,11 +1393,22 @@ export function DashboardWorkspace() {
                     tabIndex={0}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedNews(a) }}
                   >
-                    <span className="mt-0.5 shrink-0">
-                      <span className="flex size-3.5 items-center justify-center text-[12px] leading-none sm:text-[13px]">
-                        {a.emoji}
+                    {a.imageUrl ? (
+                      <span className="mt-0.5 size-12 shrink-0 overflow-hidden rounded-md border border-[color:var(--workspace-row-border)]">
+                        <img
+                          src={a.imageUrl}
+                          alt=""
+                          loading="lazy"
+                          className="size-full object-cover"
+                        />
                       </span>
-                    </span>
+                    ) : (
+                      <span className="mt-0.5 shrink-0">
+                        <span className="flex size-3.5 items-center justify-center text-[12px] leading-none sm:text-[13px]">
+                          {a.emoji}
+                        </span>
+                      </span>
+                    )}
                     <div className={FEED_STACK_CLASS}>
                       <p className={FEED_TITLE_CLASS}>{a.title}</p>
                       <p className={FEED_BODY_CLASS}>{a.body}</p>
@@ -1373,77 +1427,40 @@ export function DashboardWorkspace() {
       )}
 
       {activeScreen === 2 && (
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-hidden lg:grid-cols-3 lg:gap-2.5">
-        <div className="flex min-h-0 flex-col gap-2">
-          <SignalWidget
-            title="Сделки под контролем"
-            accent="rgba(251,191,36,0.6)"
-            linkTo="/dashboard/deals"
-            rowNavigateTo="/dashboard/deals"
-            emptyText="Нет активных сделок под контролем"
-            emptyState={controlDeals.length === 0 ? 'ok' : 'normal'}
-            items={controlDeals.map((d) => `${d.clientName} · ${d.propertyAddress}`)}
-            className="flex-1"
-          />
-          <SignalWidget
-            title="Объекты без активности"
-            accent="rgba(244,114,182,0.55)"
-            linkTo="/dashboard/objects/list"
-            rowNavigateTo="/dashboard/objects/list"
-            emptyText="Объекты актуальны"
-            emptyState={staleObjects.length === 0 ? 'ok' : 'warn'}
-            items={staleObjects.map((p) => `${p.title} · ${p.city}`)}
-            className="flex-1"
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <ScreenTwo
+            role={deskRole}
+            leads={pool}
+            allLeads={state.leadPool}
+            deals={DEALS_MOCK}
+            progress={progress}
+            currentUserId={currentUser?.id ?? null}
           />
         </div>
-        <div className="flex min-h-0 flex-col gap-2">
-          <SignalWidget
-            title="Лиды без назначения"
-            accent="rgba(96,165,250,0.6)"
-            linkTo={LEADS_DISTRIBUTION_HREF}
-            rowNavigateTo={LEADS_DISTRIBUTION_HREF}
-            emptyText="Лидов без назначения нет"
-            emptyState={unassignedLeads.length === 0 ? 'ok' : 'warn'}
-            items={unassignedLeads.map((l) => `${l.name ?? l.id} · ${SOURCE_LABELS[l.source]}`)}
-            className="flex-1"
-          />
-          <SignalWidget
-            title="Сделки в зоне риска"
-            accent="rgba(239,68,68,0.65)"
-            linkTo="/dashboard/deals"
-            rowNavigateTo="/dashboard/deals"
-            emptyText="Рисковые сделки не обнаружены"
-            emptyState={riskyDeals.length === 0 ? 'ok' : 'warn'}
-            items={riskyDeals.map((d) => `${d.clientName} · обязательные пункты не закрыты`)}
-            className="flex-1"
-          />
-        </div>
-        <div className="flex min-h-0 flex-col">
-          <SignalWidget
-            title="Лиды с нарушением SLA"
-            accent="rgba(248,113,113,0.6)"
-            linkTo={LEADS_SLA_VIOLATIONS_HREF}
-            rowNavigateTo={LEADS_SLA_VIOLATIONS_HREF}
-            emptyText="Нарушений SLA нет"
-            emptyState={slaBreachLeads.length === 0 ? 'ok' : 'warn'}
-            items={slaBreachLeads.map((l) => `${l.name ?? l.id} · срочность: ${leadUrgency(l)}`)}
-            className="flex-1"
-          />
-        </div>
-      </div>
       )}
 
       {selectedNews && (
         <Dialog open={true} onOpenChange={(open) => { if (!open) setSelectedNews(null) }}>
           <DialogContent
             showCloseButton
-            className="max-w-lg overflow-hidden rounded-xl border border-[color:var(--workspace-row-border)] bg-[var(--workspace-card-bg)] p-0 shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+            className="max-h-[min(90vh,40rem)] max-w-lg overflow-hidden rounded-xl border border-[color:var(--workspace-row-border)] bg-[var(--workspace-card-bg)] p-0 shadow-[0_24px_64px_rgba(0,0,0,0.55)] sm:max-w-2xl"
           >
+            {selectedNews.imageUrl ? (
+              <div className="max-h-48 w-full overflow-hidden border-b border-[color:var(--workspace-row-border)]">
+                <img
+                  src={selectedNews.imageUrl}
+                  alt=""
+                  className="h-48 w-full object-cover"
+                />
+              </div>
+            ) : null}
             <div className="flex items-start gap-3 border-b border-[color:var(--workspace-row-border)] px-5 py-4 pr-14">
-              <span className="mt-0.5 text-2xl leading-none">{selectedNews.emoji}</span>
+              {!selectedNews.imageUrl ? (
+                <span className="mt-0.5 text-2xl leading-none">{selectedNews.emoji}</span>
+              ) : null}
               <div className="min-w-0 flex-1">
                 <DialogHeader>
-                  <DialogTitle className="text-[15px] font-normal leading-snug tracking-tight text-[color:var(--workspace-widget-title)]">
+                  <DialogTitle className="text-[15px] font-normal leading-snug tracking-tight text-[color:var(--workspace-widget-title)] sm:text-base">
                     {selectedNews.title}
                   </DialogTitle>
                 </DialogHeader>
@@ -1453,8 +1470,8 @@ export function DashboardWorkspace() {
                 </p>
               </div>
             </div>
-            <div className="overflow-y-auto px-5 py-4">
-              <p className="text-[14px] font-normal leading-relaxed text-[color:var(--workspace-text)]">
+            <div className="max-h-[min(52vh,24rem)] overflow-y-auto px-5 py-4">
+              <p className="whitespace-pre-wrap text-[14px] font-normal leading-relaxed text-[color:var(--workspace-text)]">
                 {selectedNews.body}
               </p>
               {selectedNews.linkUrl && (
@@ -1471,6 +1488,47 @@ export function DashboardWorkspace() {
           </DialogContent>
         </Dialog>
       )}
+
+      <Dialog open={rescheduleReminder != null} onOpenChange={(open) => { if (!open) setRescheduleReminder(null) }}>
+        <DialogContent
+          showCloseButton
+          className="max-w-md gap-0 overflow-hidden rounded-xl border border-[color:var(--workspace-row-border)] bg-[var(--workspace-card-bg)] p-0 shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+        >
+          <div className="border-b border-[color:var(--workspace-row-border)] px-5 py-4 pr-14">
+            <DialogHeader>
+              <DialogTitle className="text-[15px] font-normal text-[color:var(--workspace-widget-title)]">
+                Перенести и выбрать время
+              </DialogTitle>
+            </DialogHeader>
+            {rescheduleReminder ? (
+              <p className="mt-2 text-[13px] leading-snug text-[color:var(--workspace-text-muted)]">
+                {rescheduleReminder.title}
+              </p>
+            ) : null}
+          </div>
+          <div className="space-y-3 px-5 py-4">
+            <label className="block space-y-1.5">
+              <span className="text-[12px] font-normal text-[color:var(--workspace-text-dim)]">Дата и время</span>
+              <input
+                type="datetime-local"
+                value={rescheduleDraft}
+                onChange={(e) => setRescheduleDraft(e.target.value)}
+                className="w-full rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2 text-[14px] font-normal text-[color:var(--workspace-text)] outline-none focus:border-[color:color-mix(in_srgb,var(--gold)_45%,transparent)]"
+              />
+            </label>
+            <div className="flex justify-end gap-2 pt-1">
+              <Button type="button" variant="outline" size="sm" onClick={() => setRescheduleReminder(null)}>
+                Отмена
+              </Button>
+              <Button type="button" size="sm" className="bg-[var(--gold)] text-[color:var(--hub-tile-icon-hover-fg)] hover:brightness-105" onClick={applyReschedule}>
+                Сохранить
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <SetPlansModal open={showSetPlans} onOpenChange={setShowSetPlans} />
     </div>
   )
 }

@@ -41,6 +41,7 @@ function normalizeUrl(url: string): string | undefined {
 export type AddNewsInput = {
   title: string
   body: string
+  imageUrl?: string
   linkUrl?: string
   linkLabel?: string
 }
@@ -76,6 +77,7 @@ export function NewsFeedProvider({ children }: { children: ReactNode }) {
 
       const linkUrl = input.linkUrl?.trim() ? normalizeUrl(input.linkUrl) : undefined
       const linkLabel = input.linkLabel?.trim() || (linkUrl ? 'Подробнее' : undefined)
+      const imageUrl = input.imageUrl?.trim() ? normalizeUrl(input.imageUrl) : undefined
 
       const article: NewsArticle = {
         id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
@@ -86,6 +88,7 @@ export function NewsFeedProvider({ children }: { children: ReactNode }) {
         publishedAt: new Date().toISOString().split('T')[0],
         emoji: '📢',
         pinned: false,
+        imageUrl,
         linkUrl,
         linkLabel,
       }

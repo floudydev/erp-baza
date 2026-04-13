@@ -83,8 +83,8 @@ export function DashboardAppRail() {
                   {productTitle}
                 </h1>
                 <p className="flex items-baseline gap-0.5 truncate">
-                  <span className="text-[13px] font-normal text-[color:var(--app-text-muted)]">База</span>
-                  <span className="text-[9px] font-normal text-[color:var(--app-text-muted)]">.sale</span>
+                  <span className="text-[15px] font-normal tracking-wide text-[color:var(--app-text-muted)]">BAZA</span>
+                  <span className="text-[11px] font-normal text-[color:var(--app-text-muted)]">.sale</span>
                 </p>
               </div>
             </div>

@@ -1,0 +1,111 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Users2 } from 'lucide-react'
+import { DeskShell, DeskHeader, DeskTab, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { INITIAL_LEAD_MANAGERS } from '@/data/leads-mock'
+import type { Lead } from '@/types/leads'
+import type { WidgetSlot } from '@/config/widgets-config'
+
+type TeamTab = 'rating' | 'load' | 'conversion'
+
+export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot }) {
+  const [tab, setTab] = useState<TeamTab>('rating')
+
+  const stats = useMemo(() => {
+    return INITIAL_LEAD_MANAGERS.map((m) => {
+      const mLeads = leads.filter((l) => l.managerId === m.id)
+      const active = mLeads.filter((l) => l.status !== 'lost' && l.status !== 'postponed').length
+      const problems = mLeads.filter((l) => l.taskOverdue || !l.hasTask).length
+      const deals = mLeads.filter((l) => l.stageId === 'deal' || l.stageId === 'deposit').length
+      const commission = mLeads.reduce((s, l) => s + (l.commissionUsd ?? 0), 0)
+      const conversion = mLeads.length > 0 ? Math.round((deals / mLeads.length) * 100) : 0
+      return { manager: m, total: mLeads.length, active, problems, deals, commission, conversion }
+    })
+  }, [leads])
+
+  const sorted = useMemo(() => {
+    switch (tab) {
+      case 'rating':     return [...stats].sort((a, b) => b.commission - a.commission)
+      case 'load':       return [...stats].sort((a, b) => b.total - a.total)
+      case 'conversion': return [...stats].sort((a, b) => b.conversion - a.conversion)
+    }
+  }, [stats, tab])
+
+  const maxVal = useMemo(() => {
+    switch (tab) {
+      case 'rating':     return Math.max(1, ...sorted.map((s) => s.commission))
+      case 'load':       return Math.max(1, ...sorted.map((s) => s.total))
+      case 'conversion': return 100
+    }
+  }, [sorted, tab])
+
+  if (slot === 'small') {
+    const top3 = [...stats].sort((a, b) => b.commission - a.commission).slice(0, 3)
+    return (
+      <DeskShell accent="#60a5fa" className="flex flex-col">
+        <DeskHeader
+          icon={<Users2 className="size-4" strokeWidth={2} />}
+          title="Команда"
+          accentColor="#60a5fa"
+          right={<Link to="/dashboard/team/kpi" className={DESK_HEADER_LINK_CLASS}>KPI →</Link>}
+        />
+        <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
+          <ul className="space-y-1">
+            {top3.map((s, i) => (
+              <li key={s.manager.id} className="flex items-center gap-2 rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1.5">
+                <span className="size-4 shrink-0 rounded-full text-center text-[10px] leading-4" style={{ background: i === 0 ? '#fbbf24' : i === 1 ? '#94a3b8' : '#b45309', color: '#fff' }}>{i + 1}</span>
+                <p className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--workspace-text)]">{s.manager.name}</p>
+                <span className="shrink-0 text-[11px] text-[#4ade80]">${(s.commission / 1000).toFixed(0)}k</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </DeskShell>
+    )
+  }
+
+  return (
+    <DeskShell accent="#60a5fa" className="flex flex-col">
+      <DeskHeader
+        icon={<Users2 className="size-5" strokeWidth={2} />}
+        title="Команда"
+        accentColor="#60a5fa"
+        right={<Link to="/dashboard/team/kpi" className={DESK_HEADER_LINK_CLASS}>Полный KPI →</Link>}
+      />
+      <div className="flex shrink-0 gap-1 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5">
+        <DeskTab variant="main" active={tab === 'rating'} onClick={() => setTab('rating')}>Рейтинг</DeskTab>
+        <DeskTab variant="main" active={tab === 'load'} onClick={() => setTab('load')}>Загрузка</DeskTab>
+        <DeskTab variant="main" active={tab === 'conversion'} onClick={() => setTab('conversion')}>Конверсия</DeskTab>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
+        <ul className="space-y-1.5">
+          {sorted.map((s, i) => {
+            const val = tab === 'rating' ? s.commission : tab === 'load' ? s.total : s.conversion
+            const display = tab === 'rating' ? `$${(val / 1000).toFixed(0)}k` : tab === 'conversion' ? `${val}%` : String(val)
+            const pct = Math.round((val / maxVal) * 100)
+            const barColor = i === 0 ? '#fbbf24' : '#60a5fa'
+            return (
+              <li key={s.manager.id} className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="size-5 shrink-0 rounded-full text-center text-[10px] leading-5" style={{ background: i === 0 ? '#fbbf24' : '#1e293b', color: i === 0 ? '#422006' : '#94a3b8', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    {i + 1}
+                  </span>
+                  <p className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--workspace-text)]">{s.manager.name}</p>
+                  <span className="shrink-0 text-[12px] tabular-nums text-[color:var(--workspace-text)]">{display}</span>
+                </div>
+                <MiniBar pct={pct} color={barColor} />
+                {slot === 'big' && (
+                  <div className="mt-1 flex gap-3 text-[10px] text-[color:var(--workspace-text-muted)]">
+                    <span>Активных: {s.active}</span>
+                    <span>Проблемных: {s.problems}</span>
+                    <span>Сделок: {s.deals}</span>
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </DeskShell>
+  )
+}

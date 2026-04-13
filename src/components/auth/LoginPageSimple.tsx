@@ -55,8 +55,9 @@ export function LoginPageSimple() {
       <div className="flex-1 flex flex-col justify-center p-6 sm:p-8 lg:p-12 border-b lg:border-b-0 lg:border-r border-slate-200/80">
         <div className="w-full max-w-md mx-auto lg:mx-0">
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-foreground font-normal text-xl tracking-tight">
-              Baza<span className="font-normal text-muted-foreground">.sale</span>
+            <span className="flex items-baseline gap-0.5 text-foreground font-normal tracking-tight">
+              <span className="text-xl">BAZA</span>
+              <span className="text-sm font-normal text-muted-foreground">.sale</span>
             </span>
           </div>
           <h2 className="text-lg font-normal text-foreground mt-6 mb-1">

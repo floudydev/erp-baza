@@ -8,7 +8,7 @@ const PRIMARY = 'var(--gold)'
 const SURFACE = 'var(--green-deep)'
 const DIALOG_BG = 'var(--rail-bg)'
 
-const DEFAULT_SOURCE = CLIENT_SOURCE_GROUPS[0]?.sources[0] ?? 'Baza.sale'
+const DEFAULT_SOURCE = CLIENT_SOURCE_GROUPS[0]?.sources[0] ?? 'BAZA.sale'
 
 function displayNameForCompany(org: string): string {
   const t = org.trim()

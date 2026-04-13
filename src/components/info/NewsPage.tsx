@@ -192,6 +192,11 @@ function ArticleCard({ article, expanded, onToggle, pinned }: {
           </div>
           {expanded && (
             <div style={{ marginTop: 12, fontSize: 13, color: C.whiteMid, lineHeight: 1.7, borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 12 }}>
+              {article.imageUrl ? (
+                <div style={{ marginBottom: 14, borderRadius: 8, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <img src={article.imageUrl} alt="" style={{ display: 'block', width: '100%', maxHeight: 280, objectFit: 'cover' }} loading="lazy" />
+                </div>
+              ) : null}
               <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{article.body}</p>
               {article.linkUrl && (
                 <a
