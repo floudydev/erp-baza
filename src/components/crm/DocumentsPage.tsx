@@ -44,6 +44,7 @@ interface DocRow {
   fileFormat: FileFormat
   fileSize: string
   pageCount: number
+  attachedFileName?: string
   versions: DocVersion[]
   comments: DocComment[]
 }
@@ -193,6 +194,19 @@ function MockDocPreview({ doc }: { doc: DocRow }) {
   )
 }
 
+function formatFileSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 КБ'
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`
+  return `${Math.max(1, Math.round(bytes / 1024))} КБ`
+}
+
+function detectFileFormat(fileName: string): FileFormat {
+  const ext = fileName.toLowerCase().split('.').pop()
+  if (ext === 'docx') return 'docx'
+  if (ext === 'xlsx') return 'xlsx'
+  return 'pdf'
+}
+
 export default function DocumentsPage() {
   const { state: leadsState } = useLeads()
   const [docs, setDocs] = useState<DocRow[]>(DOCS_SEED)
@@ -213,6 +227,8 @@ export default function DocumentsPage() {
   const [newDocRoute, setNewDocRoute] = useState('Менеджер → Юрист')
   const [newDocLeadId, setNewDocLeadId] = useState<string>('none')
   const [newDocFormat, setNewDocFormat] = useState<FileFormat>('pdf')
+  const [newDocFileName, setNewDocFileName] = useState<string>('')
+  const [newDocFileSize, setNewDocFileSize] = useState<string>('0 КБ')
 
   const leadOptions = useMemo(
     () => [...leadsState.leadPool].slice(0, 120),
@@ -294,8 +310,9 @@ export default function DocumentsPage() {
       updated: nowIso,
       daysInReview: 0,
       fileFormat: newDocFormat,
-      fileSize: '0 КБ',
+      fileSize: newDocFileSize,
       pageCount: 1,
+      attachedFileName: newDocFileName || undefined,
       versions: [{ version: 1, date: nowIso, author: newDocAssignee, note: 'Создание документа' }],
       comments: [],
     }
@@ -303,6 +320,9 @@ export default function DocumentsPage() {
     setNewDocName('')
     setNewDocDealRef('')
     setNewDocLeadId('none')
+    setNewDocFileName('')
+    setNewDocFileSize('0 КБ')
+    setNewDocFormat('pdf')
     setCreateOpen(false)
   }
 
@@ -340,6 +360,24 @@ export default function DocumentsPage() {
                 <select value={newDocFormat} onChange={(e) => setNewDocFormat(e.target.value as FileFormat)} className={FORM_SELECT_CLASS}>
                   <option value="pdf">PDF</option><option value="docx">Word (DOCX)</option><option value="xlsx">Excel (XLSX)</option>
                 </select>
+                <label className="flex items-center gap-2 rounded-md border border-[var(--workspace-row-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-2 py-2 text-sm text-[color:var(--workspace-text)]">
+                  <input
+                    type="file"
+                    accept=".pdf,.docx,.xlsx"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0]
+                      if (!file) return
+                      setNewDocFileName(file.name)
+                      setNewDocFileSize(formatFileSize(file.size))
+                      setNewDocFormat(detectFileFormat(file.name))
+                    }}
+                  />
+                  <FileDown className="size-4 text-[color:var(--gold)]" />
+                  <span className="truncate">
+                    {newDocFileName ? `Файл: ${newDocFileName}` : 'Прикрепить файл (PDF/DOCX/XLSX)'}
+                  </span>
+                </label>
                 <input value={newDocDealRef} onChange={(e) => setNewDocDealRef(e.target.value)} placeholder="Сделка (например: deal-34)" className={FORM_INPUT_CLASS} />
                 <select value={newDocLeadId} onChange={(e) => setNewDocLeadId(e.target.value)} className={FORM_SELECT_CLASS}>
                   <option value="none">Связка лида: не выбрано</option>
@@ -435,7 +473,9 @@ export default function DocumentsPage() {
                         <td className="px-2 py-2">{FORMAT_ICON[doc.fileFormat]}</td>
                         <td className="px-2 py-2">
                           <p className="font-medium text-[color:var(--workspace-text)]">{doc.name}</p>
-                          <p className="text-[10px] text-[color:var(--app-text-muted)]">{doc.template} · {doc.fileSize}</p>
+                          <p className="text-[10px] text-[color:var(--app-text-muted)]">
+                            {doc.template} · {doc.fileSize}{doc.attachedFileName ? ` · ${doc.attachedFileName}` : ''}
+                          </p>
                         </td>
                         <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{TYPE_LABEL[doc.type]}</td>
                         <td className="px-2 py-2">
@@ -536,6 +576,7 @@ export default function DocumentsPage() {
                     ['Ответственный', selectedDoc.assignee],
                     ['Маршрут', selectedDoc.approvalRoute],
                     ['Лид', selectedDoc.leadLabel ?? '—'],
+                    ['Файл', selectedDoc.attachedFileName ?? 'Не прикреплён'],
                     ['Обновлён', selectedDoc.updated],
                   ].map(([label, value]) => (
                     <div key={label} className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">

@@ -10,13 +10,13 @@ export default function NewBuildingsBookingsRegistrationsPage() {
         {
           icon: <CalendarCheck size={20} color="#c9a84c" />,
           title: 'Бронирование',
-          description: '',
+          description: 'Бронь по шахматке ЖК, сроки и статусы',
           route: '/dashboard/bookings',
         },
         {
           icon: <FileCheck2 size={20} color="#c9a84c" />,
-          title: 'Регистрация',
-          description: '',
+          title: 'Регистрация клиента у застройщика',
+          description: 'Форма заявки и реестр регистраций',
           route: '/dashboard/new-buildings/registration',
         },
       ]}

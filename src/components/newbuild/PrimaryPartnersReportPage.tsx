@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AlertTriangle, BarChart3, Filter, HandCoins, ReceiptText, TrendingUp } from 'lucide-react'
 import { DashboardShell } from '@/components/layout/DashboardShell'
+import { countSessionRegistrations } from '@/lib/newbuild-registrations-storage'
 
 type PartnerRow = {
   partner: string
@@ -37,6 +39,8 @@ const WEEKLY: Array<{ week: string; reg: number; book: number; deals: number }> 
 ]
 
 export default function PrimaryPartnersReportPage() {
+  const sessionRegs = countSessionRegistrations()
+
   const [region, setRegion] = useState<string>('all')
   const [partner, setPartner] = useState<string>('all')
   const [period, setPeriod] = useState<'4w' | '12w' | 'all'>('12w')
@@ -94,6 +98,27 @@ export default function PrimaryPartnersReportPage() {
               Воронка регистрация → бронь → сделка по партнёрам и проектам, динамика недель.
             </p>
           </div>
+
+          <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3 text-sm text-[color:var(--workspace-text-muted)]">
+            <p className="text-[color:var(--workspace-text)]">
+              Регистрация клиента у застройщика ведётся в отдельном экране: там форма заявки и реестр со статусами.
+              {sessionRegs > 0 ? (
+                <>
+                  {' '}
+                  В этой сессии вы уже создали{' '}
+                  <span className="font-medium text-[color:var(--gold)]">{sessionRegs}</span> заявок — они учитываются в вашем рабочем потоке (демо без бэкенда).
+                </>
+              ) : (
+                <> Создайте первую заявку — она появится в реестре со статусом «Новая».</>
+              )}
+            </p>
+            <Link
+              to="/dashboard/new-buildings/registration"
+              className="mt-2 inline-flex text-sm font-normal text-[color:var(--gold)] underline-offset-2 hover:underline"
+            >
+              Перейти к регистрации клиента
+            </Link>
+          </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">

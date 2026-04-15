@@ -59,7 +59,7 @@ export function LoginPage() {
             Войти по роли (демо)
           </h2>
           <p className="text-sm text-muted-foreground mb-6">
-            В этой версии доступно только агентство. Выберите роль и откроется нужный кабинет
+            В этой версии доступно только агентство. Роли соответствуют финальному ТЗ.
           </p>
 
           <div className="mb-6 flex items-center gap-3 rounded-2xl border border-[#0d3d2f]/15 bg-[#0d3d2f]/05 px-4 py-4">
@@ -111,14 +111,14 @@ export function LoginPage() {
           <Form onSubmit={form.handleSubmit}>
             <Field
               label="Логин"
-              description="owner / director / rop / marketer / manager"
+              description="owner / director / rop / manager / marketer / procurement / administrator / trainee / lawyer / finance"
               error={form.getFieldError('login')}
               className="mb-4"
             >
               <Input
                 {...form.register('login')}
                 autoComplete="username"
-                placeholder="owner / director / rop / marketer / manager"
+                placeholder="owner / director / rop / manager / marketer / procurement / administrator / trainee / lawyer / finance"
                 disabled={form.formState.isSubmitting}
               />
             </Field>
@@ -158,7 +158,9 @@ export function LoginPage() {
           <div className="mt-4 pt-4 border-t border-slate-200">
             <p className="text-xs text-muted-foreground mb-2">Быстрый вход:</p>
             <div className="flex flex-wrap gap-2">
-              {MOCK_USERS.filter((u) => u.accountType === 'agency').map((u) => (
+              {MOCK_USERS
+                .filter((u) => u.accountType === 'agency' && USER_ROLES.includes(u.role))
+                .map((u) => (
                 <button
                   key={u.id}
                   onClick={() => quickLogin(u.login)}

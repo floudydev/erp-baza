@@ -82,14 +82,6 @@ function getDeckVisualState(stageId: string, leads: Lead[]): "neutral" | "critic
   return leads.some((lead) => getLeadProblemState(lead) === "neutral") ? "neutral" : "critical"
 }
 
-function stageTopArcPosition(index: number, total: number): { x: number; y: number } {
-  const ratio = total <= 1 ? 0 : index / (total - 1)
-  const x = 5 + ratio * 90
-  const arc = Math.sin(ratio * Math.PI)
-  const y = 14 - arc * 14
-  return { x, y }
-}
-
 function formatUsd(amount?: number | null): string {
   if (!amount || amount <= 0) return "—"
   return `$${amount.toLocaleString("en-US", { maximumFractionDigits: 0 })}`
@@ -645,50 +637,49 @@ export function LeadsCardTableView({
       )}
 
       {viewMode === "poker" && (
-      <div className="relative z-10 min-h-0 flex-1 overflow-auto">
-        <div
-          className="relative mx-auto h-full min-h-[780px] min-w-[1460px]"
-          style={{ fontFamily: "Montserrat, sans-serif" }}
-        >
-          <div className="absolute left-8 right-8 top-0 h-[405px]">
-            {IN_PROGRESS_STAGES.map((stage, index) => {
-              const leads = leadsByStage[stage.id] ?? []
-              const baseCursor = cursorByStageId[stage.id] ?? 0
-              const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
-              const pos = stageTopArcPosition(index, IN_PROGRESS_STAGES.length)
-              return (
-                <div
-                  key={stage.id}
-                  className="absolute w-[104px]"
-                  style={{ left: `${pos.x}%`, top: `${pos.y}%`, transform: "translate(-50%, 0)" }}
-                >
-                  <StageDeckPile
-                    stageId={stage.id}
-                    stageLabel={stage.name}
-                    stageName={undefined}
-                    leads={leads}
-                    cursor={safeCursor}
-                    onStep={stepStage}
-                    onSelect={setSelectedLeadId}
-                    activeLeadId={activeLead?.id ?? null}
-                    showControls={leads.length > 1}
-                    dealOrderByLeadId={dealOrderByLeadId}
-                    dealSession={dealSession}
-                    enableDnD={enableDnD}
-                    onMoveLead={enableDnD ? handleMoveLead : undefined}
-                  />
-                </div>
-              )
-            })}
-          </div>
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden" style={{ fontFamily: "Montserrat, sans-serif" }}>
 
-          <div className="absolute bottom-10 left-10 flex items-end gap-5">
+        {/* TOP ROW: in_progress stages — evenly across full width */}
+        <div className="flex shrink-0 items-start justify-evenly px-2 pt-2">
+          {IN_PROGRESS_STAGES.map((stage) => {
+            const leads = leadsByStage[stage.id] ?? []
+            const baseCursor = cursorByStageId[stage.id] ?? 0
+            const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
+            return (
+              <div key={stage.id} className="flex-1" style={{ maxWidth: 104 }}>
+                <StageDeckPile
+                  stageId={stage.id}
+                  stageLabel={stage.name}
+                  leads={leads}
+                  cursor={safeCursor}
+                  onStep={stepStage}
+                  onSelect={setSelectedLeadId}
+                  activeLeadId={activeLead?.id ?? null}
+                  showControls={leads.length > 1}
+                  dealOrderByLeadId={dealOrderByLeadId}
+                  dealSession={dealSession}
+                  enableDnD={enableDnD}
+                  onMoveLead={enableDnD ? handleMoveLead : undefined}
+                  micro
+                />
+              </div>
+            )
+          })}
+        </div>
+
+        {/* BOTTOM: 3-column grid — нижние карты по центру доступной высоты, история растёт */}
+        <div
+          className="min-h-0 flex-1 pb-2 px-3"
+          style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto minmax(0,1fr)", alignItems: "center", columnGap: "clamp(14px,2.4vw,28px)" }}
+        >
+          {/* Left: rejection — прижать к центру (justify-end) */}
+          <div className="flex min-w-0 items-end justify-end gap-2">
             {REJECTION_STAGES.map((stage) => {
               const leads = leadsByStage[stage.id] ?? []
               const baseCursor = cursorByStageId[stage.id] ?? 0
               const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
               return (
-                <div key={stage.id} className="w-[104px]">
+                <div key={stage.id} style={{ width: 90 }}>
                   <StageDeckPile
                     stageId={stage.id}
                     stageLabel={stage.name}
@@ -699,6 +690,7 @@ export function LeadsCardTableView({
                     activeLeadId={activeLead?.id ?? null}
                     showControls={leads.length > 1}
                     compact
+                    micro
                     dealOrderByLeadId={dealOrderByLeadId}
                     dealSession={dealSession}
                     enableDnD={enableDnD}
@@ -709,84 +701,74 @@ export function LeadsCardTableView({
             })}
           </div>
 
-          <div className="absolute bottom-10 right-10 flex items-end gap-5">
-            {SUCCESS_STAGES.map((stage) => {
-              const leads = leadsByStage[stage.id] ?? []
-              const baseCursor = cursorByStageId[stage.id] ?? 0
-              const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
-              return (
-                <div key={stage.id} className="w-[104px]">
-                  <StageDeckPile
-                    stageId={stage.id}
-                    stageLabel={stage.name}
-                    leads={leads}
-                    cursor={safeCursor}
-                    onStep={stepStage}
-                    onSelect={setSelectedLeadId}
-                    activeLeadId={activeLead?.id ?? null}
-                    showControls={leads.length > 1}
-                    compact
-                    dealOrderByLeadId={dealOrderByLeadId}
-                    dealSession={dealSession}
-                    enableDnD={enableDnD}
-                    onMoveLead={enableDnD ? handleMoveLead : undefined}
-                  />
-                </div>
-              )
-            })}
-          </div>
-
-          {/* ── CENTER PANEL — inline history, between card rows ── */}
-          <div
-            className="absolute z-20 flex flex-col"
-            style={{ top: 285, bottom: 195, left: "calc(50% - 250px)" }}
-          >
-            <div
-              className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-slate-900 shadow-2xl"
-              style={{ width: 560 }}
-            >
-              {/* header */}
-              <div className="shrink-0 flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-1.5">
-                <div className="flex flex-col min-w-0">
-                  <p className="text-[11px] font-normal tracking-tight text-slate-900 truncate leading-tight">
+          {/* Center: history + dealer */}
+          <div className="flex min-h-0 shrink-0 flex-col items-stretch justify-end" style={{ gap: 4, width: 420 }}>
+            <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-slate-900 shadow-2xl" style={{ maxHeight: 400 }}>
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-1">
+                <div className="flex min-w-0 flex-col">
+                  <p className="truncate text-[11px] font-normal leading-tight tracking-tight text-slate-900">
                     {activeLead ? (activeLead.name ?? activeLead.id) : "Карточка лида"}
                   </p>
                   {activeLead && (
-                    <p className="text-[9px] text-slate-500 truncate leading-tight">
+                    <p className="truncate text-[9px] leading-tight text-slate-500">
                       {LEAD_STAGES.find((s) => s.id === activeLead.stageId)?.name ?? activeLead.stageId}
                     </p>
                   )}
                 </div>
                 <button
                   onClick={() => { setHistoryInitialMode("comment"); setHistoryOpen(true) }}
-                  className="flex size-6 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-700"
+                  className="flex size-5 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-700"
                   title="Развернуть карточку"
                 >
                   <Maximize2 className="size-3" />
                 </button>
               </div>
-              {/* timeline body */}
-              <div className="flex-1 min-h-0 overflow-hidden">
+              <div className="min-h-0 flex-1 overflow-y-auto">
                 {activeLead
                   ? <LeadHistoryTimeline leadId={activeLead.id} initialInputType="comment" />
                   : (
                     <div className="flex h-full items-center justify-center">
                       <p className="text-[11px] text-slate-400">Кликните на карту лида</p>
                     </div>
-                  )
-                }
+                  )}
+              </div>
+            </div>
+            <div className="v2-dealer-block mx-auto flex h-[40px] shrink-0 items-center gap-2 px-3 py-1">
+              <span className="v2-dealer-avatar" style={{ width: 24, height: 24, fontSize: 9 }}>{managerInitials(dealerName || "MN")}</span>
+              <div className="min-w-0">
+                <p className="text-[8px] font-normal uppercase tracking-wide text-[rgba(247,229,189,0.82)]">Менеджер</p>
+                <p className="truncate text-[13px] font-normal leading-tight text-[#ffefca]">{dealerName}</p>
               </div>
             </div>
           </div>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
-            <div className="v2-dealer-block flex h-[66px] min-w-[208px] items-center gap-2 px-3 py-2">
-              <span className="v2-dealer-avatar">{managerInitials(dealerName || "MN")}</span>
-              <div className="min-w-0">
-                <p className="text-[10px] font-normal uppercase tracking-wide text-[rgba(247,229,189,0.82)]">Менеджер</p>
-                <p className="truncate text-[16px] font-normal leading-tight text-[#ffefca]">{dealerName}</p>
-              </div>
-            </div>
+          {/* Right: success — прижать к центру (justify-start) */}
+          <div className="flex min-w-0 items-end justify-start gap-2">
+            {SUCCESS_STAGES.map((stage) => {
+              const leads = leadsByStage[stage.id] ?? []
+              const baseCursor = cursorByStageId[stage.id] ?? 0
+              const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
+              return (
+                <div key={stage.id} style={{ width: 90 }}>
+                  <StageDeckPile
+                    stageId={stage.id}
+                    stageLabel={stage.name}
+                    leads={leads}
+                    cursor={safeCursor}
+                    onStep={stepStage}
+                    onSelect={setSelectedLeadId}
+                    activeLeadId={activeLead?.id ?? null}
+                    showControls={leads.length > 1}
+                    compact
+                    micro
+                    dealOrderByLeadId={dealOrderByLeadId}
+                    dealSession={dealSession}
+                    enableDnD={enableDnD}
+                    onMoveLead={enableDnD ? handleMoveLead : undefined}
+                  />
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -928,6 +910,7 @@ function StageDeckPile({
   activeLeadId,
   showControls,
   compact = false,
+  micro = false,
   dealOrderByLeadId = {},
   dealSession = 0,
   enableDnD = false,
@@ -945,22 +928,24 @@ function StageDeckPile({
   dealOrderByLeadId?: Record<string, number>
   dealSession?: number
   compact?: boolean
+  micro?: boolean
   enableDnD?: boolean
   onMoveLead?: (leadId: string, newStageId: string) => void
 }) {
   const cards = visibleLeadCards(leads, cursor)
   const hiddenCount = Math.max(0, leads.length - cards.length)
-  const hiddenLayers = Math.min(compact ? 7 : 10, hiddenCount)
+  const hiddenLayers = Math.min(compact ? 5 : micro ? 6 : 10, hiddenCount)
   const deckTone = getDeckVisualState(stageId, leads)
 
   const totalLeads = leads.length
   const criticalLeads = leads.filter((lead) => getLeadProblemState(lead) === "critical").length
   const columnCommission = leads.reduce((sum, lead) => sum + (lead.commissionUsd ?? 0), 0)
 
-  const cardWidth = compact ? 76 : 95
-  const cardHeight = compact ? 114 : 142
-  const cardStep = compact ? 22 : 27
-  const pileHeight = hiddenLayers * (compact ? 2 : 3) + 4 + cardHeight + (compact ? 6 : 8)
+  const cardWidth = micro ? (compact ? 88 : 100) : compact ? 76 : 95
+  const cardHeight = micro ? (compact ? 120 : 136) : compact ? 114 : 142
+  const cardStep = micro ? (compact ? 22 : 24) : compact ? 22 : 27
+  const layerGap = micro ? 1.5 : compact ? 2 : 3
+  const pileHeight = hiddenLayers * layerGap + 4 + cardHeight + (compact ? 6 : 8)
 
   const columnId = LEAD_STAGE_COLUMN[stageId] ?? "in_progress"
   const [showLocalStats, setShowLocalStats] = useState(false)
@@ -973,7 +958,7 @@ function StageDeckPile({
   return (
     <>
       <div>
-        {!compact && (
+        {!compact && !micro && (
           <div className="mb-1 flex justify-center">
             <button
               onClick={() => setShowLocalStats((v) => !v)}
@@ -984,42 +969,44 @@ function StageDeckPile({
             </button>
           </div>
         )}
-        <div className="relative z-20 mb-3 flex h-6 items-center justify-center gap-1.5">
+        <div className={cn("relative z-20 flex items-center justify-center gap-1", micro ? "mb-1.5 h-5" : "mb-3 h-6")}>
           {showControls ? (
             <>
               <button
                 type="button"
                 onClick={() => onStep(stageId, leads, -1)}
-                className="v2-stage-nav-btn h-5 min-w-[32px] px-1 text-[11px]"
+                className={cn("v2-stage-nav-btn px-1", micro ? "h-4 min-w-[26px] text-[10px]" : "h-5 min-w-[32px] text-[11px]")}
               >
                 &#8249;&#8249;
               </button>
               <button
                 type="button"
                 onClick={() => onStep(stageId, leads, 1)}
-                className="v2-stage-nav-btn h-5 min-w-[32px] px-1 text-[11px]"
+                className={cn("v2-stage-nav-btn px-1", micro ? "h-4 min-w-[26px] text-[10px]" : "h-5 min-w-[32px] text-[11px]")}
               >
                 &#8250;&#8250;
               </button>
             </>
           ) : (
             <>
-              <span className="h-5 min-w-[32px] opacity-0">&#8249;&#8249;</span>
-              <span className="h-5 min-w-[32px] opacity-0">&#8250;&#8250;</span>
+              <span className={cn("opacity-0", micro ? "h-4 min-w-[26px]" : "h-5 min-w-[32px]")}>&#8249;&#8249;</span>
+              <span className={cn("opacity-0", micro ? "h-4 min-w-[26px]" : "h-5 min-w-[32px]")}>&#8250;&#8250;</span>
             </>
           )}
         </div>
-        <div className={cn("mb-2 flex items-center justify-center", compact ? "h-8" : "h-5")}>
+        <div className={cn("flex items-center justify-center", micro ? "mb-1 h-8" : compact ? "mb-2 h-8" : "mb-2 h-5")}>
           <p
             className={cn(
               "text-center font-normal text-[#f2dfb6]",
-              compact
-                ? hasCompactStageLabel
-                  ? "line-clamp-2 text-[10px] leading-tight tracking-[0.01em]"
-                  : "line-clamp-2 text-[11px] tracking-wide"
-                : hasCompactStageLabel
-                  ? "text-[10px] uppercase leading-tight tracking-[0.04em]"
-                  : "text-[11px] uppercase tracking-wide"
+              micro
+                ? "text-[9px] uppercase leading-tight tracking-[0.015em] break-words"
+                : compact
+                  ? hasCompactStageLabel
+                    ? "line-clamp-2 text-[10px] leading-tight tracking-[0.01em]"
+                    : "line-clamp-2 text-[11px] tracking-wide"
+                  : hasCompactStageLabel
+                    ? "text-[10px] uppercase leading-tight tracking-[0.04em]"
+                    : "text-[11px] uppercase tracking-wide"
             )}
           >
             {stageLabel}
@@ -1053,7 +1040,8 @@ function StageDeckPile({
           </div>
         )}
       </div>
-      <div className="mb-4" />
+      {!micro && <div className="mb-4" />}
+      {micro && <div className="mb-1" />}
 
       <div
         ref={enableDnD ? setDroppableRef : undefined}
@@ -1067,14 +1055,14 @@ function StageDeckPile({
               aria-hidden
               className={cn(
                 "absolute shadow-[0_3px_8px_rgba(0,0,0,0.25)]",
-                compact ? "rounded-[11px]" : "rounded-[14px]",
+                micro ? "rounded-[10px]" : compact ? "rounded-[11px]" : "rounded-[14px]",
                 "v2-card-back",
                 deckTone === "critical" && "border-rose-300/90"
               )}
               style={{
                 width: cardWidth,
                 height: cardHeight,
-                top: layerIndex * (compact ? 2 : 3),
+                top: layerIndex * layerGap,
                 left: 0,
                 zIndex: layerIndex + 1,
               }}
@@ -1101,6 +1089,7 @@ function StageDeckPile({
               activeLeadId={activeLeadId}
               columnId={columnId}
               hiddenLayers={hiddenLayers}
+              layerGap={layerGap}
               cardStep={cardStep}
               cardIndex={cardIndex}
               delayMs={delayMs}
@@ -1114,7 +1103,7 @@ function StageDeckPile({
           <span
             className={cn(
               "v2-card-empty absolute opacity-60",
-              compact ? "rounded-[11px]" : "rounded-[14px]"
+              micro ? "rounded-[10px]" : compact ? "rounded-[11px]" : "rounded-[14px]"
             )}
             style={{ width: cardWidth, height: cardHeight, top: 0, left: 0 }}
           />
@@ -1141,6 +1130,7 @@ function StageDeckCard({
   activeLeadId,
   columnId,
   hiddenLayers,
+  layerGap,
   cardStep,
   cardIndex,
   delayMs,
@@ -1157,6 +1147,7 @@ function StageDeckCard({
   activeLeadId: string | null
   columnId: string
   hiddenLayers: number
+  layerGap: number
   cardStep: number
   cardIndex: number
   delayMs: number
@@ -1167,7 +1158,7 @@ function StageDeckCard({
     draggable ? { id: lead.id, data: { lead, fromStageId: stageId } } : { id: `noop-${lead.id}-${stageId}` }
   )
 
-  const topOffset = hiddenLayers * (compact ? 2 : 3) + 4 + cardIndex * cardStep
+  const topOffset = hiddenLayers * layerGap + 4 + cardIndex * cardStep
 
   const cardEl = (
     <button
@@ -1176,8 +1167,8 @@ function StageDeckCard({
       type="button"
       onClick={() => onSelect(lead.id)}
       className={cn(
-        "absolute overflow-hidden px-1.5 py-1.5 text-center shadow-[0_4px_10px_rgba(0,0,0,0.26)] v2-card-face",
-        compact ? "rounded-[11px]" : "rounded-[14px]",
+        "absolute overflow-hidden text-center shadow-[0_4px_10px_rgba(0,0,0,0.26)] v2-card-face",
+        cardWidth <= 88 ? "rounded-[10px] px-1 py-1" : compact ? "rounded-[11px] px-1.5 py-1.5" : "rounded-[14px] px-1.5 py-1.5",
         isCritical && "is-critical",
         activeLeadId === lead.id && "ring-2 ring-[rgba(243,209,139,0.6)]",
         draggable && "cursor-grab active:cursor-grabbing",
@@ -1199,7 +1190,7 @@ function StageDeckCard({
       {isCritical && (
         <span
           aria-hidden
-          className={cn("pointer-events-none absolute inset-0", compact ? "rounded-[11px]" : "rounded-[14px]")}
+          className={cn("pointer-events-none absolute inset-0", cardWidth <= 88 ? "rounded-[10px]" : compact ? "rounded-[11px]" : "rounded-[14px]")}
           style={{
             background:
               "repeating-linear-gradient(145deg,rgba(251,113,133,0.09) 0px,rgba(251,113,133,0.09) 3px,transparent 3px,transparent 16px)",
@@ -1208,21 +1199,21 @@ function StageDeckCard({
         />
       )}
       {!isFrontCard && (
-        <span className="relative z-10 absolute left-1 right-1 top-1 rounded-[4px] border border-[rgba(217,201,171,0.5)] bg-[#f8f4ec]/95 px-1 py-0.5 text-[10px] font-medium leading-none text-black">
+        <span className={cn("relative z-10 absolute left-1 right-1 top-1 rounded-[4px] border border-[rgba(217,201,171,0.5)] bg-[#f8f4ec]/95 px-1 py-0.5 font-medium leading-none text-black", cardWidth <= 88 ? "text-[9px]" : "text-[10px]")}>
           <span className="block truncate">{lead.name ?? lead.id}</span>
         </span>
       )}
       <p
         className={cn(
           "relative z-10 font-medium leading-tight text-black",
-          compact ? "mt-2 text-[11px]" : "mt-4 text-[13px]",
+          cardWidth <= 88 ? "mt-1.5 text-[10px]" : compact ? "mt-2 text-[11px]" : "mt-4 text-[13px]",
           isFrontCard ? "line-clamp-3 whitespace-normal break-words" : "line-clamp-2"
         )}
       >
         {lead.name ?? lead.id}
       </p>
       {columnId === "in_progress" && lead.commissionUsd != null && (
-        <p className={cn("relative z-10 font-medium text-black", compact ? "mt-0.5 text-[9px]" : "mt-1 text-[10px]")}>
+        <p className={cn("relative z-10 font-medium text-black", cardWidth <= 88 ? "mt-0 text-[8px]" : compact ? "mt-0.5 text-[9px]" : "mt-1 text-[10px]")}>
           {formatUsd(lead.commissionUsd)}
         </p>
       )}

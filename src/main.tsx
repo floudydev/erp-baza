@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter, Routes, Route, Navigate, Outlet, useParams } from 'react-router-dom'
 import { DashboardProvider } from '@/context/DashboardContext'
 import { LeadsProvider } from '@/context/LeadsContext'
+import { PlansProvider } from '@/context/PlansContext'
 import { AuthProvider, useAuth } from '@/context/AuthContext'
 import { NewsFeedProvider } from '@/context/NewsFeedContext'
 import { ThemeProvider } from '@/context/ThemeContext'
@@ -44,6 +45,8 @@ import { PartnerCardPage } from '@/components/partners/PartnerCardPage'
 import { TeamOrgPage } from '@/components/team/TeamOrgPage'
 import { TeamAccessPage } from '@/components/team/TeamAccessPage'
 import BranchesPage from '@/components/team/BranchesPage'
+import MasterRolesStubPage from '@/components/team/MasterRolesStubPage'
+import { TeamPlansPage } from '@/components/team/TeamPlansPage'
 import { NotificationsSettingsPage } from '@/components/settings/NotificationsSettingsPage'
 import { ThemeSettingsPage } from '@/components/settings/ThemeSettingsPage'
 import { TariffPage } from '@/components/settings/TariffPage'
@@ -175,6 +178,7 @@ createRoot(document.getElementById('root')!).render(
               <ThemeProvider>
                 <DashboardProvider>
                   <LeadsProvider>
+                  <PlansProvider>
                     <Routes>
                       {/* Публичные маршруты */}
                       <Route element={<Outlet />}>
@@ -328,6 +332,8 @@ createRoot(document.getElementById('root')!).render(
                           <Route path="team" element={<TeamPage />} />
                           <Route path="team/org" element={<TeamOrgPage />} />
                           <Route path="team/branches" element={<BranchesPage />} />
+                          <Route path="team/master-roles" element={<MasterRolesStubPage />} />
+                          <Route path="team/plans" element={<TeamPlansPage />} />
                           <Route path="team/kpi" element={<TeamReportPage />} />
                           <Route path="team/access" element={<TeamAccessPage />} />
                           <Route path="reports/registry" element={<ReportsRegistryPage />} />
@@ -417,6 +423,7 @@ createRoot(document.getElementById('root')!).render(
 
                       <Route path="*" element={<Navigate to="/" replace />} />
                     </Routes>
+                  </PlansProvider>
                   </LeadsProvider>
                 </DashboardProvider>
               </ThemeProvider>

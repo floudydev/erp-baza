@@ -5,7 +5,7 @@
 import { cn } from '@/lib/utils'
 
 export const DESK_HEADER_LINK_CLASS =
-  'text-[13px] font-normal uppercase tracking-wide text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] sm:text-[14px]'
+  'text-[11px] font-normal uppercase tracking-widest text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] transition-colors'
 
 export const FEED_ITEM_CLASS =
   'flex items-start gap-2.5 overflow-hidden rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 sm:px-3.5 sm:py-3'
@@ -29,14 +29,19 @@ export function DeskShell({
   return (
     <div
       className={cn(
-        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg',
-        'bg-[var(--workspace-card-bg)] backdrop-blur-xl',
+        'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl',
+        'backdrop-blur-xl',
         'shadow-[inset_0_0_0_1px_var(--workspace-card-ring)]',
-        'transition-[background,box-shadow] duration-200',
-        'hover:bg-[var(--workspace-card-hover)] hover:shadow-[inset_0_0_0_1px_var(--workspace-card-ring-hover)]',
+        'transition-shadow duration-200',
+        'hover:shadow-[inset_0_0_0_1px_var(--workspace-card-ring-hover)]',
         className,
       )}
-      style={accent ? { borderTop: `2px solid ${accent}` } : undefined}
+      style={{
+        background: accent
+          ? `radial-gradient(ellipse 130% 80% at -5% -10%, ${accent}12 0%, transparent 55%), var(--workspace-card-bg)`
+          : 'var(--workspace-card-bg)',
+        ...(accent ? { borderTop: `2px solid ${accent}` } : {}),
+      }}
     >
       {children}
     </div>
@@ -63,17 +68,17 @@ export function DeskHeader({
     <div
       className={cn(
         'flex shrink-0 items-center justify-between gap-2 border-b border-[color:var(--workspace-row-border)]',
-        spacious ? 'px-3 py-2.5 sm:px-4 sm:py-3' : 'px-3 py-1.5',
+        spacious ? 'px-3 py-2.5 sm:px-4 sm:py-3' : 'px-3 py-2',
       )}
     >
-      <div className={cn('flex min-w-0 items-center', spacious ? 'gap-2.5' : 'gap-1.5')}>
+      <div className={cn('flex min-w-0 items-center', spacious ? 'gap-2.5' : 'gap-2')}>
         <div
           className={cn(
             'flex shrink-0 items-center justify-center rounded-lg',
             spacious ? 'size-8 sm:size-9' : 'size-6 rounded-md',
           )}
           style={{
-            background: accentColor ? `${accentColor}18` : 'var(--workspace-widget-icon-bg)',
+            background: accentColor ? `${accentColor}20` : 'var(--workspace-widget-icon-bg)',
             color: accentColor ?? 'var(--workspace-widget-icon-fg)',
           }}
         >
@@ -136,9 +141,12 @@ export function DeskTab({
 
 export function MiniBar({ pct, color }: { pct: number; color: string }) {
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[rgba(255,255,255,0.06)]">
+    <div
+      className="h-1.5 w-full overflow-hidden rounded-full"
+      style={{ background: `${color}22` }}
+    >
       <div
-        className="h-full rounded-full transition-all"
+        className="h-full rounded-full transition-all duration-500"
         style={{ width: `${Math.min(100, Math.max(0, pct))}%`, background: color }}
       />
     </div>
@@ -160,7 +168,7 @@ export function DeskRow({ children, className }: { children: React.ReactNode; cl
 
 export function DeskEmptyState({ text }: { text: string }) {
   return (
-    <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-[color:var(--workspace-row-border)] px-3 py-6 text-center text-[13px] text-[color:var(--workspace-text-muted)]">
+    <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-[color:var(--workspace-row-border)] px-3 py-6 text-center text-[13px] text-[color:var(--workspace-text-muted)] opacity-50">
       {text}
     </div>
   )
@@ -180,17 +188,95 @@ export function DeskKpi({
   color?: string
 }) {
   return (
-    <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
-      <p className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{label}</p>
-      <p className="mt-0.5 text-[17px] font-normal leading-none text-[color:var(--workspace-text)]">
+    <div
+      className="rounded-lg px-2.5 py-2"
+      style={{
+        background: color ? `${color}0f` : 'var(--workspace-row-bg)',
+        border: `1px solid ${color ? `${color}28` : 'var(--workspace-row-border)'}`,
+      }}
+    >
+      <p className="text-[10px] font-normal uppercase tracking-wider text-[color:var(--workspace-text-dim)]">{label}</p>
+      <p
+        className="mt-0.5 text-[18px] font-normal leading-none"
+        style={{ color: color ?? 'var(--workspace-text)' }}
+      >
         {value}
-        {sub && <span className="ml-1 text-[9px] text-[color:var(--workspace-text-muted)]">{sub}</span>}
+        {sub && (
+          <span className="ml-1 text-[9px]" style={{ color: color ? `${color}99` : 'var(--workspace-text-muted)' }}>
+            {sub}
+          </span>
+        )}
       </p>
       {pct != null && color && (
-        <div className="mt-1">
+        <div className="mt-1.5">
           <MiniBar pct={pct} color={color} />
         </div>
       )}
+    </div>
+  )
+}
+
+/** Крупный герой-метрик для small-виджетов — одно большое число с прогресс-баром. */
+export function DeskHero({
+  label,
+  value,
+  sub,
+  color,
+  pct,
+}: {
+  label: string
+  value: string
+  sub?: string
+  color: string
+  pct?: number
+}) {
+  return (
+    <div
+      className="flex flex-1 flex-col justify-center px-3 py-3 border-b border-[color:var(--workspace-row-border)]"
+      style={{ background: `${color}07` }}
+    >
+      <p className="text-[10px] uppercase tracking-wider text-[color:var(--workspace-text-dim)]">{label}</p>
+      <p className="mt-1.5 text-[32px] font-light leading-none" style={{ color }}>
+        {value}
+        {sub && (
+          <span className="ml-2 text-[13px] font-normal" style={{ color: `${color}80` }}>
+            {sub}
+          </span>
+        )}
+      </p>
+      {pct != null && (
+        <div className="mt-2.5">
+          <MiniBar pct={pct} color={color} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Нижняя строка из 2–4 мини-статов для small-виджетов под DeskHero. */
+export function DeskMiniStats({
+  items,
+}: {
+  items: { label: string; value: string; color?: string }[]
+}) {
+  const cols =
+    items.length === 2 ? 'grid-cols-2' :
+    items.length === 3 ? 'grid-cols-3' :
+    'grid-cols-4'
+
+  return (
+    <div className={cn('grid shrink-0 divide-x divide-[color:var(--workspace-row-border)]', cols)}>
+      {items.map((item) => (
+        <div key={item.label} className="px-2.5 py-2.5">
+          <p className="text-[9px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{item.label}</p>
+          <p
+            className="mt-1 text-[15px] font-normal leading-none"
+            style={{ color: item.color ?? 'var(--workspace-text)' }}
+          >
+            {item.value}
+          </p>
+        </div>
+      ))}
     </div>
   )
 }

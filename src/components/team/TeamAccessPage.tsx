@@ -29,6 +29,8 @@ const ROLE_ACCENT: Record<UserRole, string> = {
   marketer:         '#f472b6',
   lawyer:           '#22d3ee',
   procurement_head: '#a78bfa',
+  administrator:    '#818cf8',
+  trainee:          '#a1a1aa',
   finance:          '#bef264',
   hr:               '#fb7185',
   partner:          '#94a3b8',

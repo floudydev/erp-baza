@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { BadgeDollarSign } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskKpi, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskKpi, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import type { Deal } from '@/types/deals'
 import type { WidgetSlot } from '@/config/widgets-config'
 
@@ -29,14 +29,23 @@ export function WidgetIncome({ deals, slot }: { deals: Deal[]; slot: WidgetSlot 
           icon={<BadgeDollarSign className="size-4" strokeWidth={2} />}
           title="Доход"
           accentColor="#4ade80"
+          layout="compact"
           right={<Link to="/dashboard/finance" className={DESK_HEADER_LINK_CLASS}>Финансы →</Link>}
         />
-        <div className="grid flex-1 grid-cols-2 gap-1.5 p-2.5">
-          <DeskKpi label="Заработано" value={`$${(earned / 1000).toFixed(0)}k`} pct={pctEarned} color="#4ade80" />
-          <DeskKpi label="Ожидается" value={`$${(expected / 1000).toFixed(0)}k`} color="#fbbf24" />
-          <DeskKpi label="Бонусы" value={`$${(INCOME_MOCK.bonuses / 1000).toFixed(1)}k`} color="#a78bfa" />
-          <DeskKpi label="Прогноз" value={`$${(INCOME_MOCK.forecastMonthEnd / 1000).toFixed(0)}k`} color="#60a5fa" />
-        </div>
+        <DeskHero
+          label="Заработано (закрытые)"
+          value={`$${(earned / 1000).toFixed(0)}k`}
+          sub={`/ $${(target / 1000).toFixed(0)}k цель`}
+          color="#4ade80"
+          pct={pctEarned}
+        />
+        <DeskMiniStats
+          items={[
+            { label: 'Ожидается', value: `$${(expected / 1000).toFixed(0)}k`, color: '#fbbf24' },
+            { label: 'Бонусы', value: `$${(INCOME_MOCK.bonuses / 1000).toFixed(1)}k`, color: '#a78bfa' },
+            { label: 'Прогноз', value: `$${(INCOME_MOCK.forecastMonthEnd / 1000).toFixed(0)}k`, color: '#60a5fa' },
+          ]}
+        />
       </DeskShell>
     )
   }

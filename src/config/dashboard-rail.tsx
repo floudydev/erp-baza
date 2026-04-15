@@ -23,8 +23,8 @@ export type DashboardRailItem = {
 }
 
 /**
- * Полный список пунктов левого rail (ALPHABASE).
- * Видимость по ролям — {@link getVisibleDashboardRailItems} (матрица «Разделы» Excel).
+ * Полный список пунктов левого rail по финальному ТЗ.
+ * Видимость по ролям — {@link getVisibleDashboardRailItems}.
  */
 export const DASHBOARD_RAIL_ITEMS: DashboardRailItem[] = [
   { id: 'desk', label: 'Рабочий стол', to: '/dashboard', icon: LayoutDashboard, end: true },
@@ -98,23 +98,22 @@ export const DASHBOARD_RAIL_ITEMS: DashboardRailItem[] = [
 ]
 
 /**
- * Партнёрский риелтор — матрица «Разделы» Excel (строка «Партнёрский риелтор»):
- * рабочий стол, вторичка, новостройки, MLS, сообщество (MLM — с хаба «Сообщество»), CRM (О).
- * Остальные разделы у партнёра «—».
- */
-const PARTNER_RAIL_IDS = new Set(['desk', 'crm', 'secondary', 'newbuild', 'mls', 'community'])
-
-/**
  * Скрыть пункты rail для роли (id из {@link DASHBOARD_RAIL_ITEMS}).
- * Пусто = видит весь список (кроме partner — там только allow-list).
+ * Пусто = видит весь список.
  */
 const HIDE_RAIL_IDS_FOR_ROLE: Partial<Record<UserRole, string[]>> = {
   /** Команда —, Обучение —, Финансы — */
   marketer: ['team', 'learning', 'finance'],
+  /** Операционный администратор: без стратегических контуров. */
+  administrator: ['learning', 'finance', 'community', 'mls'],
+  /** Стажёр: только базовый операционный контур. */
+  trainee: ['newbuild', 'mls', 'team', 'learning', 'finance', 'community'],
   /** Лиды —, Команда —, Обучение —, Финансы —, Сообщество — */
   lawyer: ['leads', 'team', 'learning', 'finance', 'community'],
-  /** Операционные разделы —; Команда П; Обучение П; Сообщество О (в т.ч. MLM-аналитика с хаба). */
-  hr: ['leads', 'crm', 'newbuild', 'secondary', 'mls', 'finance'],
+  /** Legacy роль: не должна использоваться в активном контуре финального ТЗ. */
+  hr: ['crm', 'leads', 'newbuild', 'secondary', 'mls', 'team', 'learning', 'finance', 'community'],
+  /** Legacy роль: не должна использоваться в активном контуре финального ТЗ. */
+  partner: ['crm', 'leads', 'newbuild', 'secondary', 'mls', 'team', 'learning', 'finance', 'community'],
   /** Лиды —, Команда —, Обучение —, Сообщество — */
   finance: ['leads', 'team', 'learning', 'community'],
   /** Команда —, Обучение — */
@@ -123,15 +122,11 @@ const HIDE_RAIL_IDS_FOR_ROLE: Partial<Record<UserRole, string[]>> = {
 
 /** Доступ к разделу MLS (видимость пункта rail = тот же флаг, что и у guard по `mls`). */
 export function roleHasMlsSectionAccess(role: UserRole): boolean {
-  if (role === 'partner') return true
   const hide = HIDE_RAIL_IDS_FOR_ROLE[role] ?? []
   return !hide.includes('mls')
 }
 
 export function getVisibleDashboardRailItems(role: UserRole): DashboardRailItem[] {
-  if (role === 'partner') {
-    return DASHBOARD_RAIL_ITEMS.filter((item) => PARTNER_RAIL_IDS.has(item.id))
-  }
   const hide = new Set(HIDE_RAIL_IDS_FOR_ROLE[role] ?? [])
   return DASHBOARD_RAIL_ITEMS.filter((item) => !hide.has(item.id))
 }
@@ -151,7 +146,8 @@ export function isDashboardRailItemActive(pathname: string, item: DashboardRailI
 }
 
 /**
- * Какой «раздел rail» соответствует URL. `null` — путь вне карты (настройки, старые модули, дашборды) — не блокируем по rail.
+ * Какой «раздел rail» соответствует URL.
+ * `null` допускается только для действительно служебных маршрутов, иначе маршрут должен быть привязан к разделу.
  */
 export function getDashboardSectionIdForPath(pathname: string): string | null {
   if (pathname === '/dashboard' || pathname === '/dashboard/') return 'desk'
@@ -159,6 +155,23 @@ export function getDashboardSectionIdForPath(pathname: string): string | null {
   if (pathname === '/dashboard/my-report' || pathname.startsWith('/dashboard/my-report/')) return 'desk'
   /** Календарь — полный экран с виджета рабочего стола; тот же контур доступа, что «Рабочий стол». */
   if (pathname.startsWith('/dashboard/calendar')) return 'desk'
+  /** Регистр отчетов и отчеты по команде/менеджеру — в контуре "Команда". */
+  if (pathname.startsWith('/dashboard/reports/')) return 'team'
+  if (pathname === '/dashboard/team/kpi' || pathname.startsWith('/dashboard/team/kpi/')) return 'team'
+  /** Явные связки контуров отчетов. */
+  if (pathname.startsWith('/dashboard/leads/report')) return 'leads'
+  if (pathname.startsWith('/dashboard/new-buildings/report')) return 'newbuild'
+  if (pathname.startsWith('/dashboard/objects/report')) return 'secondary'
+  if (pathname.startsWith('/dashboard/mls/reports')) return 'mls'
+  if (pathname.startsWith('/dashboard/finance/report')) return 'finance'
+  if (pathname.startsWith('/dashboard/community/report')) return 'community'
+
+  /** Старые/технические разделы также жестко привязываем к доменам. */
+  if (pathname.startsWith('/dashboard/product') || pathname.startsWith('/dashboard/overview')) return 'desk'
+  if (pathname.startsWith('/dashboard/personnel')) return 'team'
+  if (pathname.startsWith('/dashboard/bookings')) return 'newbuild'
+  if (pathname.startsWith('/dashboard/deals') || pathname.startsWith('/dashboard/clients') || pathname.startsWith('/dashboard/tasks')) return 'crm'
+
   for (const item of DASHBOARD_RAIL_ITEMS) {
     if (item.id === 'desk') continue
     if (item.match?.(pathname)) return item.id
@@ -195,7 +208,7 @@ export function isDashboardAccessDeniedPath(pathname: string): boolean {
   return pathname === '/dashboard/access-denied'
 }
 
-/** П / ПР / О в строке «Настройки» Excel; у остальных ролей «—». */
+/** Хаб настроек доступен только owner/director/rop. */
 export function roleCanAccessSettingsHub(role: UserRole): boolean {
   return role === 'owner' || role === 'director' || role === 'rop'
 }

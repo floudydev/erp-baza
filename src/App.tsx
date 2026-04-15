@@ -18,7 +18,7 @@ export default function App() {
     <SidebarRailProvider>
       <div
         className={cn(
-          'flex h-screen min-h-0 flex-row overflow-hidden bg-[var(--app-bg)] text-[color:var(--app-text)]',
+          'flex h-screen min-h-0 min-w-[1280px] flex-row overflow-hidden bg-[var(--app-bg)] text-[color:var(--app-text)]',
           isFeltStyle ? 'app-theme-felt' : '',
         )}
       >

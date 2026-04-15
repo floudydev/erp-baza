@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BarChart3 } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DeskKpi, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskKpi, DeskHero, DeskMiniStats, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
 
@@ -38,20 +38,28 @@ export function WidgetMarketing({ leads, slot }: { leads: Lead[]; slot: WidgetSl
   }))
 
   if (slot === 'small') {
+    const avgCpl = Math.round(Object.values(MOCK_MARKETING.cpl).reduce((a, b) => a + b, 0) / 4)
     return (
       <DeskShell accent="#c084fc" className="flex flex-col">
         <DeskHeader
           icon={<BarChart3 className="size-4" strokeWidth={2} />}
           title="Маркетинг"
           accentColor="#c084fc"
+          layout="compact"
           right={<Link to="/dashboard/leads/report/marketing" className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
-        <div className="grid flex-1 grid-cols-2 gap-1.5 p-2.5">
-          <DeskKpi label="Бюджет" value={`$${(MOCK_MARKETING.totalBudget / 1000).toFixed(0)}k`} sub={`потрачено $${(MOCK_MARKETING.spent / 1000).toFixed(0)}k`} pct={Math.round((MOCK_MARKETING.spent / MOCK_MARKETING.totalBudget) * 100)} color="#c084fc" />
-          <DeskKpi label="ROMI" value={`×${MOCK_MARKETING.romi}`} color="#4ade80" />
-          <DeskKpi label="CPL ср." value={`$${Math.round(Object.values(MOCK_MARKETING.cpl).reduce((a, b) => a + b, 0) / 4)}`} color="#fbbf24" />
-          <DeskKpi label="CAC" value={`$${MOCK_MARKETING.cac}`} color="#60a5fa" />
-        </div>
+        <DeskHero
+          label="ROMI — отдача на вложения"
+          value={`×${MOCK_MARKETING.romi}`}
+          color="#4ade80"
+        />
+        <DeskMiniStats
+          items={[
+            { label: 'Бюджет', value: `$${(MOCK_MARKETING.spent / 1000).toFixed(0)}k`, color: '#c084fc' },
+            { label: 'CPL ср.', value: `$${avgCpl}`, color: '#fbbf24' },
+            { label: 'CAC', value: `$${MOCK_MARKETING.cac}`, color: '#60a5fa' },
+          ]}
+        />
       </DeskShell>
     )
   }

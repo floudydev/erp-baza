@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Building2 } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DeskKpi, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskKpi, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import { mockProperties } from '@/components/management/my-properties/mock-data'
 import { getConditionState } from '@/components/management/my-properties/utils'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -23,13 +23,65 @@ export function WidgetObjects({ slot }: { slot: WidgetSlot }) {
           icon={<Building2 className="size-4" strokeWidth={2} />}
           title="Объекты"
           accentColor="#38bdf8"
-          right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>Все →</Link>}
+          layout="compact"
+          right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>База →</Link>}
         />
-        <div className="grid flex-1 grid-cols-2 gap-1.5 p-2.5">
+        <DeskHero
+          label="Активных объектов"
+          value={String(active.length)}
+          color="#38bdf8"
+          pct={all.length > 0 ? (active.length / all.length) * 100 : 0}
+        />
+        <DeskMiniStats
+          items={[
+            { label: 'Актуальных', value: String(fresh.length), color: '#4ade80' },
+            { label: 'Устаревших', value: String(stale.length), color: '#f87171' },
+            { label: 'Всего', value: String(all.length), color: '#94a3b8' },
+          ]}
+        />
+      </DeskShell>
+    )
+  }
+
+  if (slot === 'med') {
+    const recent = active.slice(0, 5)
+    return (
+      <DeskShell accent="#38bdf8" className="flex flex-col">
+        <DeskHeader
+          icon={<Building2 className="size-4" strokeWidth={2} />}
+          title="Объекты"
+          accentColor="#38bdf8"
+          layout="compact"
+          right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>База →</Link>}
+        />
+        <div className="grid shrink-0 grid-cols-2 gap-1.5 p-2.5 pb-1.5">
           <DeskKpi label="Активных" value={String(active.length)} color="#38bdf8" />
-          <DeskKpi label="Актуальных" value={String(fresh.length)} color="#4ade80" />
           <DeskKpi label="Без активности" value={String(stale.length)} color="#f87171" />
-          <DeskKpi label="Всего" value={String(all.length)} color="#94a3b8" />
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-1.5">
+          {recent.length === 0 ? (
+            <p className="py-3 text-center text-[13px] text-[color:var(--workspace-text-muted)]">Нет объектов</p>
+          ) : (
+            <ul className="space-y-1">
+              {recent.map((p) => {
+                const isStale = getConditionState(p.updatedAt) === 'needs_update'
+                return (
+                  <li key={p.id} className="flex items-center justify-between gap-2 rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1.5">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[12px] text-[color:var(--workspace-text)]">{p.title}</p>
+                      <p className="text-[10px] text-[color:var(--workspace-text-muted)]">{p.city} · {p.type}</p>
+                    </div>
+                    <span className="shrink-0 rounded px-1.5 py-px text-[10px] uppercase" style={{
+                      color: isStale ? '#f87171' : '#4ade80',
+                      border: `1px solid ${isStale ? '#f8717155' : '#4ade8055'}`,
+                    }}>
+                      {isStale ? 'Устарел' : 'Актуален'}
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
         </div>
       </DeskShell>
     )

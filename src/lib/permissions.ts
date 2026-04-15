@@ -15,8 +15,8 @@ export function canDo(action: PermissionAction, role: UserRole): boolean {
 
 /**
  * Возвращает объект для использования в кнопках.
- * Поведение при отсутствии прав: элемент виден, но disabled + тултип с reason
- * (не скрываем кнопку — только задизейбливаем с подсказкой «Нет доступа» / PERMISSION_DENIED_REASON).
+ * В финальном контуре предпочтительно скрывать недоступные действия целиком.
+ * Этот helper оставлен для локальных исключений.
  */
 export function usePermissionProps(
   action: PermissionAction,
@@ -37,10 +37,12 @@ export const ROLE_LABEL: Record<UserRole, string> = {
   marketer: 'Маркетолог',
   manager: 'Менеджер / риелтор',
   lawyer: 'Юрист / документы',
-  procurement_head: 'Спец. по закупке',
-  finance: 'Бухгалтер / финансы',
-  hr: 'HR / обучение',
-  partner: 'Партнёрский риелтор',
+  procurement_head: 'Специалист по закупке объектов',
+  administrator: 'Администратор агентства',
+  trainee: 'Стажёр',
+  finance: 'Финансовый руководитель',
+  hr: 'HR / обучение (legacy)',
+  partner: 'Партнёрский риелтор (legacy)',
 }
 
 /** Цвет бейджа роли */
@@ -52,6 +54,8 @@ export const ROLE_COLOR: Record<UserRole, string> = {
   manager: 'text-slate-400 bg-slate-400/10 border-slate-400/30',
   lawyer: 'text-cyan-400 bg-cyan-400/10 border-cyan-400/30',
   procurement_head: 'text-orange-400 bg-orange-400/10 border-orange-400/30',
+  administrator: 'text-indigo-400 bg-indigo-400/10 border-indigo-400/30',
+  trainee: 'text-zinc-400 bg-zinc-400/10 border-zinc-400/30',
   finance: 'text-lime-400 bg-lime-400/10 border-lime-400/30',
   hr: 'text-rose-400 bg-rose-400/10 border-rose-400/30',
   partner: 'text-pink-400 bg-pink-400/10 border-pink-400/30',

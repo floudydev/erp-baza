@@ -324,10 +324,12 @@ html {
 
 body {
   margin: 0;
+  min-width: 1280px;
   font-family: inherit;
   background-color: var(--app-bg);
   color: var(--app-text);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 :root[data-theme='light'] {

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Target } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskKpi, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskHero, DeskMiniStats, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import type { HomeProgressMetrics } from '@/data/home-workspace-mock'
 import type { WidgetSlot } from '@/config/widgets-config'
 
@@ -10,15 +10,71 @@ export function WidgetPlan({ progress, slot }: { progress: HomeProgressMetrics; 
       <DeskShell accent="#fb923c" className="flex flex-col">
         <DeskHeader
           icon={<Target className="size-4" strokeWidth={2} />}
-          title="План и результат"
+          title="План"
           accentColor="#fb923c"
+          layout="compact"
           right={<Link to="/dashboard/my-report" className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
-        <div className="grid flex-1 grid-cols-2 gap-1.5 p-2.5">
-          <DeskKpi label="План дня"   value={`${progress.dayPlanPercent}%`}  pct={progress.dayPlanPercent}  color="var(--gold)" />
-          <DeskKpi label="План недели" value={`${progress.weekPlanPercent}%`} pct={progress.weekPlanPercent} color="#60a5fa" />
-          <DeskKpi label="Выручка"    value={progress.revenue.currentLabel}  sub={`/ ${progress.revenue.planLabel}`} pct={progress.revenue.percent} color="#4ade80" />
-          <DeskKpi label="Воронка"    value={`${progress.funnelProgress.percent}%`} pct={progress.funnelProgress.percent} color="#a78bfa" />
+        <DeskHero
+          label="Выполнение плана дня"
+          value={`${progress.dayPlanPercent}%`}
+          color="#fb923c"
+          pct={progress.dayPlanPercent}
+        />
+        <DeskMiniStats
+          items={[
+            { label: 'Неделя', value: `${progress.weekPlanPercent}%`, color: '#60a5fa' },
+            { label: 'Выручка', value: progress.revenue.currentLabel, color: '#4ade80' },
+            { label: 'Воронка', value: `${progress.funnelProgress.percent}%`, color: '#a78bfa' },
+          ]}
+        />
+      </DeskShell>
+    )
+  }
+
+  if (slot === 'med') {
+    return (
+      <DeskShell accent="#fb923c" className="flex flex-col">
+        <DeskHeader
+          icon={<Target className="size-4" strokeWidth={2} />}
+          title="План и результат"
+          accentColor="#fb923c"
+          layout="compact"
+          right={<Link to="/dashboard/my-report" className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
+        />
+        <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2 space-y-2">
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
+                <span>День</span>
+                <span className="text-[14px] text-[color:var(--workspace-text)]">{progress.dayPlanPercent}%</span>
+              </div>
+              <div className="mt-1"><MiniBar pct={progress.dayPlanPercent} color="var(--gold)" /></div>
+            </div>
+            <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
+              <div className="flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
+                <span>Неделя</span>
+                <span className="text-[14px] text-[color:var(--workspace-text)]">{progress.weekPlanPercent}%</span>
+              </div>
+              <div className="mt-1"><MiniBar pct={progress.weekPlanPercent} color="#60a5fa" /></div>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              { label: 'Выручка', value: progress.revenue.currentLabel, sub: `/ ${progress.revenue.planLabel}`, pct: progress.revenue.percent, color: 'var(--gold)' },
+              { label: 'Воронка', value: `${progress.funnelProgress.percent}%`, pct: progress.funnelProgress.percent, color: '#34d399' },
+              { label: 'Лиды', value: `${progress.leadsToday.count}`, sub: `/ ${progress.leadsToday.plan}`, pct: progress.leadsToday.plan > 0 ? (progress.leadsToday.count / progress.leadsToday.plan) * 100 : 0, color: '#60a5fa' },
+            ].map((m) => (
+              <div key={m.label} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-2">
+                <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{m.label}</p>
+                <p className="text-[14px] leading-none text-[color:var(--workspace-text)]">
+                  {m.value}
+                  {m.sub && <span className="ml-1 text-[9px] text-[color:var(--workspace-text-muted)]">{m.sub}</span>}
+                </p>
+                <div className="mt-1"><MiniBar pct={m.pct} color={m.color} /></div>
+              </div>
+            ))}
+          </div>
         </div>
       </DeskShell>
     )

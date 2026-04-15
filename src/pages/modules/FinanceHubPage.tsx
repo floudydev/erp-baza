@@ -1,7 +1,7 @@
 import ModuleHub from '@/components/ModuleHub'
 import { Wallet, BarChart3 } from 'lucide-react'
 
-/** П. 13.8 */
+/** П. 5.13, 6.7 ТЗ — Финансы */
 export default function FinanceHubPage() {
   return (
     <ModuleHub
@@ -11,13 +11,13 @@ export default function FinanceHubPage() {
         {
           icon: <Wallet size={20} color="#c9a84c" />,
           title: 'Финансы',
-          description: '',
+          description: 'Доходы, расходы, комиссии, выплаты, задолженности',
           route: '/dashboard/finance/panel',
         },
         {
           icon: <BarChart3 size={20} color="#c9a84c" />,
-          title: 'По финансам',
-          description: '',
+          title: 'Отчёт по финансам',
+          description: 'Прибыль, рентабельность, доход по направлениям',
           route: '/dashboard/finance/report',
         },
       ]}

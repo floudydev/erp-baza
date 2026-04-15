@@ -39,6 +39,54 @@ export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot })
     }
   }, [sorted, tab])
 
+  if (slot === 'med') {
+    const top5 = [...stats].sort((a, b) => b.commission - a.commission).slice(0, 5)
+    const maxComm = Math.max(1, ...top5.map((s) => s.commission))
+    return (
+      <DeskShell accent="#60a5fa" className="flex flex-col">
+        <DeskHeader
+          icon={<Users2 className="size-4" strokeWidth={2} />}
+          title="Команда · Рейтинг"
+          accentColor="#60a5fa"
+          layout="compact"
+          right={<Link to="/dashboard/team/kpi" className={DESK_HEADER_LINK_CLASS}>KPI →</Link>}
+        />
+        <div className="grid shrink-0 grid-cols-2 gap-1.5 p-2.5 pb-1.5">
+          <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
+            <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">В команде</p>
+            <p className="text-[17px] leading-none text-[color:var(--workspace-text)]">{stats.length}</p>
+          </div>
+          <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
+            <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">Активных лидов</p>
+            <p className="text-[17px] leading-none text-[color:var(--workspace-text)]">{stats.reduce((s, m) => s + m.active, 0)}</p>
+          </div>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-1.5">
+          <ul className="space-y-1">
+            {top5.map((s, i) => {
+              const pct = Math.round((s.commission / maxComm) * 100)
+              return (
+                <li key={s.manager.id} className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1.5">
+                  <div className="mb-1 flex items-center gap-2">
+                    <span
+                      className="size-4 shrink-0 rounded-full text-center text-[10px] leading-4"
+                      style={{ background: i === 0 ? '#fbbf24' : '#1e293b', color: i === 0 ? '#422006' : '#94a3b8', border: '1px solid rgba(255,255,255,0.1)' }}
+                    >
+                      {i + 1}
+                    </span>
+                    <p className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--workspace-text)]">{s.manager.name}</p>
+                    <span className="shrink-0 text-[11px] text-[#4ade80]">${(s.commission / 1000).toFixed(0)}k</span>
+                  </div>
+                  <MiniBar pct={pct} color={i === 0 ? '#fbbf24' : '#60a5fa'} />
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </DeskShell>
+    )
+  }
+
   if (slot === 'small') {
     const top3 = [...stats].sort((a, b) => b.commission - a.commission).slice(0, 3)
     return (

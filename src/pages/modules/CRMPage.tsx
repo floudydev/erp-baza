@@ -1,12 +1,8 @@
 import ModuleHub from '@/components/ModuleHub'
-import { useAuth } from '@/context/AuthContext'
 import { LayoutGrid, Sparkles, FolderOpen, Briefcase, UserRound } from 'lucide-react'
 
 /** П. 13.2 — подписи на плитках без слов «Панель управления» / «Отчёт». */
 export default function CRMPage() {
-  const { currentUser } = useAuth()
-  const isPartner = currentUser?.role === 'partner'
-
   const sections = [
     {
       icon: <LayoutGrid size={20} color="#c9a84c" />,
@@ -28,25 +24,23 @@ export default function CRMPage() {
     },
     {
       icon: <Briefcase size={20} color="#c9a84c" />,
-      title: 'По сделкам',
+      title: 'Отчёт по сделкам',
       description: '',
       route: '/dashboard/deals/report',
     },
     {
       icon: <UserRound size={20} color="#c9a84c" />,
-      title: 'По менеджеру',
+      title: 'Отчёт по менеджеру / команде / KPI',
       description: '',
       route: '/dashboard/reports/manager',
     },
   ]
 
-  const visible = isPartner ? sections.filter((s) => s.title === 'Модная CRM') : sections
-
   return (
     <ModuleHub
       moduleIcon={<LayoutGrid size={32} color="#c9a84c" />}
       moduleName="CRM"
-      sections={visible}
+      sections={sections}
     />
   )
 }

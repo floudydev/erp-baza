@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Users } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import { LEAD_STATUS_LABELS, LEAD_STATUS_COLORS } from '@/types/leads'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -43,23 +43,22 @@ export function WidgetClients({ leads, slot }: { leads: Lead[]; slot: WidgetSlot
           icon={<Users className="size-4" strokeWidth={2} />}
           title="Клиенты"
           accentColor="#8b5cf6"
+          layout="compact"
           right={<Link to="/dashboard/leads" className={DESK_HEADER_LINK_CLASS}>Все →</Link>}
         />
-        <div className="flex flex-1 flex-col justify-center gap-1 px-2.5 py-2">
-          <div className="grid grid-cols-2 gap-1">
-            {[
-              { label: 'Всего', val: leads.length, color: '#8b5cf6' },
-              { label: 'Активных', val: active, color: '#4ade80' },
-              { label: 'Без контакта', val: leads.filter((l) => l.status === 'no_answer').length, color: '#fb923c' },
-              { label: 'Потерянных', val: leads.filter((l) => l.status === 'lost').length, color: '#f87171' },
-            ].map((s) => (
-              <div key={s.label} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">
-                <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{s.label}</p>
-                <p className="text-[17px] leading-none" style={{ color: s.color }}>{s.val}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <DeskHero
+          label="Активных клиентов"
+          value={String(active)}
+          color="#8b5cf6"
+          pct={leads.length > 0 ? (active / leads.length) * 100 : 0}
+        />
+        <DeskMiniStats
+          items={[
+            { label: 'Всего', value: String(leads.length), color: '#94a3b8' },
+            { label: 'Без контакта', value: String(leads.filter((l) => l.status === 'no_answer').length), color: '#fb923c' },
+            { label: 'Потерянных', value: String(leads.filter((l) => l.status === 'lost').length), color: '#f87171' },
+          ]}
+        />
       </DeskShell>
     )
   }

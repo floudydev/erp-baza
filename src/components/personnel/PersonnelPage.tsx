@@ -389,6 +389,8 @@ const MGMT_ROLE_STYLE: Record<UserRole, { accent: string; badge: string; text: s
   manager:          { accent: '#6fcf97', badge: 'rgba(111,207,151,0.15)', text: '#6fcf97' },
   lawyer:           { accent: '#22d3ee', badge: 'rgba(34,211,238,0.15)', text: '#22d3ee' },
   procurement_head: { accent: '#fb923c', badge: 'rgba(251,146,60,0.15)', text: '#fb923c' },
+  administrator:    { accent: '#818cf8', badge: 'rgba(129,140,248,0.15)', text: '#818cf8' },
+  trainee:          { accent: '#a1a1aa', badge: 'rgba(161,161,170,0.15)', text: '#a1a1aa' },
   finance:          { accent: '#bef264', badge: 'rgba(190,242,100,0.15)', text: '#bef264' },
   hr:               { accent: '#fb7185', badge: 'rgba(251,113,133,0.15)', text: '#fb7185' },
   partner:          { accent: '#f472b6', badge: 'rgba(244,114,182,0.15)', text: '#f472b6' },

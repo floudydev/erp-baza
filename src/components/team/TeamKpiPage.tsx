@@ -3,6 +3,7 @@ import { Phone, Mail, TrendingUp, Target, Users, Briefcase, Search, AlertTriangl
 import { DashboardShell } from '@/components/layout/DashboardShell'
 import { MOCK_EMPLOYEES, ROLE_LABELS, type Employee } from '@/data/personnel-mock'
 import { formatUsdMillions } from '@/lib/format-currency'
+import { usePlans } from '@/context/PlansContext'
 
 const C = {
   gold: 'var(--gold)',
@@ -56,7 +57,12 @@ function PlanBar({ pct }: { pct: number }) {
 }
 
 function KpiCard({ emp }: { emp: Employee }) {
+  const { getPlan } = usePlans()
   const kpi = MOCK_KPI[emp.id] || { leadsMonth: 0, dealsMonth: 0, revenue: 0, plan: 0, activeTasks: 0 }
+  const managerPlan = getPlan(emp.id)
+  const planPct = managerPlan && managerPlan.revenueTarget > 0
+    ? Math.round((kpi.revenue / managerPlan.revenueTarget) * 100)
+    : kpi.plan
   const accent = ROLE_ACCENT[emp.role] || C.gold
 
   return (
@@ -106,8 +112,17 @@ function KpiCard({ emp }: { emp: Employee }) {
         ))}
       </div>
 
-      {/* Plan bar */}
-      {emp.role !== 'owner' && <PlanBar pct={kpi.plan} />}
+      {emp.role !== 'owner' && (
+        <div>
+          <PlanBar pct={planPct} />
+          {managerPlan && (
+            <div style={{ marginTop: 4, fontSize: 10, color: C.whiteLow, display: 'flex', justifyContent: 'space-between' }}>
+              <span>План: ${formatUsdMillions(managerPlan.revenueTarget, 1)}</span>
+              <span>Факт: ${formatUsdMillions(kpi.revenue, 1)}</span>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Contacts */}
       <div style={{ display: 'flex', gap: 12, marginTop: 10 }}>
@@ -136,6 +151,7 @@ const FILTER_TABS: { key: FilterRole; label: string }[] = [
 type TeamKpiPageProps = { embedded?: boolean }
 
 export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
+  const { getPlan } = usePlans()
   const [filter, setFilter] = useState<FilterRole>('all')
   const [search, setSearch] = useState('')
 
@@ -157,9 +173,14 @@ export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
     const nonOwner = employees.filter((e) => e.role !== 'owner')
     const totalRevenue = nonOwner.reduce((s, e) => s + (MOCK_KPI[e.id]?.revenue || 0), 0)
     const totalDeals = nonOwner.reduce((s, e) => s + (MOCK_KPI[e.id]?.dealsMonth || 0), 0)
-    const plans = nonOwner.map((e) => MOCK_KPI[e.id]?.plan ?? 0)
+    const plans = nonOwner.map((e) => {
+      const mp = getPlan(e.id)
+      const kpi = MOCK_KPI[e.id]
+      if (mp && mp.revenueTarget > 0 && kpi) return Math.round((kpi.revenue / mp.revenueTarget) * 100)
+      return kpi?.plan ?? 0
+    })
     const avgPlan = plans.length ? Math.round(plans.reduce((a, b) => a + b, 0) / plans.length) : 0
-    const overplan = nonOwner.filter((e) => (MOCK_KPI[e.id]?.plan || 0) >= 100).length
+    const overplan = plans.filter((p) => p >= 100).length
     return { totalRevenue, totalDeals, avgPlan, overplan, nonOwnerCount: nonOwner.length }
   }, [employees])
 
@@ -170,10 +191,12 @@ export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
           if (e.role === 'owner') return false
           const k = MOCK_KPI[e.id]
           if (!k) return false
-          return k.plan < 65 || k.activeTasks >= 10
+          const mp = getPlan(e.id)
+          const pct = mp && mp.revenueTarget > 0 ? Math.round((k.revenue / mp.revenueTarget) * 100) : k.plan
+          return pct < 65 || k.activeTasks >= 10
         })
         .slice(0, 6),
-    [employees],
+    [employees, getPlan],
   )
 
   const inner = (
@@ -259,8 +282,10 @@ export function TeamKpiPage({ embedded = false }: TeamKpiPageProps) {
             <ul className="m-0 list-none space-y-1.5 p-0">
               {needAttention.map((e) => {
                 const k = MOCK_KPI[e.id]!
+                const mp = getPlan(e.id)
+                const pct = mp && mp.revenueTarget > 0 ? Math.round((k.revenue / mp.revenueTarget) * 100) : k.plan
                 const bits: string[] = []
-                if (k.plan < 65) bits.push(`план ${k.plan}%`)
+                if (pct < 65) bits.push(`план ${pct}%`)
                 if (k.activeTasks >= 10) bits.push(`задач ${k.activeTasks}`)
                 return (
                   <li

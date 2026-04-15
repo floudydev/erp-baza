@@ -1,7 +1,7 @@
 import ModuleHub from '@/components/ModuleHub'
-import { Handshake, MessagesSquare, PieChart } from 'lucide-react'
+import { Handshake, MessagesSquare, BarChart3 } from 'lucide-react'
 
-/** П. 13.9 */
+/** П. 5.14, 6.8 ТЗ — Сообщество */
 export default function CommunityHubPage() {
   return (
     <ModuleHub
@@ -11,19 +11,19 @@ export default function CommunityHubPage() {
         {
           icon: <MessagesSquare size={20} color="#c9a84c" />,
           title: 'Сообщество',
-          description: '',
+          description: 'Участники, мероприятия, активность, лиды и сделки',
           route: '/dashboard/community/panel',
         },
         {
           icon: <Handshake size={20} color="#c9a84c" />,
           title: 'Партнёры сообщества',
-          description: '',
+          description: 'Каталог и управление партнёрской сетью',
           route: '/dashboard/partners/list',
         },
         {
-          icon: <PieChart size={20} color="#c9a84c" />,
-          title: 'О формировании сообщества партнёров',
-          description: '',
+          icon: <BarChart3 size={20} color="#c9a84c" />,
+          title: 'Отчёт по сообществу',
+          description: 'Рост, вовлечённость, динамика, результативность',
           route: '/dashboard/community/report',
         },
       ]}

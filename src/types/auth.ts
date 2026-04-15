@@ -1,22 +1,11 @@
 /**
  * Типы авторизации и ролевой модели платформы.
  * Иерархия: Собственник → Директор → РОП → Менеджер
- * Расширено по ТЗ: +lawyer, +procurement_head, +partner, +finance, +hr
+ * Расширено по финальному ТЗ: +lawyer, +procurement_head, +finance, +administrator, +trainee
+ * Legacy-совместимость: `hr` и `partner` оставлены в типе только для обратной совместимости старых моков.
  *
  * Контракт для бэкенда: в JWT/API поле `role` — строка, совпадающая с литералом UserRole (нижний регистр, snake_case).
- * Соответствие матрице ALPHABASE (роли и доступы):
- * | role (API)       | Колонка в матрице                          |
- * |------------------|--------------------------------------------|
- * | owner            | Собственник агентства                      |
- * | director         | Руководитель агентства                     |
- * | rop              | РОП                                        |
- * | marketer         | Маркетолог                                 |
- * | manager          | Менеджер по продажам / риелтор             |
- * | procurement_head | Специалист по закупке объектов             |
- * | lawyer           | Специалист по документам / юрист           |
- * | finance          | Финансовый сотрудник / бухгалтер           |
- * | hr               | HR / специалист по обучению                |
- * | partner          | Партнёрский риелтор                        |
+ * Активный список ролей задается в `USER_ROLES` и соответствует финальному ТЗ.
  */
 
 /** Роль пользователя в системе */
@@ -28,7 +17,10 @@ export type UserRole =
   | 'manager'
   | 'lawyer'
   | 'procurement_head'
+  | 'administrator'
+  | 'trainee'
   | 'finance'
+  // Legacy роли: не используются в финальной матрице ТЗ.
   | 'hr'
   | 'partner'
 
@@ -40,10 +32,10 @@ export const USER_ROLES: UserRole[] = [
   'marketer',
   'manager',
   'procurement_head',
+  'administrator',
+  'trainee',
   'lawyer',
   'finance',
-  'hr',
-  'partner',
 ]
 
 /**
@@ -158,6 +150,7 @@ export const ROLE_PERMISSIONS: Record<UserRole, PermissionAction[]> = {
     'assign_lead',
     'see_finance',
     'view_commissions',
+    'manage_team',
   ],
   marketer: [
     'view_lead_analytics',
@@ -185,6 +178,16 @@ export const ROLE_PERMISSIONS: Record<UserRole, PermissionAction[]> = {
     'see_analytics',
     'export_data',
     'view_commissions',
+  ],
+  administrator: [
+    'view_all_stages',
+    'create_deal',
+    'manage_bookings',
+    'assign_lead',
+    'view_lead_analytics',
+  ],
+  trainee: [
+    'view_all_stages',
   ],
   partner: [
     'view_all_stages',

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GitBranch } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskHero, DeskMiniStats, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import { LEAD_STAGES, LEAD_STAGE_COLUMN } from '@/data/leads-mock'
 import type { Lead } from '@/types/leads'
 import type { Deal } from '@/types/deals'
@@ -42,8 +42,53 @@ export function WidgetFunnel({
   const isSmall = slot === 'small'
   const isMed = slot === 'med'
 
+  if (isMed) {
+    const inProg = leads.filter((l) => LEAD_STAGE_COLUMN[l.stageId] === 'in_progress').length
+    const success = leads.filter((l) => LEAD_STAGE_COLUMN[l.stageId] === 'success').length
+    return (
+      <DeskShell accent="#a78bfa" className="flex flex-col">
+        <DeskHeader
+          icon={<GitBranch className="size-4" strokeWidth={2} />}
+          title="Воронка продаж"
+          accentColor="#a78bfa"
+          layout="compact"
+          right={<Link to="/dashboard/leads/poker" className={DESK_HEADER_LINK_CLASS}>CRM →</Link>}
+        />
+        <div className="grid shrink-0 grid-cols-2 gap-1.5 p-2.5 pb-1.5">
+          <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">
+            <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">В работе</p>
+            <p className="text-[18px] leading-none" style={{ color: '#60a5fa' }}>{inProg}</p>
+          </div>
+          <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">
+            <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">Успешных</p>
+            <p className="text-[18px] leading-none" style={{ color: '#4ade80' }}>{success}</p>
+          </div>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-1.5">
+          <ul className="space-y-1">
+            {FUNNEL_STAGES.slice(0, 5).map((stage) => {
+              const count = leadsByStage[stage.id] ?? 0
+              const pct = Math.round((count / maxCount) * 100)
+              return (
+                <li key={stage.id} className="grid grid-cols-[1fr_auto] items-center gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-[12px] text-[color:var(--workspace-text)]">{stage.name}</p>
+                    <MiniBar pct={pct} color="#a78bfa" />
+                  </div>
+                  <span className="shrink-0 text-[12px] tabular-nums text-[color:var(--workspace-text-muted)]">{count}</span>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="mt-2 text-[10px] text-[color:var(--workspace-text-dim)]">
+            Всего: {leads.length} · конверсия: {leads.length > 0 ? Math.round((success / leads.length) * 100) : 0}%
+          </p>
+        </div>
+      </DeskShell>
+    )
+  }
+
   if (isSmall) {
-    const newC = leadsByStage['new'] ?? 0
     const inProg = leads.filter((l) => LEAD_STAGE_COLUMN[l.stageId] === 'in_progress').length
     const success = leads.filter((l) => LEAD_STAGE_COLUMN[l.stageId] === 'success').length
     const rejected = leads.filter((l) => LEAD_STAGE_COLUMN[l.stageId] === 'rejection').length
@@ -51,23 +96,24 @@ export function WidgetFunnel({
       <DeskShell accent="#a78bfa" className="flex flex-col">
         <DeskHeader
           icon={<GitBranch className="size-4" strokeWidth={2} />}
-          title="Воронка продаж"
+          title="Воронка"
           accentColor="#a78bfa"
-          right={<Link to="/dashboard/leads/poker" className={DESK_HEADER_LINK_CLASS}>Открыть →</Link>}
+          layout="compact"
+          right={<Link to="/dashboard/leads/poker" className={DESK_HEADER_LINK_CLASS}>CRM →</Link>}
         />
-        <div className="grid flex-1 grid-cols-2 gap-1.5 p-2.5">
-          {[
-            { label: 'Новые', val: newC, color: '#22d3ee' },
-            { label: 'В работе', val: inProg, color: '#60a5fa' },
-            { label: 'Успешных', val: success, color: '#4ade80' },
-            { label: 'Отказов', val: rejected, color: '#f87171' },
-          ].map((s) => (
-            <div key={s.label} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">
-              <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{s.label}</p>
-              <p className="text-[18px] leading-none" style={{ color: s.color }}>{s.val}</p>
-            </div>
-          ))}
-        </div>
+        <DeskHero
+          label="Лидов в работе"
+          value={String(inProg)}
+          color="#a78bfa"
+          pct={leads.length > 0 ? (inProg / leads.length) * 100 : 0}
+        />
+        <DeskMiniStats
+          items={[
+            { label: 'Новые', value: String(leadsByStage['new'] ?? 0), color: '#22d3ee' },
+            { label: 'Успешных', value: String(success), color: '#4ade80' },
+            { label: 'Отказов', value: String(rejected), color: '#f87171' },
+          ]}
+        />
       </DeskShell>
     )
   }
