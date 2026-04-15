@@ -5,6 +5,7 @@ import { SidebarRailProvider } from '@/context/SidebarRailContext'
 import { DashboardAppRail } from '@/components/layout/DashboardAppRail'
 import { DashboardTopHeader } from '@/components/layout/DashboardTopHeader'
 import { DashboardRouteGuard } from '@/components/layout/DashboardRouteGuard'
+import { WorkspaceDeskScreenProvider } from '@/context/WorkspaceDeskScreenContext'
 
 export default function App() {
   const { isFeltStyle } = useTheme()
@@ -24,15 +25,17 @@ export default function App() {
       >
         <DashboardAppRail />
         <main className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[var(--app-bg)] p-0 text-[color:var(--app-text)]">
-          <DashboardTopHeader />
-          <div
-            className={cn(
-              'relative min-h-0 flex-1 overflow-x-hidden',
-              isStretchRoute ? 'flex min-h-0 flex-col overflow-hidden' : 'overflow-y-auto',
-            )}
-          >
-            <DashboardRouteGuard />
-          </div>
+          <WorkspaceDeskScreenProvider>
+            <DashboardTopHeader />
+            <div
+              className={cn(
+                'relative min-h-0 flex-1 overflow-x-hidden',
+                isStretchRoute ? 'flex min-h-0 flex-col overflow-hidden' : 'overflow-y-auto',
+              )}
+            >
+              <DashboardRouteGuard />
+            </div>
+          </WorkspaceDeskScreenProvider>
         </main>
       </div>
     </SidebarRailProvider>

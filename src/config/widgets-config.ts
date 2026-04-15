@@ -79,8 +79,8 @@ export const WIDGET_META: Record<WidgetId, { label: string; accent: string }> = 
  */
 export const ROLE_BENTO: Partial<Record<UserRole, BentoCell[]>> = {
   owner: [
-    { widgetId: 'income',        col: 1, row: 1, colSpan: 2, rowSpan: 2, slot: 'big'   },
-    { widgetId: 'funnel',        col: 3, row: 1, colSpan: 2,             slot: 'med'   },
+    { widgetId: 'funnel',        col: 1, row: 1, colSpan: 2, rowSpan: 2, slot: 'big'   },
+    { widgetId: 'income',        col: 3, row: 1, colSpan: 2,             slot: 'med'   },
     { widgetId: 'team',          col: 5, row: 1, colSpan: 2,             slot: 'med'   },
     { widgetId: 'plan_result',   col: 3, row: 2,                         slot: 'small' },
     { widgetId: 'deals',         col: 4, row: 2,                         slot: 'small' },

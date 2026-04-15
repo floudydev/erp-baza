@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { useSearchParams } from "react-router-dom"
 import {
   DndContext,
   DragOverlay,
@@ -13,9 +12,11 @@ import {
   type DragEndEvent,
   type DragStartEvent,
 } from "@dnd-kit/core"
-import { Filter, Search, X, Eye, LayoutList, LayoutGrid, Maximize2 } from "lucide-react"
+import { ArrowLeft, CheckCircle2, Clock, Filter, Search, UserCheck, X, Eye, Phone, MessageSquare, ListTodo, LayoutList, LayoutGrid } from "lucide-react"
 import { useLeads } from "@/context/LeadsContext"
 import { useAuth } from "@/context/AuthContext"
+import { useRolePermissions } from "@/hooks/useRolePermissions"
+import { LeadsSecretDistributionDialog } from "@/components/leads/LeadsSecretDistributionDialog"
 import type { Lead } from "@/types/leads"
 import { LEAD_STAGES, LEAD_STAGE_COLUMN } from "@/data/leads-mock"
 import {
@@ -43,7 +44,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { LeadHistoryTimeline } from "@/components/leads/LeadHistoryTimeline"
+import { useSearchParams } from "react-router-dom"
 import { cn } from "@/lib/utils"
 import "./leads-secret-table.css"
 
@@ -80,6 +83,19 @@ function getDeckVisualState(stageId: string, leads: Lead[]): "neutral" | "critic
   if (REJECTION_STAGE_IDS.has(stageId)) return "critical"
   if (leads.length === 0) return "neutral"
   return leads.some((lead) => getLeadProblemState(lead) === "neutral") ? "neutral" : "critical"
+}
+
+function managerLabel(managerId: string | null, managerNameById: Record<string, string>): string {
+  if (!managerId) return "Не назначен"
+  return managerNameById[managerId] ?? managerId
+}
+
+function stageTopArcPosition(index: number, total: number): { x: number; y: number } {
+  const ratio = total <= 1 ? 0 : index / (total - 1)
+  const x = 5 + ratio * 90
+  const arc = Math.sin(ratio * Math.PI)
+  const y = 14 - arc * 14
+  return { x, y }
 }
 
 function formatUsd(amount?: number | null): string {
@@ -145,16 +161,23 @@ export function LeadsCardTableView({
   selectedManagerId,
   onSelectedManagerIdChange,
   onClose,
+  onBack,
 }: {
   variant: LeadsCardTableViewVariant
   selectedManagerId: string
   onSelectedManagerIdChange: (id: string) => void
   onClose?: () => void
+  /** В режиме page — опциональная кнопка «Назад» */
+  onBack?: () => void
 }) {
   const { state, dispatch } = useLeads()
   const { currentUser } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
+  const { isRopOrAbove } = useRolePermissions()
   const isManager = currentUser?.role === "manager"
+  const [distributionOpen, setDistributionOpen] = useState(false)
+  // Кнопка видна РОПу+ или менеджеру назначенному дежурным в ручном режиме
+  const canOpenDistribution = isRopOrAbove || (isManager && state.manualDistributorId === currentUser?.id)
   const { leadPool, leadManagers } = state
   const [cursorByStageId, setCursorByStageId] = useState<Record<string, number>>({})
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null)
@@ -163,13 +186,14 @@ export function LeadsCardTableView({
   const [filterNoManager, setFilterNoManager] = useState(false)
   const [filterOverdue, setFilterOverdue] = useState(false)
 
-  // Для роли менеджера принудительно выставляем selectedManagerId
+  // Force selectedManagerId for manager role
   useEffect(() => {
     if (isManager && currentUser?.id && selectedManagerId !== currentUser.id) {
       onSelectedManagerIdChange(currentUser.id)
     }
   }, [isManager, currentUser?.id, selectedManagerId, onSelectedManagerIdChange])
   const [onlyCritical, setOnlyCritical] = useState(false)
+  const [showStats, setShowStats] = useState(false)
   const [dateFrom, setDateFrom] = useState<string>("")
   const [dateTo, setDateTo] = useState<string>("")
   const [historyOpen, setHistoryOpen] = useState(false)
@@ -225,7 +249,6 @@ export function LeadsCardTableView({
   const distributionFromUrl = searchParams.get("distribution")
   useEffect(() => {
     if (variant !== "page" || distributionFromUrl !== "1") return
-    // Показываем весь пул, но включаем именно чекбокс-фильтр «Без менеджера».
     if (!isManager) onSelectedManagerIdChange("_all")
     setFilterNoManager(true)
     setFilterNoTask(false)
@@ -320,6 +343,22 @@ export function LeadsCardTableView({
     return map
   }, [filteredLeads])
 
+  const totals = useMemo(() => {
+    const critical = filteredLeads.filter((lead) => getLeadProblemState(lead) === "critical").length
+    const totalCommission = filteredLeads.reduce((sum, lead) => sum + (lead.commissionUsd ?? 0), 0)
+    const criticalCommission = filteredLeads.reduce(
+      (sum, lead) =>
+        sum + (getLeadProblemState(lead) === "critical" ? (lead.commissionUsd ?? 0) : 0),
+      0
+    )
+    return {
+      total: filteredLeads.length,
+      critical,
+      totalCommission,
+      criticalCommission,
+    }
+  }, [filteredLeads])
+
   const dealerName =
     selectedManagerId === "_all"
       ? "Менеджеры: вся сеть"
@@ -349,6 +388,26 @@ export function LeadsCardTableView({
     selectedLeadId
       ? filteredLeads.find((lead) => lead.id === selectedLeadId) ?? fallbackLead
       : fallbackLead
+  const activeStage = activeLead
+    ? LEAD_STAGES.find((stage) => stage.id === activeLead.stageId) ?? null
+    : null
+  const activityDate = activeLead
+    ? new Date(activeLead.updatedAt ?? activeLead.createdAt)
+    : null
+  const activityLabel = activityDate
+    ? `${activityDate.toLocaleDateString("ru-RU", { day: "numeric", month: "short" })}, ${activityDate.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`
+    : "—"
+  const createdLabel = activeLead
+    ? new Date(activeLead.createdAt).toLocaleDateString("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      })
+    : "—"
+  const taskOk = activeLead ? activeLead.hasTask !== false : false
+  const managerOk = activeLead ? Boolean(activeLead.managerId) : false
+  const overdue = activeLead ? activeLead.taskOverdue === true : false
+  const activeLeadCommission = activeLead?.commissionUsd ?? null
 
   const stepStage = (stageId: string, leads: Lead[], direction: 1 | -1) => {
     if (leads.length === 0) return
@@ -459,7 +518,7 @@ export function LeadsCardTableView({
             >
               Только проблемные
             </DropdownMenuCheckboxItem>
-            <DropdownMenuSeparator className="border-[color:var(--hub-card-border)]" />
+            <DropdownMenuSeparator className="border-[rgba(242,207,141,0.2)]" />
             <DropdownMenuCheckboxItem
               checked={filterNoTask}
               onCheckedChange={(v) => setFilterNoTask(v === true)}
@@ -479,11 +538,24 @@ export function LeadsCardTableView({
               onCheckedChange={(v) => setFilterOverdue(v === true)}
               className="text-sm focus:bg-[rgba(77,53,24,0.45)] focus:text-[#f7e8c6]"
             >
-              Лиды с нарушением (просрочка задачи)
+              Просрочка по задаче
             </DropdownMenuCheckboxItem>
+            {!isManager && (
+              <>
+                <DropdownMenuSeparator className="border-[rgba(242,207,141,0.2)]" />
+                <DropdownMenuCheckboxItem
+                  checked={showStats}
+                  onCheckedChange={(v) => setShowStats(v === true)}
+                  className="text-sm focus:bg-[rgba(77,53,24,0.45)] focus:text-[#f7e8c6]"
+                >
+                  Показать общую статистику
+                </DropdownMenuCheckboxItem>
+              </>
+            )}
+            
             {(filterNoTask || filterNoManager || filterOverdue) && (
               <>
-                <DropdownMenuSeparator className="border-[color:var(--hub-card-border)]" />
+                <DropdownMenuSeparator className="border-[rgba(242,207,141,0.2)]" />
                 <div 
                   className="px-2 py-1.5 text-xs text-rose-300 font-medium cursor-pointer hover:bg-rose-950/40 hover:text-rose-200 transition-colors text-center"
                   onClick={() => {
@@ -513,6 +585,22 @@ export function LeadsCardTableView({
           </div>
         </div>
 
+        {canOpenDistribution && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setDistributionOpen(true)}
+            className="h-7 shrink-0 gap-1.5 px-2.5 text-[11px] font-medium border-[rgba(229,196,136,0.6)] bg-[rgba(68,43,18,0.5)] text-[#fcecc8] hover:border-[rgba(236,194,112,0.7)] hover:bg-[rgba(88,57,25,0.65)]"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-3.5 shrink-0">
+              <rect x="3" y="1" width="15" height="21" rx="2.2" />
+              <rect x="7" y="3" width="15" height="21" rx="2.2" />
+              <path d="M19.5 8.5l1.5 2.5-1.5 2.5-1.5-2.5 1.5-2.5z" fill="currentColor" stroke="none" />
+            </svg>
+            Распределение
+          </Button>
+        )}
+
         <Button
           variant="outline"
           size="sm"
@@ -535,7 +623,20 @@ export function LeadsCardTableView({
             Закрыть
           </Button>
         )}
+        {variant === "page" && onBack && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onBack}
+            className="ml-auto h-7 shrink-0 gap-1 px-2 text-[11px] font-medium border-[rgba(241,208,146,0.45)] bg-[rgba(51,35,18,0.66)] text-[rgba(247,232,198,0.86)] hover:bg-[rgba(88,57,25,0.74)]"
+          >
+            <ArrowLeft className="size-3" />
+            Назад
+          </Button>
+        )}
       </header>
+
+      <LeadsSecretDistributionDialog open={distributionOpen} onOpenChange={setDistributionOpen} />
 
       {viewMode === "list" && (
         <div className="relative z-10 min-h-0 flex-1 overflow-auto p-6" style={{ fontFamily: "Montserrat, sans-serif" }}>
@@ -549,12 +650,12 @@ export function LeadsCardTableView({
               <table className="w-full min-w-[640px] border-collapse">
                 <thead>
                   <tr className="border-b border-[rgba(243,209,139,0.2)] bg-[rgba(0,0,0,0.2)]">
-                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Этап</th>
-                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Лид</th>
-                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Менеджер</th>
-                    <th className="text-left text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Комиссия</th>
-                    <th className="text-center text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Задача</th>
-                    <th className="text-center text-[10px] font-normal uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Проср.</th>
+                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Этап</th>
+                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Лид</th>
+                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Менеджер</th>
+                    <th className="text-left text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3">Комиссия</th>
+                    <th className="text-center text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Задача</th>
+                    <th className="text-center text-[10px] font-bold uppercase tracking-widest text-[rgba(243,225,188,0.7)] px-4 py-3 w-20">Проср.</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[rgba(243,209,139,0.08)]">
@@ -585,7 +686,7 @@ export function LeadsCardTableView({
                         >
                           <td className="px-4 py-2.5">
                             <span className={cn(
-                              "text-[11px] font-normal",
+                              "text-[11px] font-semibold",
                               col === "rejection" ? "text-rose-300" : col === "success" ? "text-emerald-300" : "text-[rgba(243,225,188,0.85)]"
                             )}>
                               {stage?.name ?? "—"}
@@ -593,8 +694,8 @@ export function LeadsCardTableView({
                           </td>
                           <td className="px-4 py-2.5">
                             <span className={cn(
-                              "text-[12px] font-normal",
-                              isCritical ? "text-rose-200" : "text-[color:var(--app-text)]"
+                              "text-[12px] font-semibold",
+                              isCritical ? "text-rose-200" : "text-[#fcecc8]"
                             )}>
                               {lead.name ?? lead.id}
                             </span>
@@ -604,14 +705,14 @@ export function LeadsCardTableView({
                           </td>
                           <td className="px-4 py-2.5">
                             {lead.commissionUsd != null && lead.commissionUsd > 0 ? (
-                              <span className="text-[11px] font-normal text-[#ffe4a8]">{formatUsd(lead.commissionUsd)}</span>
+                              <span className="text-[11px] font-bold text-[#ffe4a8]">{formatUsd(lead.commissionUsd)}</span>
                             ) : (
                               <span className="text-[11px] text-[rgba(243,225,188,0.4)]">—</span>
                             )}
                           </td>
                           <td className="px-4 py-2.5 text-center">
                             <span className={cn(
-                              "text-[10px] font-normal uppercase",
+                              "text-[10px] font-bold uppercase",
                               lead.hasTask !== false ? "text-emerald-400" : "text-rose-400"
                             )}>
                               {lead.hasTask !== false ? "Да" : "Нет"}
@@ -619,7 +720,7 @@ export function LeadsCardTableView({
                           </td>
                           <td className="px-4 py-2.5 text-center">
                             <span className={cn(
-                              "text-[10px] font-normal uppercase",
+                              "text-[10px] font-bold uppercase",
                               lead.taskOverdue ? "text-rose-400" : "text-[rgba(243,225,188,0.5)]"
                             )}>
                               {lead.taskOverdue ? "Да" : "—"}
@@ -637,49 +738,193 @@ export function LeadsCardTableView({
       )}
 
       {viewMode === "poker" && (
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden" style={{ fontFamily: "Montserrat, sans-serif" }}>
-
-        {/* TOP ROW: in_progress stages — evenly across full width */}
-        <div className="flex shrink-0 items-start justify-evenly px-2 pt-2">
-          {IN_PROGRESS_STAGES.map((stage) => {
-            const leads = leadsByStage[stage.id] ?? []
-            const baseCursor = cursorByStageId[stage.id] ?? 0
-            const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
-            return (
-              <div key={stage.id} className="flex-1" style={{ maxWidth: 104 }}>
-                <StageDeckPile
-                  stageId={stage.id}
-                  stageLabel={stage.name}
-                  leads={leads}
-                  cursor={safeCursor}
-                  onStep={stepStage}
-                  onSelect={setSelectedLeadId}
-                  activeLeadId={activeLead?.id ?? null}
-                  showControls={leads.length > 1}
-                  dealOrderByLeadId={dealOrderByLeadId}
-                  dealSession={dealSession}
-                  enableDnD={enableDnD}
-                  onMoveLead={enableDnD ? handleMoveLead : undefined}
-                  micro
-                />
-              </div>
-            )
-          })}
-        </div>
-
-        {/* BOTTOM: 3-column grid — нижние карты по центру доступной высоты, история растёт */}
+      <div className="relative z-10 min-h-0 flex-1 overflow-auto">
         <div
-          className="min-h-0 flex-1 pb-2 px-3"
-          style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto minmax(0,1fr)", alignItems: "center", columnGap: "clamp(14px,2.4vw,28px)" }}
+          className="relative mx-auto h-full min-h-[780px] min-w-[1460px]"
+          style={{ fontFamily: "Montserrat, sans-serif" }}
         >
-          {/* Left: rejection — прижать к центру (justify-end) */}
-          <div className="flex min-w-0 items-end justify-end gap-2">
+          <div className="absolute left-8 right-8 top-0 h-[405px]">
+            {IN_PROGRESS_STAGES.map((stage, index) => {
+              const leads = leadsByStage[stage.id] ?? []
+              const baseCursor = cursorByStageId[stage.id] ?? 0
+              const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
+              const pos = stageTopArcPosition(index, IN_PROGRESS_STAGES.length)
+              return (
+                <div
+                  key={stage.id}
+                  className="absolute w-[104px]"
+                  style={{ left: `${pos.x}%`, top: `${pos.y}%`, transform: "translate(-50%, 0)" }}
+                >
+                  <StageDeckPile
+                    stageId={stage.id}
+                    stageLabel={stage.name}
+                    stageName={undefined}
+                    leads={leads}
+                    cursor={safeCursor}
+                    onStep={stepStage}
+                    onSelect={setSelectedLeadId}
+                    activeLeadId={activeLead?.id ?? null}
+                    showControls={leads.length > 1}
+                    showStats={showStats}
+                    dealOrderByLeadId={dealOrderByLeadId}
+                    dealSession={dealSession}
+                    enableDnD={enableDnD}
+                    onMoveLead={enableDnD ? handleMoveLead : undefined}
+                  />
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="absolute left-1/2 top-[56%] h-[360px] w-[1000px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-[rgba(243,209,139,0.44)] pointer-events-none shadow-[inset_0_0_0_1px_rgba(254,235,186,0.13),0_0_26px_rgba(232,192,122,0.08)]">
+            <div className="absolute inset-[20px] rounded-[50%] border border-[rgba(245,224,176,0.16)] border-dashed" />
+          </div>
+
+          <div className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 w-full max-w-[400px]">
+            {!showStats ? (
+              <div
+                className="w-full flex flex-col justify-center text-[#fff4d7] [text-shadow:_0_2px_8px_rgba(0,0,0,0.75),_0_1px_2px_rgba(0,0,0,0.9)]"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                <div className="flex w-full items-center justify-between gap-3 mb-1.5">
+                  <p className="text-[12px] font-extrabold uppercase tracking-widest text-[rgba(243,225,188,0.85)]">
+                    Расклад
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setHistoryOpen(true)}
+                    className="h-6 px-3 text-[10px] font-bold tracking-wide rounded-full border border-[rgba(244,211,147,0.4)] bg-[rgba(68,43,18,0.78)] text-[#fcecc8] hover:bg-[rgba(88,57,25,0.88)] hover:text-[#fff4d7] shadow-[inset_0_1px_0_rgba(255,235,190,0.18)]"
+                  >
+                    История
+                  </Button>
+                </div>
+                <p className="mb-3 text-[10px] font-medium text-[rgba(239,224,192,0.88)] w-full text-left">
+                  От: {createdLabel}
+                </p>
+                <div className="w-full flex flex-col items-center mb-3">
+                  <p className="line-clamp-2 text-center text-[22px] font-black leading-tight text-white mb-0.5">
+                    {activeLead?.name ?? "—"}
+                  </p>
+                  <p className="line-clamp-1 text-center text-[13px] font-semibold text-[#e7fff2]">
+                    {activeStage?.name ?? "Нет этапа"}
+                  </p>
+                </div>
+                <div className="w-full grid grid-cols-3 gap-3 mb-3">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="flex flex-col items-center gap-1 cursor-help">
+                        <CheckCircle2 className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", taskOk ? "text-[#9bf2ce]" : "text-rose-400")} />
+                        <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Задача</span>
+                        <span className={cn("text-[13px] font-black leading-none", taskOk ? "text-[#c8f0d8]" : "text-rose-300")}>{taskOk ? "Да" : "Нет"}</span>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" sideOffset={6} className="text-sm font-medium">Задача</TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="flex flex-col items-center gap-1 cursor-help">
+                        <UserCheck className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", managerOk ? "text-[#9bf2ce]" : "text-rose-400")} />
+                        <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Менеджер</span>
+                        <span className={cn("text-[13px] font-black leading-none", managerOk ? "text-[#c8f0d8]" : "text-rose-300")}>{managerOk ? "Да" : "Нет"}</span>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" sideOffset={6} className="text-sm font-medium">
+                      Менеджер: {activeLead ? managerLabel(activeLead.managerId, managerNameById) : "—"}
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="flex flex-col items-center gap-1 cursor-help">
+                        <Clock className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", overdue ? "text-rose-400" : "text-[#9bf2ce]")} />
+                        <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Проср.</span>
+                        <span className={cn("text-[13px] font-black leading-none", overdue ? "text-rose-300" : "text-[#c8f0d8]")}>{overdue ? "Да" : "Нет"}</span>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" sideOffset={6} className="text-sm font-medium">Просрочка по задаче</TooltipContent>
+                  </Tooltip>
+                </div>
+
+                {/* Action buttons */}
+                {activeLead && (
+                  <div className="w-full flex items-center justify-center gap-3 mb-3">
+                    <button
+                      type="button"
+                      className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl border border-[rgba(243,209,139,0.3)] bg-[rgba(18,45,36,0.7)] text-[rgba(243,225,188,0.85)] hover:bg-[rgba(18,65,46,0.9)] hover:border-[rgba(243,225,188,0.5)] transition-colors"
+                      title="Позвонить"
+                    >
+                      <Phone className="size-4" />
+                      <span className="text-[8px] uppercase tracking-widest font-bold">Звонок</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl border border-[rgba(243,209,139,0.3)] bg-[rgba(18,45,36,0.7)] text-[rgba(243,225,188,0.85)] hover:bg-[rgba(18,65,46,0.9)] hover:border-[rgba(243,225,188,0.5)] transition-colors"
+                      title="Написать"
+                    >
+                      <MessageSquare className="size-4" />
+                      <span className="text-[8px] uppercase tracking-widest font-bold">Написать</span>
+                    </button>
+                    <button
+                      onClick={() => { setHistoryInitialMode("task"); setHistoryOpen(true) }}
+                      className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl border border-[rgba(243,209,139,0.3)] bg-[rgba(18,45,36,0.7)] text-[rgba(243,225,188,0.85)] hover:bg-[rgba(18,65,46,0.9)] hover:border-[rgba(243,225,188,0.5)] transition-colors"
+                      title="Поставить задачу"
+                    >
+                      <ListTodo className="size-4" />
+                      <span className="text-[8px] uppercase tracking-widest font-bold">Задача</span>
+                    </button>
+                  </div>
+                )}
+
+                <div className="w-full flex items-center justify-between border-t border-[rgba(243,209,139,0.25)] pt-2.5">
+                  <div className="text-left">
+                    <p className="text-[9px] font-semibold uppercase tracking-widest text-[rgba(243,225,188,0.85)] mb-0.5">Прогресс</p>
+                    <p className="text-[13px] font-bold leading-none text-[#fff0cb]">{activityLabel}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[9px] font-semibold uppercase tracking-widest text-[rgba(243,225,188,0.85)] mb-0.5">Комиссия</p>
+                    <p className="text-[16px] font-bold leading-none text-[#ffe4a8]">{formatUsd(activeLeadCommission)}</p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div
+                className="grid grid-cols-2 gap-x-8 gap-y-3 rounded-[12px] border border-[rgba(242,210,146,0.35)] bg-[rgba(18,45,36,0.96)] px-6 py-4 text-[#f2e4c1] shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                <p className="col-span-2 mb-1 text-center text-[10px] font-bold uppercase tracking-widest text-[rgba(249,230,190,0.95)]">Количество по всем этапам</p>
+                <div className="text-center">
+                  <p className="mb-0.5 text-[11px] uppercase tracking-widest text-[rgba(249,230,190,0.9)]">Всего лидов</p>
+                  <p className="text-[24px] font-black leading-none text-white">{totals.total}</p>
+                </div>
+                <div className="text-center">
+                  <p className="mb-0.5 text-[11px] uppercase tracking-widest text-rose-200/80">Проблемные</p>
+                  <p className="text-[24px] font-black leading-none text-rose-200">{totals.critical}</p>
+                </div>
+                <div className="text-center">
+                  <p className="mb-0.5 text-[11px] uppercase tracking-widest text-[rgba(249,230,190,0.9)]">Доля проблемных</p>
+                  <p className="text-[24px] font-black leading-none text-[#ffeab4]">
+                    {totals.total > 0 ? Math.round((totals.critical / totals.total) * 100) : 0}%
+                  </p>
+                </div>
+                <div className="text-center">
+                  <p className="mb-0.5 text-[11px] uppercase tracking-widest text-[rgba(249,230,190,0.9)]">Комиссия</p>
+                  <p className="text-[24px] font-black leading-none text-[#c8f0d8]">{formatUsd(totals.totalCommission)}</p>
+                </div>
+                <div className="col-span-2 pt-1 text-center border-t border-[rgba(243,209,139,0.25)] mt-1">
+                  <p className="mb-0.5 text-[11px] uppercase tracking-widest text-rose-200/80">Комиссия по проблемным</p>
+                  <p className="text-[20px] font-black leading-none text-rose-200">{formatUsd(totals.criticalCommission)}</p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="absolute bottom-10 left-10 flex items-end gap-5">
             {REJECTION_STAGES.map((stage) => {
               const leads = leadsByStage[stage.id] ?? []
               const baseCursor = cursorByStageId[stage.id] ?? 0
               const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
               return (
-                <div key={stage.id} style={{ width: 90 }}>
+                <div key={stage.id} className="w-[104px]">
                   <StageDeckPile
                     stageId={stage.id}
                     stageLabel={stage.name}
@@ -689,8 +934,8 @@ export function LeadsCardTableView({
                     onSelect={setSelectedLeadId}
                     activeLeadId={activeLead?.id ?? null}
                     showControls={leads.length > 1}
+                    showStats={showStats}
                     compact
-                    micro
                     dealOrderByLeadId={dealOrderByLeadId}
                     dealSession={dealSession}
                     enableDnD={enableDnD}
@@ -701,55 +946,13 @@ export function LeadsCardTableView({
             })}
           </div>
 
-          {/* Center: history + dealer */}
-          <div className="flex min-h-0 shrink-0 flex-col items-stretch justify-end" style={{ gap: 4, width: 420 }}>
-            <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-slate-900 shadow-2xl" style={{ maxHeight: 400 }}>
-              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-1">
-                <div className="flex min-w-0 flex-col">
-                  <p className="truncate text-[11px] font-normal leading-tight tracking-tight text-slate-900">
-                    {activeLead ? (activeLead.name ?? activeLead.id) : "Карточка лида"}
-                  </p>
-                  {activeLead && (
-                    <p className="truncate text-[9px] leading-tight text-slate-500">
-                      {LEAD_STAGES.find((s) => s.id === activeLead.stageId)?.name ?? activeLead.stageId}
-                    </p>
-                  )}
-                </div>
-                <button
-                  onClick={() => { setHistoryInitialMode("comment"); setHistoryOpen(true) }}
-                  className="flex size-5 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-700"
-                  title="Развернуть карточку"
-                >
-                  <Maximize2 className="size-3" />
-                </button>
-              </div>
-              <div className="min-h-0 flex-1 overflow-y-auto">
-                {activeLead
-                  ? <LeadHistoryTimeline leadId={activeLead.id} initialInputType="comment" />
-                  : (
-                    <div className="flex h-full items-center justify-center">
-                      <p className="text-[11px] text-slate-400">Кликните на карту лида</p>
-                    </div>
-                  )}
-              </div>
-            </div>
-            <div className="v2-dealer-block mx-auto flex h-[40px] shrink-0 items-center gap-2 px-3 py-1">
-              <span className="v2-dealer-avatar" style={{ width: 24, height: 24, fontSize: 9 }}>{managerInitials(dealerName || "MN")}</span>
-              <div className="min-w-0">
-                <p className="text-[8px] font-normal uppercase tracking-wide text-[rgba(247,229,189,0.82)]">Менеджер</p>
-                <p className="truncate text-[13px] font-normal leading-tight text-[#ffefca]">{dealerName}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: success — прижать к центру (justify-start) */}
-          <div className="flex min-w-0 items-end justify-start gap-2">
+          <div className="absolute bottom-10 right-10 flex items-end gap-5">
             {SUCCESS_STAGES.map((stage) => {
               const leads = leadsByStage[stage.id] ?? []
               const baseCursor = cursorByStageId[stage.id] ?? 0
               const safeCursor = leads.length > 0 ? baseCursor % leads.length : 0
               return (
-                <div key={stage.id} style={{ width: 90 }}>
+                <div key={stage.id} className="w-[104px]">
                   <StageDeckPile
                     stageId={stage.id}
                     stageLabel={stage.name}
@@ -759,8 +962,8 @@ export function LeadsCardTableView({
                     onSelect={setSelectedLeadId}
                     activeLeadId={activeLead?.id ?? null}
                     showControls={leads.length > 1}
+                    showStats={showStats}
                     compact
-                    micro
                     dealOrderByLeadId={dealOrderByLeadId}
                     dealSession={dealSession}
                     enableDnD={enableDnD}
@@ -769,6 +972,16 @@ export function LeadsCardTableView({
                 </div>
               )
             })}
+          </div>
+
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
+            <div className="v2-dealer-block flex h-[66px] min-w-[208px] items-center gap-2 px-3 py-2">
+              <span className="v2-dealer-avatar">{managerInitials(dealerName || "MN")}</span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[rgba(247,229,189,0.82)]">Менеджер</p>
+                <p className="truncate text-[16px] font-semibold leading-tight text-[#ffefca]">{dealerName}</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -797,10 +1010,10 @@ export function LeadsCardTableView({
       {wrapWithDnD(tableContent)}
 
       <Dialog open={historyOpen} onOpenChange={(open) => { setHistoryOpen(open); if (!open) setHistoryInitialMode("comment") }}>
-        <DialogContent className="sm:max-w-5xl w-full h-[90vh] max-h-[900px] flex flex-col p-0 border-none bg-slate-50 text-slate-900 shadow-2xl overflow-hidden rounded-xl">
+        <DialogContent className="sm:max-w-5xl w-full h-[90vh] max-h-[900px] flex flex-col p-0 border-none bg-slate-50 shadow-2xl overflow-hidden rounded-xl">
           <DialogHeader className="shrink-0 px-6 py-5 border-b border-slate-200 bg-white flex flex-row items-center justify-between">
             <div className="flex flex-col gap-1">
-              <DialogTitle className="text-xl font-normal tracking-tight text-slate-900">
+              <DialogTitle className="text-xl font-bold tracking-tight text-slate-900">
                 Карточка лида
               </DialogTitle>
               <DialogDescription className="text-sm font-medium text-slate-500">
@@ -810,7 +1023,7 @@ export function LeadsCardTableView({
 
             {activeLead && !isManager && (
               <div className="flex items-center gap-3 mr-8">
-                <span className="text-xs font-normal uppercase tracking-wide text-slate-500">
+                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   Передать:
                 </span>
                 <Select
@@ -823,10 +1036,10 @@ export function LeadsCardTableView({
                     setTransferConfirm({ newManagerId, newManagerName })
                   }}
                 >
-                  <SelectTrigger className="h-9 w-[220px] border-slate-200 bg-white text-sm text-slate-900">
+                  <SelectTrigger className="h-9 w-[220px] bg-white border-slate-200 text-sm">
                     <SelectValue placeholder="Выберите менеджера" />
                   </SelectTrigger>
-                  <SelectContent className="border-slate-200 bg-white text-slate-900">
+                  <SelectContent>
                     <SelectItem value="unassigned" className="text-slate-500 italic">Выберите менеджера</SelectItem>
                     {leadManagers.map((mgr) => (
                       <SelectItem key={mgr.id} value={mgr.id}>
@@ -846,10 +1059,10 @@ export function LeadsCardTableView({
 
       {/* Подтверждение передачи лида */}
       <Dialog open={!!transferConfirm} onOpenChange={(open) => { if (!open) setTransferConfirm(null) }}>
-        <DialogContent className="sm:max-w-md bg-white text-slate-900">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-slate-900">Передать лида?</DialogTitle>
-            <DialogDescription className="text-slate-600">
+            <DialogTitle>Передать лида?</DialogTitle>
+            <DialogDescription>
               {transferConfirm && activeLead && (
                 transferConfirm.newManagerId
                   ? <>Вы уверены, что хотите передать лида <strong>{activeLead.name ?? activeLead.id}</strong> менеджеру <strong>{transferConfirm.newManagerName}</strong>?</>
@@ -909,8 +1122,8 @@ function StageDeckPile({
   onSelect,
   activeLeadId,
   showControls,
+  showStats,
   compact = false,
-  micro = false,
   dealOrderByLeadId = {},
   dealSession = 0,
   enableDnD = false,
@@ -925,27 +1138,26 @@ function StageDeckPile({
   onSelect: (leadId: string) => void
   activeLeadId: string | null
   showControls: boolean
+  showStats: boolean
   dealOrderByLeadId?: Record<string, number>
   dealSession?: number
   compact?: boolean
-  micro?: boolean
   enableDnD?: boolean
   onMoveLead?: (leadId: string, newStageId: string) => void
 }) {
   const cards = visibleLeadCards(leads, cursor)
   const hiddenCount = Math.max(0, leads.length - cards.length)
-  const hiddenLayers = Math.min(compact ? 5 : micro ? 6 : 10, hiddenCount)
+  const hiddenLayers = Math.min(compact ? 7 : 10, hiddenCount)
   const deckTone = getDeckVisualState(stageId, leads)
 
   const totalLeads = leads.length
   const criticalLeads = leads.filter((lead) => getLeadProblemState(lead) === "critical").length
   const columnCommission = leads.reduce((sum, lead) => sum + (lead.commissionUsd ?? 0), 0)
 
-  const cardWidth = micro ? (compact ? 88 : 100) : compact ? 76 : 95
-  const cardHeight = micro ? (compact ? 120 : 136) : compact ? 114 : 142
-  const cardStep = micro ? (compact ? 22 : 24) : compact ? 22 : 27
-  const layerGap = micro ? 1.5 : compact ? 2 : 3
-  const pileHeight = hiddenLayers * layerGap + 4 + cardHeight + (compact ? 6 : 8)
+  const cardWidth = compact ? 76 : 95
+  const cardHeight = compact ? 114 : 142
+  const cardStep = compact ? 22 : 27
+  const pileHeight = hiddenLayers * (compact ? 2 : 3) + 4 + cardHeight + (compact ? 6 : 8)
 
   const columnId = LEAD_STAGE_COLUMN[stageId] ?? "in_progress"
   const [showLocalStats, setShowLocalStats] = useState(false)
@@ -958,7 +1170,7 @@ function StageDeckPile({
   return (
     <>
       <div>
-        {!compact && !micro && (
+        {!compact && (
           <div className="mb-1 flex justify-center">
             <button
               onClick={() => setShowLocalStats((v) => !v)}
@@ -969,62 +1181,60 @@ function StageDeckPile({
             </button>
           </div>
         )}
-        <div className={cn("relative z-20 flex items-center justify-center gap-1", micro ? "mb-1.5 h-5" : "mb-3 h-6")}>
+        <div className="relative z-20 mb-3 flex h-6 items-center justify-center gap-1.5">
           {showControls ? (
             <>
               <button
                 type="button"
                 onClick={() => onStep(stageId, leads, -1)}
-                className={cn("v2-stage-nav-btn px-1", micro ? "h-4 min-w-[26px] text-[10px]" : "h-5 min-w-[32px] text-[11px]")}
+                className="v2-stage-nav-btn h-5 min-w-[32px] px-1 text-[11px]"
               >
                 &#8249;&#8249;
               </button>
               <button
                 type="button"
                 onClick={() => onStep(stageId, leads, 1)}
-                className={cn("v2-stage-nav-btn px-1", micro ? "h-4 min-w-[26px] text-[10px]" : "h-5 min-w-[32px] text-[11px]")}
+                className="v2-stage-nav-btn h-5 min-w-[32px] px-1 text-[11px]"
               >
                 &#8250;&#8250;
               </button>
             </>
           ) : (
             <>
-              <span className={cn("opacity-0", micro ? "h-4 min-w-[26px]" : "h-5 min-w-[32px]")}>&#8249;&#8249;</span>
-              <span className={cn("opacity-0", micro ? "h-4 min-w-[26px]" : "h-5 min-w-[32px]")}>&#8250;&#8250;</span>
+              <span className="h-5 min-w-[32px] opacity-0">&#8249;&#8249;</span>
+              <span className="h-5 min-w-[32px] opacity-0">&#8250;&#8250;</span>
             </>
           )}
         </div>
-        <div className={cn("flex items-center justify-center", micro ? "mb-1 h-8" : compact ? "mb-2 h-8" : "mb-2 h-5")}>
+        <div className={cn("mb-2 flex items-center justify-center", compact ? "h-8" : "h-5")}>
           <p
             className={cn(
-              "text-center font-normal text-[#f2dfb6]",
-              micro
-                ? "text-[9px] uppercase leading-tight tracking-[0.015em] break-words"
-                : compact
-                  ? hasCompactStageLabel
-                    ? "line-clamp-2 text-[10px] leading-tight tracking-[0.01em]"
-                    : "line-clamp-2 text-[11px] tracking-wide"
-                  : hasCompactStageLabel
-                    ? "text-[10px] uppercase leading-tight tracking-[0.04em]"
-                    : "text-[11px] uppercase tracking-wide"
+              "text-center font-bold text-[#f2dfb6]",
+              compact
+                ? hasCompactStageLabel
+                  ? "line-clamp-2 text-[10px] leading-tight tracking-[0.01em]"
+                  : "line-clamp-2 text-[11px] tracking-wide"
+                : hasCompactStageLabel
+                  ? "text-[10px] uppercase leading-tight tracking-[0.04em]"
+                  : "text-[11px] uppercase tracking-wide"
             )}
           >
             {stageLabel}
           </p>
         </div>
-        {!compact && showLocalStats && (
+        {!compact && (showStats || showLocalStats) && (
           <div className="mb-1 flex flex-col items-center gap-0.5 [text-shadow:_0_1px_3px_rgba(0,0,0,0.7)]">
-            <div className="flex items-center gap-3.5 text-[11px] font-normal leading-none text-[#f7ecd4]">
+            <div className="flex items-center gap-3.5 text-[11px] font-semibold leading-none text-[#f7ecd4]">
               <span>Всего: {totalLeads}</span>
               <span className="text-rose-300">Пробл: {criticalLeads}</span>
             </div>
             <span
               className={cn(
-                "rounded px-1.5 py-0.5 text-[10px] font-normal leading-none",
+                "rounded px-1.5 py-0.5 text-[10px] font-bold leading-none",
                 criticalLeads / Math.max(totalLeads, 1) > 0.5
                   ? "bg-rose-600 text-white"
                   : criticalLeads / Math.max(totalLeads, 1) > 0.25
-                    ? "bg-[color-mix(in_srgb,var(--gold-dark)_70%,transparent)] text-[color:var(--app-text)] border border-[color:var(--hub-card-border-hover)]"
+                    ? "bg-[rgba(88,57,25,0.88)] text-[#fcecc8] border border-[rgba(244,214,150,0.55)]"
                     : "bg-[rgba(24,106,78,0.84)] text-[#e7ffef] border border-[rgba(150,255,217,0.62)]"
               )}
             >
@@ -1034,14 +1244,13 @@ function StageDeckPile({
         )}
         {stageName && (
           <div className="flex h-8 items-start justify-center">
-            <p className="line-clamp-2 text-center text-[11px] font-normal leading-tight text-[#f2dfb6]">
+            <p className="line-clamp-2 text-center text-[11px] font-semibold leading-tight text-[#f2dfb6]">
               {stageName}
             </p>
           </div>
         )}
       </div>
-      {!micro && <div className="mb-4" />}
-      {micro && <div className="mb-1" />}
+      <div className="mb-4" />
 
       <div
         ref={enableDnD ? setDroppableRef : undefined}
@@ -1055,14 +1264,14 @@ function StageDeckPile({
               aria-hidden
               className={cn(
                 "absolute shadow-[0_3px_8px_rgba(0,0,0,0.25)]",
-                micro ? "rounded-[10px]" : compact ? "rounded-[11px]" : "rounded-[14px]",
+                compact ? "rounded-[11px]" : "rounded-[14px]",
                 "v2-card-back",
                 deckTone === "critical" && "border-rose-300/90"
               )}
               style={{
                 width: cardWidth,
                 height: cardHeight,
-                top: layerIndex * layerGap,
+                top: layerIndex * (compact ? 2 : 3),
                 left: 0,
                 zIndex: layerIndex + 1,
               }}
@@ -1089,7 +1298,6 @@ function StageDeckPile({
               activeLeadId={activeLeadId}
               columnId={columnId}
               hiddenLayers={hiddenLayers}
-              layerGap={layerGap}
               cardStep={cardStep}
               cardIndex={cardIndex}
               delayMs={delayMs}
@@ -1102,16 +1310,16 @@ function StageDeckPile({
         {leads.length === 0 && (
           <span
             className={cn(
-              "v2-card-empty absolute opacity-60",
-              micro ? "rounded-[10px]" : compact ? "rounded-[11px]" : "rounded-[14px]"
+              "v2-card-back absolute border border-dashed border-[rgba(238,209,152,0.4)] opacity-60",
+              compact ? "rounded-[11px]" : "rounded-[14px]"
             )}
             style={{ width: cardWidth, height: cardHeight, top: 0, left: 0 }}
           />
         )}
       </div>
 
-      {!compact && showLocalStats && columnCommission > 0 && (
-        <div className="mt-0.5 text-center text-[13px] font-normal leading-none text-[color:var(--app-text)] [text-shadow:_0_1px_3px_rgba(0,0,0,0.75)]">
+      {!compact && (showStats || showLocalStats) && columnCommission > 0 && (
+        <div className="mt-0.5 text-center text-[13px] font-bold leading-none text-[#fcecc8] [text-shadow:_0_1px_3px_rgba(0,0,0,0.75)]">
           {formatUsd(columnCommission)}
         </div>
       )}
@@ -1130,7 +1338,6 @@ function StageDeckCard({
   activeLeadId,
   columnId,
   hiddenLayers,
-  layerGap,
   cardStep,
   cardIndex,
   delayMs,
@@ -1147,7 +1354,6 @@ function StageDeckCard({
   activeLeadId: string | null
   columnId: string
   hiddenLayers: number
-  layerGap: number
   cardStep: number
   cardIndex: number
   delayMs: number
@@ -1158,7 +1364,7 @@ function StageDeckCard({
     draggable ? { id: lead.id, data: { lead, fromStageId: stageId } } : { id: `noop-${lead.id}-${stageId}` }
   )
 
-  const topOffset = hiddenLayers * layerGap + 4 + cardIndex * cardStep
+  const topOffset = hiddenLayers * (compact ? 2 : 3) + 4 + cardIndex * cardStep
 
   const cardEl = (
     <button
@@ -1167,8 +1373,8 @@ function StageDeckCard({
       type="button"
       onClick={() => onSelect(lead.id)}
       className={cn(
-        "absolute overflow-hidden text-center shadow-[0_4px_10px_rgba(0,0,0,0.26)] v2-card-face",
-        cardWidth <= 88 ? "rounded-[10px] px-1 py-1" : compact ? "rounded-[11px] px-1.5 py-1.5" : "rounded-[14px] px-1.5 py-1.5",
+        "absolute overflow-hidden px-1.5 py-1.5 text-center shadow-[0_4px_10px_rgba(0,0,0,0.26)] v2-card-face",
+        compact ? "rounded-[11px]" : "rounded-[14px]",
         isCritical && "is-critical",
         activeLeadId === lead.id && "ring-2 ring-[rgba(243,209,139,0.6)]",
         draggable && "cursor-grab active:cursor-grabbing",
@@ -1190,7 +1396,7 @@ function StageDeckCard({
       {isCritical && (
         <span
           aria-hidden
-          className={cn("pointer-events-none absolute inset-0", cardWidth <= 88 ? "rounded-[10px]" : compact ? "rounded-[11px]" : "rounded-[14px]")}
+          className={cn("pointer-events-none absolute inset-0", compact ? "rounded-[11px]" : "rounded-[14px]")}
           style={{
             background:
               "repeating-linear-gradient(145deg,rgba(251,113,133,0.09) 0px,rgba(251,113,133,0.09) 3px,transparent 3px,transparent 16px)",
@@ -1199,21 +1405,21 @@ function StageDeckCard({
         />
       )}
       {!isFrontCard && (
-        <span className={cn("relative z-10 absolute left-1 right-1 top-1 rounded-[4px] border border-[rgba(217,201,171,0.5)] bg-[#f8f4ec]/95 px-1 py-0.5 font-medium leading-none text-black", cardWidth <= 88 ? "text-[9px]" : "text-[10px]")}>
+        <span className="relative z-10 absolute left-1 right-1 top-1 rounded-[4px] border border-[rgba(217,201,171,0.5)] bg-[#f8f4ec]/95 px-1 py-0.5 text-[10px] font-medium leading-none text-black">
           <span className="block truncate">{lead.name ?? lead.id}</span>
         </span>
       )}
       <p
         className={cn(
           "relative z-10 font-medium leading-tight text-black",
-          cardWidth <= 88 ? "mt-1.5 text-[10px]" : compact ? "mt-2 text-[11px]" : "mt-4 text-[13px]",
+          compact ? "mt-2 text-[11px]" : "mt-4 text-[13px]",
           isFrontCard ? "line-clamp-3 whitespace-normal break-words" : "line-clamp-2"
         )}
       >
         {lead.name ?? lead.id}
       </p>
       {columnId === "in_progress" && lead.commissionUsd != null && (
-        <p className={cn("relative z-10 font-medium text-black", cardWidth <= 88 ? "mt-0 text-[8px]" : compact ? "mt-0.5 text-[9px]" : "mt-1 text-[10px]")}>
+        <p className={cn("relative z-10 font-medium text-black", compact ? "mt-0.5 text-[9px]" : "mt-1 text-[10px]")}>
           {formatUsd(lead.commissionUsd)}
         </p>
       )}

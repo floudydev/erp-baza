@@ -12,7 +12,7 @@ export default function CRMPage() {
     },
     {
       icon: <Sparkles size={20} color="#c9a84c" />,
-      title: 'Модная CRM',
+      title: 'Классическая CRM',
       description: '',
       externalUrl: 'https://crm.baza.sale/',
     },

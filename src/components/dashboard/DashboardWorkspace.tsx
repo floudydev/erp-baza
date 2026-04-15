@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/context/AuthContext'
+import { useWorkspaceDeskScreen } from '@/context/WorkspaceDeskScreenContext'
 import {
   getVisibleDashboardRailItems,
   isDashboardPathAllowedForRole,
@@ -324,6 +325,7 @@ function MiniBar({ pct, color }: { pct: number; color: string }) {
 
 export function DashboardWorkspace() {
   const { currentUser } = useAuth()
+  const { activeScreen } = useWorkspaceDeskScreen()
   const { state } = useLeads()
   const { allArticles } = useNewsFeed()
 
@@ -434,7 +436,6 @@ export function DashboardWorkspace() {
 
   /* ── состояние интерфейса ── */
 
-  const [activeScreen, setActiveScreen] = useState<1 | 2>(1)
   const [selectedNews, setSelectedNews] = useState<NewsArticle | null>(null)
   const [mainTab, setMainTab] = useState<'tasks' | 'leads'>('tasks')
   const [deskMotivationTab, setDeskMotivationTab] = useState<'game' | 'quality' | 'quant'>('game')
@@ -591,26 +592,6 @@ export function DashboardWorkspace() {
 
   return (
     <div className="flex h-full w-full min-w-0 flex-col overflow-hidden">
-      {/* ── переключатель экранов ── */}
-      <div className="flex shrink-0 items-center gap-1.5 pb-1.5 pt-0.5 sm:pb-2 sm:pt-1">
-        <span className="mr-0.5 text-[11px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-muted)]">Экран</span>
-        {([1, 2] as const).map((n) => (
-          <button
-            key={n}
-            type="button"
-            onClick={() => setActiveScreen(n)}
-            className={cn(
-              'flex size-7 items-center justify-center rounded-lg border text-[14px] font-normal transition-colors',
-              activeScreen === n
-                ? 'border-[color:color-mix(in_srgb,var(--gold)_60%,transparent)] bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] text-[color:var(--workspace-text)]'
-                : 'border-[color:var(--workspace-row-border)] text-[color:var(--workspace-text-muted)] hover:bg-[rgba(255,255,255,0.04)] hover:text-[color:var(--workspace-text)]',
-            )}
-          >
-            {n}
-          </button>
-        ))}
-      </div>
-
       {activeScreen === 1 && (
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 overflow-hidden lg:grid-cols-[minmax(240px,1.12fr)_minmax(260px,1.38fr)_minmax(240px,1.12fr)] lg:items-stretch lg:gap-2.5">
       {/* ╔══════════════════════════════════════════╗
@@ -872,7 +853,7 @@ export function DashboardWorkspace() {
          ║  2–4. Центр: календарь + планы (оверлей дел) ║
          ╚══════════════════════════════════════════╝ */}
       <div className="order-3 flex h-full min-h-0 flex-col gap-1.5 lg:order-3">
-      <HubWidgetShell accent="rgba(96,165,250,0.6)" className="flex min-h-0 flex-[1.1] flex-col rounded-xl">
+      <HubWidgetShell accent="rgba(96,165,250,0.6)" className="flex min-h-0 flex-[1.45] flex-col rounded-xl">
         <WidgetHeader
           icon={<CalendarDays className="size-5" strokeWidth={2} />}
           title="Календарь"
@@ -938,7 +919,7 @@ export function DashboardWorkspace() {
       {/* ╔══════════════════════════════════════════╗
          ║  4. ПЛАНЫ + СТРИК (нижняя половина центра)  ║
          ╚══════════════════════════════════════════╝ */}
-      <HubWidgetShell accent="rgba(251,146,60,0.6)" className="flex min-h-0 flex-1 flex-col rounded-xl">
+      <HubWidgetShell accent="rgba(251,146,60,0.6)" className="flex min-h-0 flex-[0.72] flex-col rounded-xl">
         <WidgetHeader
           icon={<Target className="size-5" strokeWidth={2} />}
           title="Планы и мотивация"

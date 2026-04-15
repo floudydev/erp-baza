@@ -38,6 +38,7 @@ const EVENT_TYPE_LABELS = {
 const today = new Date()
 const pad = (n: number) => String(n).padStart(2, '0')
 const fmt = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+type ViewMode = 'month' | 'week' | 'day'
 
 function getDaysInMonth(year: number, month: number) {
   return new Date(year, month + 1, 0).getDate()
@@ -46,6 +47,18 @@ function getFirstDayOfWeek(year: number, month: number) {
   const d = new Date(year, month, 1).getDay()
   return d === 0 ? 6 : d - 1
 }
+function startOfWeek(date: Date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate())
+  const weekday = d.getDay()
+  const mondayOffset = weekday === 0 ? -6 : 1 - weekday
+  d.setDate(d.getDate() + mondayOffset)
+  return d
+}
+function addDays(date: Date, days: number) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate())
+  d.setDate(d.getDate() + days)
+  return d
+}
 
 /** Высота области — заполняет оставшееся пространство (хедер убран, кнопка назад ~40px) */
 const VIEWPORT_H = 'calc(100vh - 40px)'
@@ -53,6 +66,7 @@ const VIEWPORT_H = 'calc(100vh - 40px)'
 export function CalendarPage() {
   const [viewDate, setViewDate] = useState(new Date(today.getFullYear(), today.getMonth(), 1))
   const [selectedDate, setSelectedDate] = useState(fmt(today))
+  const [viewMode, setViewMode] = useState<ViewMode>('month')
 
   const year = viewDate.getFullYear()
   const month = viewDate.getMonth()
@@ -71,16 +85,67 @@ export function CalendarPage() {
 
   const eventsForDate = (date: string) => CALENDAR_EVENTS_MOCK.filter(e => e.date === date)
   const selectedEvents = eventsForDate(selectedDate)
+  const selectedDateObj = new Date(`${selectedDate}T12:00:00`)
+  const weekDates = useMemo(() => {
+    const weekStart = startOfWeek(viewDate)
+    return Array.from({ length: 7 }, (_, i) => fmt(addDays(weekStart, i)))
+  }, [viewDate])
+  const periodEvents = useMemo(() => {
+    if (viewMode === 'day') return eventsForDate(selectedDate)
+    if (viewMode === 'week') {
+      const dates = new Set(weekDates)
+      return CALENDAR_EVENTS_MOCK.filter(e => dates.has(e.date))
+    }
+    return CALENDAR_EVENTS_MOCK.filter(e => {
+      const d = new Date(`${e.date}T12:00:00`)
+      return d.getFullYear() === year && d.getMonth() === month
+    })
+  }, [viewMode, selectedDate, weekDates, year, month])
+  const reportByType = useMemo(
+    () =>
+      periodEvents.reduce<Record<keyof typeof EVENT_TYPE_COLORS, number>>(
+        (acc, event) => {
+          acc[event.type] += 1
+          return acc
+        },
+        { showing: 0, meeting: 0, call: 0, signing: 0 },
+      ),
+    [periodEvents],
+  )
 
-  function prevMonth() {
+  function prevPeriod() {
+    if (viewMode === 'day') {
+      const nextSelected = addDays(selectedDateObj, -1)
+      setSelectedDate(fmt(nextSelected))
+      setViewDate(nextSelected)
+      return
+    }
+    if (viewMode === 'week') {
+      const nextSelected = addDays(selectedDateObj, -7)
+      setSelectedDate(fmt(nextSelected))
+      setViewDate(nextSelected)
+      return
+    }
     setViewDate(d => new Date(d.getFullYear(), d.getMonth() - 1, 1))
   }
-  function nextMonth() {
+  function nextPeriod() {
+    if (viewMode === 'day') {
+      const nextSelected = addDays(selectedDateObj, 1)
+      setSelectedDate(fmt(nextSelected))
+      setViewDate(nextSelected)
+      return
+    }
+    if (viewMode === 'week') {
+      const nextSelected = addDays(selectedDateObj, 7)
+      setSelectedDate(fmt(nextSelected))
+      setViewDate(nextSelected)
+      return
+    }
     setViewDate(d => new Date(d.getFullYear(), d.getMonth() + 1, 1))
   }
   function goToday() {
     const t = new Date()
-    setViewDate(new Date(t.getFullYear(), t.getMonth(), 1))
+    setViewDate(new Date(t.getFullYear(), t.getMonth(), t.getDate()))
     setSelectedDate(fmt(t))
   }
 
@@ -92,6 +157,24 @@ export function CalendarPage() {
     if (isToday) return 'var(--workspace-cal-chip-bg)'
     return 'var(--workspace-cal-cell-fill)'
   }
+  const periodTitle =
+    viewMode === 'month'
+      ? `${MONTH_NAMES[month]} ${year}`
+      : viewMode === 'week'
+        ? `${new Date(`${weekDates[0]}T12:00:00`).toLocaleDateString('ru-RU', {
+            day: 'numeric',
+            month: 'short',
+          })} — ${new Date(`${weekDates[6]}T12:00:00`).toLocaleDateString('ru-RU', {
+            day: 'numeric',
+            month: 'short',
+          })}`
+        : new Date(`${selectedDate}T12:00:00`).toLocaleDateString('ru-RU', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          })
+  const periodLabel = viewMode === 'month' ? 'за месяц' : viewMode === 'week' ? 'за неделю' : 'за день'
 
   return (
     <DashboardShell>
@@ -142,12 +225,51 @@ export function CalendarPage() {
               }}
             >
               <div style={{ fontSize: 20, fontWeight: 400, color: 'var(--app-text)', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
-                {MONTH_NAMES[month]} <span style={{ color: 'var(--gold)' }}>{year}</span>
+                {periodTitle}
               </div>
               <div style={{ display: 'flex', gap: 6 }}>
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    border: '1px solid var(--green-border)',
+                    borderRadius: 8,
+                    overflow: 'hidden',
+                    marginRight: 4,
+                  }}
+                >
+                  {([
+                    { id: 'month', label: 'Месяц' },
+                    { id: 'week', label: 'Неделя' },
+                    { id: 'day', label: 'День' },
+                  ] as const).map(mode => {
+                    const active = viewMode === mode.id
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => {
+                          setViewMode(mode.id)
+                          const base = new Date(`${selectedDate}T12:00:00`)
+                          setViewDate(mode.id === 'month' ? new Date(base.getFullYear(), base.getMonth(), 1) : base)
+                        }}
+                        style={{
+                          padding: '6px 10px',
+                          background: active ? 'rgba(201,168,76,0.16)' : 'var(--workspace-cal-nav-bg)',
+                          border: 'none',
+                          borderRight: mode.id === 'day' ? 'none' : '1px solid var(--green-border)',
+                          color: active ? 'var(--gold)' : 'var(--app-text-muted)',
+                          fontSize: 11,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {mode.label}
+                      </button>
+                    )
+                  })}
+                </div>
                 <button
                   type="button"
-                  onClick={prevMonth}
+                  onClick={prevPeriod}
                   style={{
                     padding: '6px 10px',
                     background: 'var(--workspace-cal-nav-bg)',
@@ -177,7 +299,7 @@ export function CalendarPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={nextMonth}
+                  onClick={nextPeriod}
                   style={{
                     padding: '6px 10px',
                     background: 'var(--workspace-cal-nav-bg)',
@@ -192,143 +314,244 @@ export function CalendarPage() {
               </div>
             </div>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(7, 1fr)',
-                gap: 4,
-                marginBottom: 6,
-                flexShrink: 0,
-              }}
-            >
-              {DAY_NAMES.map(d => (
-                <div
-                  key={d}
-                  style={{
-                    fontSize: 10,
-                    fontWeight: 400,
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase' as const,
-                    color: 'var(--app-text-subtle)',
-                    textAlign: 'center' as const,
-                    padding: '4px 2px',
-                  }}
-                >
-                  {d}
-                </div>
-              ))}
-            </div>
-
-            {/* Ровно 6 недель — строки делят высоту поровну */}
-            <div
-              style={{
-                flex: 1,
-                minHeight: 0,
-                display: 'grid',
-                gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
-                gridTemplateRows: 'repeat(6, minmax(0, 1fr))',
-                gap: 3,
-              }}
-            >
-              {monthCells.map((date, i) => {
-                if (!date) {
-                  return <div key={`e-${i}`} style={{ minHeight: 0, borderRadius: 8, background: 'var(--green-deep)' }} />
-                }
-                const dayEvents = eventsForDate(date)
-                const isToday = date === fmt(today)
-                const isSelected = date === selectedDate
-                const [, , d] = date.split('-')
-                const weekday = new Date(`${date}T12:00:00`).getDay()
-                const isWeekend = weekday === 0 || weekday === 6
-                const show = dayEvents.slice(0, 2)
-
-                return (
+            {viewMode !== 'day' && (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, 1fr)',
+                  gap: 4,
+                  marginBottom: 6,
+                  flexShrink: 0,
+                }}
+              >
+                {DAY_NAMES.map(d => (
                   <div
-                    key={date}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={e => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        setSelectedDate(date)
-                      }
-                    }}
-                    onClick={() => setSelectedDate(date)}
+                    key={d}
                     style={{
-                      minHeight: 0,
-                      minWidth: 0,
-                      padding: '6px 5px',
-                      borderRadius: 8,
-                      cursor: 'pointer',
-                      background: cellBackground(isSelected, isToday, isWeekend),
-                      border: `1px solid ${isSelected ? 'var(--workspace-cal-chip-border)' : isToday ? 'var(--hub-card-border-hover)' : 'var(--green-border)'}`,
-                      transition: 'background 0.12s, border-color 0.12s',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 3,
-                      overflow: 'hidden',
-                    }}
-                    onMouseEnter={e => {
-                      const el = e.currentTarget
-                      if (!isSelected) el.style.background = 'var(--hub-action-hover)'
-                    }}
-                    onMouseLeave={e => {
-                      const el = e.currentTarget
-                      el.style.background = cellBackground(isSelected, isToday, isWeekend)
+                      fontSize: 10,
+                      fontWeight: 400,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase' as const,
+                      color: 'var(--app-text-subtle)',
+                      textAlign: 'center' as const,
+                      padding: '4px 2px',
                     }}
                   >
-                    <span
+                    {d}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {viewMode === 'month' && (
+              <div
+                style={{
+                  flex: 1,
+                  minHeight: 0,
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+                  gridTemplateRows: 'repeat(6, minmax(0, 1fr))',
+                  gap: 3,
+                }}
+              >
+                {monthCells.map((date, i) => {
+                  if (!date) {
+                    return <div key={`e-${i}`} style={{ minHeight: 0, borderRadius: 8, background: 'var(--green-deep)' }} />
+                  }
+                  const dayEvents = eventsForDate(date)
+                  const isToday = date === fmt(today)
+                  const isSelected = date === selectedDate
+                  const [, , d] = date.split('-')
+                  const weekday = new Date(`${date}T12:00:00`).getDay()
+                  const isWeekend = weekday === 0 || weekday === 6
+                  const show = dayEvents.slice(0, 2)
+
+                  return (
+                    <div
+                      key={date}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          setSelectedDate(date)
+                        }
+                      }}
+                      onClick={() => setSelectedDate(date)}
                       style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        alignSelf: 'flex-start',
-                        minWidth: 22,
-                        height: 22,
-                        padding: '0 5px',
-                        borderRadius: 999,
-                        fontSize: 11,
-                        fontWeight: isToday ? 800 : 600,
-                        color: isToday ? 'var(--workspace-cal-today-fg)' : 'var(--app-text)',
-                        background: isToday ? 'var(--workspace-cal-today-bg)' : 'transparent',
-                        border: isToday ? 'none' : '1px solid var(--hub-card-border)',
-                        flexShrink: 0,
+                        minHeight: 0,
+                        minWidth: 0,
+                        padding: '6px 5px',
+                        borderRadius: 8,
+                        cursor: 'pointer',
+                        background: cellBackground(isSelected, isToday, isWeekend),
+                        border: `1px solid ${isSelected ? 'var(--workspace-cal-chip-border)' : isToday ? 'var(--hub-card-border-hover)' : 'var(--green-border)'}`,
+                        transition: 'background 0.12s, border-color 0.12s',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 3,
+                        overflow: 'hidden',
                       }}
                     >
-                      {parseInt(d, 10)}
-                    </span>
-                    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 2, overflow: 'hidden' }}>
-                      {show.map(ev => (
-                        <div
-                          key={ev.id}
-                          title={`${ev.time} — ${ev.title}`}
-                          style={{
-                            fontSize: 9,
-                            lineHeight: 1.25,
-                            padding: '3px 5px',
-                            borderRadius: 4,
-                            borderLeft: `2px solid ${EVENT_TYPE_COLORS[ev.type]}`,
-                            background: EVENT_CHIP_BG[ev.type],
-                            color: 'var(--app-text)',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap' as const,
-                          }}
-                        >
-                          <span style={{ color: 'var(--gold)', fontWeight: 400 }}>{ev.time}</span>{' '}
-                          {ev.title}
-                        </div>
-                      ))}
-                    </div>
-                    {dayEvents.length > 2 && (
-                      <div style={{ fontSize: 9, fontWeight: 400, color: 'rgba(201,168,76,0.85)', flexShrink: 0 }}>
-                        +{dayEvents.length - 2}
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          alignSelf: 'flex-start',
+                          minWidth: 22,
+                          height: 22,
+                          padding: '0 5px',
+                          borderRadius: 999,
+                          fontSize: 11,
+                          fontWeight: isToday ? 800 : 600,
+                          color: isToday ? 'var(--workspace-cal-today-fg)' : 'var(--app-text)',
+                          background: isToday ? 'var(--workspace-cal-today-bg)' : 'transparent',
+                          border: isToday ? 'none' : '1px solid var(--hub-card-border)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {parseInt(d, 10)}
+                      </span>
+                      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 2, overflow: 'hidden' }}>
+                        {show.map(ev => (
+                          <div
+                            key={ev.id}
+                            title={`${ev.time} — ${ev.title}`}
+                            style={{
+                              fontSize: 9,
+                              lineHeight: 1.25,
+                              padding: '3px 5px',
+                              borderRadius: 4,
+                              borderLeft: `2px solid ${EVENT_TYPE_COLORS[ev.type]}`,
+                              background: EVENT_CHIP_BG[ev.type],
+                              color: 'var(--app-text)',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap' as const,
+                            }}
+                          >
+                            <span style={{ color: 'var(--gold)', fontWeight: 400 }}>{ev.time}</span>{' '}
+                            {ev.title}
+                          </div>
+                        ))}
                       </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
+                      {dayEvents.length > 2 && (
+                        <div style={{ fontSize: 9, fontWeight: 400, color: 'rgba(201,168,76,0.85)', flexShrink: 0 }}>
+                          +{dayEvents.length - 2}
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+
+            {viewMode === 'week' && (
+              <div
+                style={{
+                  flex: 1,
+                  minHeight: 0,
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+                  gap: 3,
+                }}
+              >
+                {weekDates.map(date => {
+                  const dayEvents = eventsForDate(date)
+                  const isToday = date === fmt(today)
+                  const isSelected = date === selectedDate
+                  const dayNum = new Date(`${date}T12:00:00`).getDate()
+                  return (
+                    <div
+                      key={date}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setSelectedDate(date)}
+                      onKeyDown={e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          setSelectedDate(date)
+                        }
+                      }}
+                      style={{
+                        border: `1px solid ${isSelected ? 'var(--workspace-cal-chip-border)' : 'var(--green-border)'}`,
+                        background: cellBackground(isSelected, isToday, false),
+                        borderRadius: 8,
+                        minHeight: 0,
+                        padding: '6px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 4,
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <div style={{ fontSize: 11, color: isToday ? 'var(--gold)' : 'var(--app-text-muted)', fontWeight: 600 }}>{dayNum}</div>
+                      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        {dayEvents.length === 0 ? (
+                          <div style={{ fontSize: 10, color: 'var(--app-text-subtle)' }}>—</div>
+                        ) : (
+                          dayEvents.map(ev => (
+                            <div
+                              key={ev.id}
+                              style={{
+                                fontSize: 10,
+                                lineHeight: 1.3,
+                                padding: '4px 5px',
+                                borderRadius: 5,
+                                borderLeft: `2px solid ${EVENT_TYPE_COLORS[ev.type]}`,
+                                background: EVENT_CHIP_BG[ev.type],
+                                color: 'var(--app-text)',
+                              }}
+                            >
+                              <span style={{ color: 'var(--gold)' }}>{ev.time}</span> {ev.title}
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+
+            {viewMode === 'day' && (
+              <div
+                style={{
+                  flex: 1,
+                  minHeight: 0,
+                  overflowY: 'auto',
+                  border: '1px solid var(--green-border)',
+                  borderRadius: 10,
+                  background: 'var(--workspace-row-bg)',
+                  padding: '10px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 8,
+                }}
+              >
+                {selectedEvents.length === 0 ? (
+                  <div style={{ fontSize: 13, color: 'var(--app-text-subtle)' }}>На выбранный день событий нет</div>
+                ) : (
+                  selectedEvents.map(ev => (
+                    <div
+                      key={ev.id}
+                      style={{
+                        border: '1px solid var(--green-border)',
+                        borderLeft: `3px solid ${EVENT_TYPE_COLORS[ev.type]}`,
+                        borderRadius: 8,
+                        padding: '10px',
+                        background: 'var(--green-card)',
+                      }}
+                    >
+                      <div style={{ fontSize: 11, color: EVENT_TYPE_COLORS[ev.type], marginBottom: 4 }}>{EVENT_TYPE_LABELS[ev.type]}</div>
+                      <div style={{ fontSize: 14, color: 'var(--app-text)', marginBottom: 4 }}>{ev.title}</div>
+                      <div style={{ fontSize: 12, color: 'var(--gold)' }}>{ev.time}</div>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
           </div>
 
           {/* Правая: выбранный день — та же высота, скролл только у списка */}
@@ -379,7 +602,7 @@ export function CalendarPage() {
                     Выбранный день
                   </div>
                   <div style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)', lineHeight: 1.25 }}>
-                    {new Date(selectedDate + 'T12:00:00').toLocaleDateString('ru-RU', {
+                    {selectedDateObj.toLocaleDateString('ru-RU', {
                       weekday: 'long',
                       day: 'numeric',
                       month: 'long',
@@ -407,32 +630,50 @@ export function CalendarPage() {
                 </button>
               </div>
 
-              {selectedEvents.length === 0 ? (
+              <div
+                style={{
+                  flex: 1,
+                  minHeight: 0,
+                  overflowY: 'auto',
+                  padding: '6px 0',
+                }}
+              >
                 <div
                   style={{
-                    flex: 1,
-                    minHeight: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: 20,
-                    color: 'var(--app-text-subtle)',
-                    fontSize: 13,
-                    textAlign: 'center',
+                    margin: '0 10px 10px',
+                    border: '1px solid var(--green-border)',
+                    borderRadius: 8,
+                    background: 'var(--workspace-row-bg)',
+                    padding: '10px',
                   }}
                 >
-                  На этот день событий нет
+                  <div style={{ fontSize: 11, color: 'var(--gold)', marginBottom: 8, letterSpacing: '0.06em', textTransform: 'uppercase' as const }}>
+                    Полный отчет {periodLabel}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--app-text-muted)', marginBottom: 8 }}>
+                    Всего событий: <span style={{ color: 'var(--app-text)' }}>{periodEvents.length}</span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0,1fr))', gap: 6 }}>
+                    {(Object.keys(reportByType) as Array<keyof typeof reportByType>).map(type => (
+                      <div key={type} style={{ fontSize: 11, color: 'var(--app-text-muted)' }}>
+                        <span style={{ color: EVENT_TYPE_COLORS[type] }}>{EVENT_TYPE_LABELS[type]}</span>: {reportByType[type]}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              ) : (
-                <div
-                  style={{
-                    flex: 1,
-                    minHeight: 0,
-                    overflowY: 'auto',
-                    padding: '6px 0',
-                  }}
-                >
-                  {selectedEvents.map(ev => (
+                {selectedEvents.length === 0 ? (
+                  <div
+                    style={{
+                      padding: 20,
+                      color: 'var(--app-text-subtle)',
+                      fontSize: 13,
+                      textAlign: 'center',
+                    }}
+                  >
+                    На этот день событий нет
+                  </div>
+                ) : (
+                  selectedEvents.map(ev => (
                     <div
                       key={ev.id}
                       style={{
@@ -500,9 +741,9 @@ export function CalendarPage() {
                         </div>
                       )}
                     </div>
-                  ))}
-                </div>
-              )}
+                  ))
+                )}
+              </div>
             </div>
           </aside>
         </div>

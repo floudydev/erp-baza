@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Bell, Sparkles } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { WorkspaceAddButton } from '@/components/dashboard/WorkspaceAddButton'
@@ -23,6 +23,7 @@ import {
 import { DASHBOARD_NOTIFICATIONS_PREVIEW } from '@/data/home-workspace-mock'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
+import { useWorkspaceDeskScreen } from '@/context/WorkspaceDeskScreenContext'
 
 /** Прямая ссылка на витрину (п. 5 ТЗ). */
 const MARKETPLACE_HREF = 'https://baza.sale'
@@ -30,6 +31,8 @@ const MARKETPLACE_HREF = 'https://baza.sale'
 /** Сквозной верхний бар: AI, Marketplace, уведомления, быстрые действия, профиль. */
 export function DashboardTopHeader() {
   const [aiOpen, setAiOpen] = useState(false)
+  const location = useLocation()
+  const { activeScreen, setActiveScreen } = useWorkspaceDeskScreen()
   const { currentUser } = useAuth()
   const { theme } = useTheme()
   const isLight = theme === 'light'
@@ -49,6 +52,9 @@ export function DashboardTopHeader() {
       .join('')
       .toUpperCase()
       .slice(0, 2) || 'П'
+
+  const isDeskHome =
+    location.pathname === '/dashboard' || location.pathname === '/dashboard/'
 
   const btn = cn(
     'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-normal transition-colors',
@@ -85,6 +91,44 @@ export function DashboardTopHeader() {
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <DashboardBackButton />
       </div>
+
+      {isDeskHome ? (
+        <div
+          className="flex shrink-0 items-center gap-1 sm:gap-1.5"
+          role="tablist"
+          aria-label="Экран рабочего стола"
+        >
+          <span
+            className={cn(
+              'hidden text-[11px] font-normal uppercase tracking-wide lg:inline',
+              isLight ? 'text-slate-500' : 'text-emerald-100/55',
+            )}
+          >
+            Экран
+          </span>
+          {([1, 2] as const).map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="tab"
+              aria-selected={activeScreen === n}
+              onClick={() => setActiveScreen(n)}
+              className={cn(
+                'flex size-9 min-h-9 min-w-9 items-center justify-center rounded-lg border text-[14px] font-normal transition-colors sm:size-10 sm:min-h-10 sm:min-w-10',
+                activeScreen === n
+                  ? isLight
+                    ? 'border-amber-400/55 bg-amber-100/70 text-slate-900'
+                    : 'border-[color:color-mix(in_srgb,var(--gold)_60%,transparent)] bg-[color-mix(in_srgb,var(--gold)_18%,transparent)] text-emerald-50'
+                  : isLight
+                    ? 'border-slate-200/90 text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+                    : 'border-emerald-800/45 text-emerald-100/65 hover:bg-emerald-900/35 hover:text-emerald-50',
+              )}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <nav
         className="flex shrink-0 flex-wrap items-center justify-end gap-1 sm:gap-2"

@@ -13,7 +13,7 @@ export function LeadsPokerPage() {
 
   if (isMarketer) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center bg-[#093b30] px-4 py-8">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center bg-[var(--app-bg)] px-4 py-8">
         <div className="flex max-w-sm flex-col items-center gap-5 rounded-2xl border border-[color:var(--hub-card-border-hover)] bg-[rgba(18,45,36,0.95)] px-10 py-12 text-center shadow-lg">
           <div className="flex size-14 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--gold)_20%,transparent)] text-[color:var(--gold-light)]">
             <ShieldX className="size-7" />
@@ -41,6 +41,7 @@ export function LeadsPokerPage() {
         variant="page"
         selectedManagerId={selectedManagerId}
         onSelectedManagerIdChange={setSelectedManagerId}
+        onBack={() => navigate("/dashboard/leads")}
       />
     </div>
   )
