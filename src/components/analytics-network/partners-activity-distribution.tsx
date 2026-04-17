@@ -25,6 +25,10 @@ interface PartnersActivityDistributionProps {
     period: AnalyticsPeriod;
     onPeriodChange: (period: AnalyticsPeriod) => void;
     onSegmentClick?: (marker: ActivityMarker) => void;
+    title?: string;
+    riskTitle?: string;
+    riskWeekDescription?: string;
+    riskPeriodDescription?: string;
 }
 
 const chartConfig = {
@@ -54,8 +58,19 @@ const segmentLabels: Record<string, string> = {
     red: "пассивны",
 };
 
-export function PartnersActivityDistribution({ partners, period, onPeriodChange, onSegmentClick }: PartnersActivityDistributionProps) {
+export function PartnersActivityDistribution({
+    partners,
+    period,
+    onPeriodChange,
+    onSegmentClick,
+    title = "Распределение активности партнёров",
+    riskTitle = "Партнёры в зоне риска",
+    riskWeekDescription = "В зоне риска: партнёры с 0 активных дней за последние 7 дней.",
+    riskPeriodDescription = "В зоне риска: все пассивные партнёры за выбранный период.",
+}: PartnersActivityDistributionProps) {
     const [highlightedSegment, setHighlightedSegment] = useState<string | null>(null);
+    const centerValueColor = "var(--theme-accent-heading, #e6c364)";
+    const centerLabelColor = "var(--theme-accent-link-dim, rgba(230, 196, 100, 0.7))";
 
     if (partners.length === 0) {
         return null;
@@ -105,7 +120,7 @@ export function PartnersActivityDistribution({ partners, period, onPeriodChange,
                 <div className="flex flex-col items-center gap-3">
                     <div className="flex flex-col items-center gap-1">
                         <div className="flex items-center justify-center gap-1.5">
-                            <CardTitle className="text-center text-base font-normal text-slate-900 sm:text-lg">Распределение активности партнёров</CardTitle>
+                            <CardTitle className="text-center text-base font-normal text-[color:var(--workspace-text)] sm:text-lg">{title}</CardTitle>
                             <Tooltip>
                                 <TooltipTrigger asChild>
                                     <button
@@ -125,7 +140,7 @@ export function PartnersActivityDistribution({ partners, period, onPeriodChange,
                                 </TooltipContent>
                             </Tooltip>
                         </div>
-                        <span className="text-sm text-slate-700">
+                        <span className="text-sm text-[color:var(--workspace-text-muted)]">
                             Всего: <span className="font-medium">{totalPartners.toLocaleString("ru-RU")}</span>
                         </span>
                     </div>
@@ -185,7 +200,7 @@ export function PartnersActivityDistribution({ partners, period, onPeriodChange,
                                                     y={(viewBox.cy || 0) - 10}
                                                     fontSize={28}
                                                     fontWeight={600}
-                                                    fill="#0f172a"
+                                                    fill={centerValueColor}
                                                 >
                                                     {centerPercent}%
                                                 </tspan>
@@ -194,7 +209,7 @@ export function PartnersActivityDistribution({ partners, period, onPeriodChange,
                                                     y={(viewBox.cy || 0) + 16}
                                                     fontSize={13}
                                                     fontWeight={500}
-                                                    fill="#475569"
+                                                    fill={centerLabelColor}
                                                 >
                                                     {centerLabel}
                                                 </tspan>
@@ -228,26 +243,30 @@ export function PartnersActivityDistribution({ partners, period, onPeriodChange,
                                     }}
                                 >
                                     <span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
-                                    <span className={isSelected ? "text-slate-900 font-medium" : "text-slate-700"}>{item.label}</span>
-                                    <span className="ml-auto text-base font-normal text-slate-900">{percent}%</span>
+                                    <span
+                                        className={cn(
+                                            isSelected ? "font-medium text-[color:var(--workspace-text)]" : "text-[color:var(--workspace-text-muted)]"
+                                        )}
+                                    >
+                                        {item.label}
+                                    </span>
+                                    <span className="ml-auto text-base font-normal text-[color:var(--workspace-text)]">{percent}%</span>
                                 </div>
                             );
                         })}
                     </div>
                     <div className="rounded-lg border bg-muted/30 p-3 sm:p-3.5">
                         <div className="flex items-center justify-between gap-1.5">
-                            <p className="text-sm font-normal text-slate-900">Партнёры в зоне риска</p>
-                            <span className="text-sm font-normal text-slate-900">{riskCount.toLocaleString("ru-RU")} ({riskPercent}%)</span>
+                            <p className="text-sm font-normal text-[color:var(--workspace-text)]">{riskTitle}</p>
+                            <span className="text-sm font-normal text-[color:var(--workspace-text)]">{riskCount.toLocaleString("ru-RU")} ({riskPercent}%)</span>
                         </div>
-                        <p className="mt-1 text-sm text-slate-700">
-                            {period === "week"
-                                ? "В зоне риска: партнёры с 0 активных дней за последние 7 дней."
-                                : "В зоне риска: все пассивные партнёры за выбранный период."}
+                        <p className="mt-1 text-sm text-[color:var(--workspace-text-muted)]">
+                            {period === "week" ? riskWeekDescription : riskPeriodDescription}
                         </p>
                         {riskPreview.length > 0 && (
                             <div className="mt-2 space-y-1">
                                 {riskPreview.map((partner) => (
-                                    <p key={partner.id} className="truncate text-sm text-slate-700">
+                                    <p key={partner.id} className="truncate text-sm text-[color:var(--workspace-text-muted)]">
                                         {partner.name}
                                     </p>
                                 ))}

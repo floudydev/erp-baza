@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BarChart3 } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DeskKpi, DeskHero, DeskMiniStats, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskKpi, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
 
@@ -48,18 +48,28 @@ export function WidgetMarketing({ leads, slot }: { leads: Lead[]; slot: WidgetSl
           layout="compact"
           right={<Link to="/dashboard/leads/report/marketing" className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
-        <DeskHero
-          label="ROMI — отдача на вложения"
-          value={`×${MOCK_MARKETING.romi}`}
-          color="#4ade80"
-        />
-        <DeskMiniStats
-          items={[
-            { label: 'Бюджет', value: `$${(MOCK_MARKETING.spent / 1000).toFixed(0)}k`, color: '#c084fc' },
-            { label: 'CPL ср.', value: `$${avgCpl}`, color: '#fbbf24' },
-            { label: 'CAC', value: `$${MOCK_MARKETING.cac}`, color: '#60a5fa' },
-          ]}
-        />
+        <div className="flex min-h-0 flex-1 flex-col justify-between gap-2 px-3 py-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-[11px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">ROMI</p>
+              <p className="mt-1 text-[34px] font-light leading-none text-[#4ade80]">×{MOCK_MARKETING.romi}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-[11px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">Бюджет</p>
+              <p className="mt-1 text-[20px] leading-none text-[#c084fc]">${(MOCK_MARKETING.spent / 1000).toFixed(0)}k</p>
+              <p className="mt-1 text-[11px] text-[color:var(--workspace-text-muted)]">CPL ${avgCpl}</p>
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            {sources.slice(0, 3).map((source) => (
+              <div key={source.id} className="grid grid-cols-[4.6rem_1fr_2rem] items-center gap-2">
+                <span className="truncate text-[11px] text-[color:var(--workspace-text-muted)]">{source.label}</span>
+                <MiniBar pct={source.pct} color="#c084fc" />
+                <span className="text-right text-[12px] tabular-nums text-[color:var(--workspace-text)]">{source.count}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </DeskShell>
     )
   }

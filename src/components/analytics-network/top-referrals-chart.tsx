@@ -20,6 +20,8 @@ interface TopReferralsChartProps {
     partners: PartnerRow[];
     period: AnalyticsPeriod;
     onPeriodChange: (period: AnalyticsPeriod) => void;
+    title?: string;
+    totalLabel?: string;
 }
 
 const chartConfig = {
@@ -35,7 +37,13 @@ const periods: { value: AnalyticsPeriod; label: string }[] = [
     { value: "allTime", label: "За всё время" },
 ];
 
-export function TopReferralsChart({ partners, period, onPeriodChange }: TopReferralsChartProps) {
+export function TopReferralsChart({
+    partners,
+    period,
+    onPeriodChange,
+    title = "Топ-5 партнёров по лидам",
+    totalLabel = "Всего",
+}: TopReferralsChartProps) {
     const topPartners = [...partners]
         .sort((a, b) => {
             const diff = b.leadsAdded - a.leadsAdded;
@@ -59,9 +67,9 @@ export function TopReferralsChart({ partners, period, onPeriodChange }: TopRefer
             <CardHeader className="px-4 pb-2 pt-4">
                 <div className="flex flex-col items-center gap-3">
                     <div className="flex flex-col items-center gap-1">
-                        <CardTitle className="text-center text-lg font-normal text-slate-900 sm:text-xl">Топ-5 партнёров по лидам</CardTitle>
+                        <CardTitle className="text-center text-lg font-normal text-slate-900 sm:text-xl">{title}</CardTitle>
                         <span className="text-sm text-slate-700">
-                            Всего: <span className="font-medium">{totalLeads.toLocaleString("ru-RU")}</span>
+                            {totalLabel}: <span className="font-medium">{totalLeads.toLocaleString("ru-RU")}</span>
                         </span>
                     </div>
                     <Tabs value={period} onValueChange={(v) => onPeriodChange(v as AnalyticsPeriod)} className="h-auto">

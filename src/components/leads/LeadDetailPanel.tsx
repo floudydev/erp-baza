@@ -257,7 +257,7 @@ export function LeadDetailPanel({
           </p>
         )}
 
-        {[...history].reverse().map((event) => (
+        {[...history].map((event) => (
           <div key={event.id} className="flex gap-3">
             <div className="flex flex-col items-center">
               <span className={cn(
@@ -335,7 +335,9 @@ export function LeadDetailPanel({
                 </div>
               )}
               {event.type === 'task_completed' && (
-                <p className="text-sm text-slate-500 line-through">{event.payload.taskName}</p>
+                <p className="text-sm text-slate-500 line-through decoration-2 decoration-slate-400 [text-decoration-thickness:2px]">
+                  {event.payload.taskName}
+                </p>
               )}
             </div>
           </div>

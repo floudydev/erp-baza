@@ -44,7 +44,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { LeadHistoryTimeline } from "@/components/leads/LeadHistoryTimeline"
 import { useSearchParams } from "react-router-dom"
 import { cn } from "@/lib/utils"
@@ -811,38 +810,24 @@ export function LeadsCardTableView({
                   </p>
                 </div>
                 <div className="w-full grid grid-cols-3 gap-3 mb-3">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div className="flex flex-col items-center gap-1 cursor-help">
-                        <CheckCircle2 className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", taskOk ? "text-[#9bf2ce]" : "text-rose-400")} />
-                        <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Задача</span>
-                        <span className={cn("text-[13px] font-black leading-none", taskOk ? "text-[#c8f0d8]" : "text-rose-300")}>{taskOk ? "Да" : "Нет"}</span>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" sideOffset={6} className="text-sm font-medium">Задача</TooltipContent>
-                  </Tooltip>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div className="flex flex-col items-center gap-1 cursor-help">
-                        <UserCheck className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", managerOk ? "text-[#9bf2ce]" : "text-rose-400")} />
-                        <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Менеджер</span>
-                        <span className={cn("text-[13px] font-black leading-none", managerOk ? "text-[#c8f0d8]" : "text-rose-300")}>{managerOk ? "Да" : "Нет"}</span>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" sideOffset={6} className="text-sm font-medium">
-                      Менеджер: {activeLead ? managerLabel(activeLead.managerId, managerNameById) : "—"}
-                    </TooltipContent>
-                  </Tooltip>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div className="flex flex-col items-center gap-1 cursor-help">
-                        <Clock className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", overdue ? "text-rose-400" : "text-[#9bf2ce]")} />
-                        <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Проср.</span>
-                        <span className={cn("text-[13px] font-black leading-none", overdue ? "text-rose-300" : "text-[#c8f0d8]")}>{overdue ? "Да" : "Нет"}</span>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" sideOffset={6} className="text-sm font-medium">Просрочка по задаче</TooltipContent>
-                  </Tooltip>
+                  <div className="flex flex-col items-center gap-1">
+                    <CheckCircle2 className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", taskOk ? "text-[#9bf2ce]" : "text-rose-400")} />
+                    <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Задача</span>
+                    <span className={cn("text-[13px] font-black leading-none", taskOk ? "text-[#c8f0d8]" : "text-rose-300")}>{taskOk ? "Да" : "Нет"}</span>
+                  </div>
+                  <div
+                    className="flex flex-col items-center gap-1"
+                    title={activeLead ? `Ответственный: ${managerLabel(activeLead.managerId, managerNameById)}` : undefined}
+                  >
+                    <UserCheck className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", managerOk ? "text-[#9bf2ce]" : "text-rose-400")} />
+                    <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Менеджер</span>
+                    <span className={cn("text-[13px] font-black leading-none", managerOk ? "text-[#c8f0d8]" : "text-rose-300")}>{managerOk ? "Да" : "Нет"}</span>
+                  </div>
+                  <div className="flex flex-col items-center gap-1">
+                    <Clock className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", overdue ? "text-rose-400" : "text-[#9bf2ce]")} />
+                    <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Проср.</span>
+                    <span className={cn("text-[13px] font-black leading-none", overdue ? "text-rose-300" : "text-[#c8f0d8]")}>{overdue ? "Да" : "Нет"}</span>
+                  </div>
                 </div>
 
                 {/* Action buttons */}

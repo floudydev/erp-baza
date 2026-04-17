@@ -17,6 +17,13 @@ import type {
     FunnelBoard,
     FunnelId,
 } from "@/types/analytics";
+import {
+    type CsvFunnelDefinition,
+    FUNNEL_SALES_CSV,
+    FUNNEL_OWNER_CSV,
+    FUNNEL_NETWORK_CSV,
+    FUNNEL_BROKER_CSV,
+} from "@/data/funnel-stages-from-csv";
 
 // TODO: заменить на реальные API:
 // - GET /api/analytics/kpi?period={period}
@@ -85,183 +92,35 @@ type FunnelTemplate = {
     columns: FunnelTemplateColumn[];
 };
 
+/** Веса колонок для распределения мок-чисел (сумма ≈ 1 на воронку). */
+const FUNNEL_COLUMN_WEIGHTS: Record<FunnelId, Record<string, number>> = {
+    sales: { rejection: 0.32, in_progress: 0.53, success: 0.15 },
+    network: { rejection: 0.34, in_progress: 0.56, active: 0.1 },
+    owner: { rejection: 0.3, preparation: 0.42, in_progress: 0.28 },
+    broker: { rejection: 0.34, in_progress: 0.5, active: 0.16 },
+};
+
+function csvDefToFunnelTemplate(def: CsvFunnelDefinition): FunnelTemplate {
+    const weights = FUNNEL_COLUMN_WEIGHTS[def.id];
+    return {
+        id: def.id,
+        name: def.name,
+        shortName: def.shortName,
+        columns: def.columns.map((column) => ({
+            id: column.id,
+            name: column.name,
+            weight: weights[column.id] ?? 0.33,
+            stages: column.stages,
+        })),
+    };
+}
+
+/** Этапы и подписи — из CSV «ВОРОНКИ - …» (`src/data/funnel-stages-from-csv.ts`). */
 const funnelTemplates: FunnelTemplate[] = [
-    {
-        id: "sales",
-        name: "Продажи",
-        shortName: "Продажи",
-        columns: [
-            {
-                id: "rejection",
-                name: "Отказ",
-                weight: 0.32,
-                stages: [
-                    "Бракованный лид",
-                    "Отказ",
-                    "Недозвонился 3",
-                    "Недозвонился 2",
-                    "Недозвонился 1",
-                ],
-            },
-            {
-                id: "in_progress",
-                name: "В работе",
-                weight: 0.53,
-                stages: [
-                    "Новый лид",
-                    "Попросил связаться позже",
-                    "Презентовали компанию",
-                    "Обсудили ситуацию в стране",
-                    "Выявлена потребность",
-                    "Потребность скорректирована",
-                    "Отправлено КП",
-                    "Отработка возражений",
-                    "Отложенный спрос",
-                    "Прогрев",
-                    "Показ",
-                    "Задаток получен",
-                    "Заключен договор",
-                ],
-            },
-            {
-                id: "success",
-                name: "Купили",
-                weight: 0.15,
-                stages: [
-                    "Золотой фонд",
-                    "Узнал как дела",
-                    "Взять рекомендацию",
-                    "Выявление потребности о новых сделках",
-                ],
-            },
-        ],
-    },
-    {
-        id: "network",
-        name: "Сеть",
-        shortName: "Сеть",
-        columns: [
-            {
-                id: "rejection",
-                name: "Отказ",
-                weight: 0.34,
-                stages: [
-                    "Бракованный лид",
-                    "Отказ",
-                    "Недозвонился 3",
-                    "Недозвонился 2",
-                    "Недозвонился 1",
-                ],
-            },
-            {
-                id: "in_progress",
-                name: "В работе",
-                weight: 0.56,
-                stages: [
-                    "Новый лид",
-                    "Попросил связаться позже",
-                    "Презентовали компанию и стратегию",
-                    "Презентовали платформу",
-                    "Вручили офер",
-                    "Работа с возражениями",
-                    "Отложенный спрос",
-                    "Согласие",
-                    "Заполнена анкета",
-                    "Регистрация в личном кабинете",
-                    "Подписание оферты",
-                    "Начало работы",
-                ],
-            },
-            {
-                id: "active",
-                name: "Активный",
-                weight: 0.1,
-                stages: ["Активный партнёр"],
-            },
-        ],
-    },
-    {
-        id: "owner",
-        name: "Собственник",
-        shortName: "Собственник",
-        columns: [
-            {
-                id: "rejection",
-                name: "Отказ",
-                weight: 0.3,
-                stages: [
-                    "Бракованный контакт",
-                    "Отказ собственника",
-                    "Недозвонился 3",
-                    "Недозвонился 2",
-                    "Недозвонился 1",
-                ],
-            },
-            {
-                id: "preparation",
-                name: "Подготовка",
-                weight: 0.42,
-                stages: [
-                    "Новый собственник",
-                    "Попросил связаться позже",
-                    "Презентовали компанию",
-                    "Обсудили объект и условия",
-                    "Предложили фотосессию",
-                    "Предложен эксклюзив",
-                    "Отработали возражения",
-                    "Договорились о сотрудничестве",
-                ],
-            },
-            {
-                id: "in_progress",
-                name: "В работе",
-                weight: 0.28,
-                stages: [
-                    "Объект активен в продаже",
-                    "Взять рекомендацию",
-                    "Узнать о новом объекте",
-                ],
-            },
-        ],
-    },
-    {
-        id: "broker",
-        name: "Партнёры",
-        shortName: "Партнёры",
-        columns: [
-            {
-                id: "rejection",
-                name: "Отказ",
-                weight: 0.34,
-                stages: [
-                    "Бракованный контакт",
-                    "Отказ",
-                    "Недозвонился 3",
-                    "Недозвонился 2",
-                    "Недозвонился 1",
-                ],
-            },
-            {
-                id: "in_progress",
-                name: "В работе",
-                weight: 0.5,
-                stages: [
-                    "Новый посредник",
-                    "Попросил связаться позже",
-                    "Презентовали компанию",
-                    "Формат сотрудничества",
-                    "Работа с возражениями",
-                    "Согласие сотрудничать",
-                ],
-            },
-            {
-                id: "active",
-                name: "Активный",
-                weight: 0.16,
-                stages: ["Активный посредник"],
-            },
-        ],
-    },
+    csvDefToFunnelTemplate(FUNNEL_SALES_CSV),
+    csvDefToFunnelTemplate(FUNNEL_NETWORK_CSV),
+    csvDefToFunnelTemplate(FUNNEL_OWNER_CSV),
+    csvDefToFunnelTemplate(FUNNEL_BROKER_CSV),
 ];
 
 const SALES_DEAL_STAGE_NAME = "Заключен договор";

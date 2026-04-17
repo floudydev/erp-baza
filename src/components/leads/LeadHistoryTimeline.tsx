@@ -165,6 +165,7 @@ export function LeadHistoryTimeline({
   const handleAddEvent = () => {
     if (!leadId) return
     if (!newComment.trim()) return
+    if (inputType === 'task' && !taskDeadline.trim()) return
 
     const now = new Date().toISOString()
 
@@ -173,10 +174,13 @@ export function LeadHistoryTimeline({
     let submitManagerId = authorId
     let submitManagerName = authorName
 
-    if (inputType === 'task' && taskAssignee) {
-      submitManagerId = taskAssignee
-      const mgr = leadManagers?.find(m => m.id === taskAssignee)
+    if (inputType === 'task') {
+      const card = leadId ? getLeadWithHistory(leadId) : null
+      const assignId = taskAssignee || card?.managerId || authorId
+      submitManagerId = assignId
+      const mgr = leadManagers?.find((m) => m.id === assignId)
       if (mgr) submitManagerName = mgr.name
+      else if (assignId === authorId) submitManagerName = authorName
     }
 
     const setByRole: TaskSetByRole | undefined =
@@ -206,7 +210,7 @@ export function LeadHistoryTimeline({
     dispatch({ type: 'ADD_LEAD_EVENT', leadId, event })
     setNewComment('')
     setTaskDeadline(getDefaultDeadline())
-    setTaskAssignee('')
+    setTaskAssignee(leadId ? (getLeadWithHistory(leadId)?.managerId ?? '') : '')
     setTaskEisenhowerUrgent(false)
     setTaskEisenhowerImportant(false)
   }
@@ -281,6 +285,13 @@ export function LeadHistoryTimeline({
     if (!leadId) return null
     return getLeadWithHistory(leadId)
   }, [leadId, getLeadWithHistory])
+
+  useEffect(() => {
+    if (inputType !== 'task' || !leadId) return
+    const l = getLeadWithHistory(leadId)
+    if (!l) return
+    setTaskAssignee(l.managerId ?? '')
+  }, [inputType, leadId, getLeadWithHistory])
 
   const groupedEvents = useMemo(() => {
     if (!lead || !lead.history) return []
@@ -365,7 +376,7 @@ export function LeadHistoryTimeline({
                 <div key={group.dateLabel} className="relative">
                   {/* Date header */}
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[9px] font-normal uppercase tracking-widest text-slate-400 shrink-0">
+                    <span className="text-[11px] font-normal uppercase tracking-widest text-slate-500 shrink-0 sm:text-xs">
                       {group.dateLabel}
                     </span>
                     <div className="flex-1 h-px bg-slate-100" />
@@ -380,8 +391,8 @@ export function LeadHistoryTimeline({
                       return (
                         <div key={event.id} className="relative flex gap-2 md:gap-3 group">
                           {/* Time */}
-                          <div className="w-10 pt-1 text-right shrink-0">
-                            <span className="text-[10px] font-medium text-slate-400 tabular-nums">
+                          <div className="w-14 pt-1 text-right shrink-0 sm:w-16">
+                            <span className="text-[12px] font-medium text-slate-500 tabular-nums sm:text-[13px]">
                               {formatTime(event.timestamp)}
                             </span>
                           </div>
@@ -531,7 +542,7 @@ export function LeadHistoryTimeline({
                                       )}
                                     </div>
                                   ) : event.type === 'task_completed' ? (
-                                    <span className="text-slate-400 line-through decoration-slate-300">
+                                    <span className="text-slate-500 line-through decoration-2 decoration-slate-500/80 [text-decoration-thickness:2px]">
                                       {event.payload.taskName}
                                     </span>
                                   ) : event.type === 'overdue' ? (
@@ -611,27 +622,26 @@ export function LeadHistoryTimeline({
                 className="shrink-0 h-7 w-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
               >✕</button>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex w-full flex-wrap items-center gap-2.5">
               {!isManager && (
-                <Select value={taskAssignee} onValueChange={setTaskAssignee}>
-                  <SelectTrigger className="h-6 w-[130px] text-[9px] bg-white border-slate-200">
+                <Select value={taskAssignee || undefined} onValueChange={setTaskAssignee}>
+                  <SelectTrigger className="h-8 min-w-[min(30vw,260px)] max-w-full border-slate-300 bg-white text-[12px] font-normal text-slate-900 shadow-sm">
                     <SelectValue placeholder="Исполнитель" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="lm-1">Текущий менеджер</SelectItem>
+                  <SelectContent className="max-h-72 border-slate-200 bg-white text-slate-900">
                     {leadManagers?.map(mgr => (
                       <SelectItem key={mgr.id} value={mgr.id}>{mgr.name}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               )}
-              <div className="flex items-center gap-1">
-                <span className="text-[8px] uppercase text-slate-400 font-normal">Срок:</span>
+              <div className="flex min-w-[min(30vw,280px)] max-w-full flex-1 flex-col gap-0.5 sm:min-w-[200px]">
+                <span className="text-[10px] font-normal uppercase tracking-wide text-slate-600">Срок выполнения</span>
                 <input
                   type="datetime-local"
                   value={taskDeadline}
                   onChange={(e) => setTaskDeadline(e.target.value)}
-                  className="h-6 rounded border border-slate-200 bg-white px-1.5 text-[9px] text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-200"
+                  className="h-8 w-full rounded-md border border-slate-300 bg-white px-2 text-[12px] text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-300/80"
                 />
               </div>
               <EisenhowerChips

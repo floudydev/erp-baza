@@ -82,8 +82,8 @@ export function DeskFortuneWheel({ className }: { className?: string }) {
   const display = justWon ?? lockedPrize
 
   return (
-    <div className={cn('flex min-w-0 flex-col items-center gap-2', className)}>
-      <div className="relative mx-auto size-[min(11rem,72vw)] shrink-0 sm:size-44">
+    <div className={cn('flex min-w-0 w-full flex-col items-center gap-1.5', className)}>
+      <div className="relative mx-auto size-[min(11.5rem,70vw)] shrink-0 sm:size-40 lg:size-44">
         <div
           className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-0.5"
           aria-hidden
@@ -109,7 +109,7 @@ export function DeskFortuneWheel({ className }: { className?: string }) {
         disabled={spinning || already}
         onClick={spin}
         className={cn(
-          'rounded-lg px-4 py-2 text-[12px] font-normal uppercase tracking-wide transition-colors sm:text-[13px]',
+          'rounded-lg px-3.5 py-1.5 text-[11px] font-normal uppercase tracking-wide transition-colors sm:text-[12px]',
           already || spinning
             ? 'cursor-not-allowed border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] text-[color:var(--workspace-text-muted)]'
             : 'border border-[color:color-mix(in_srgb,var(--gold)_55%,transparent)] bg-[color-mix(in_srgb,var(--gold)_22%,transparent)] text-[color:var(--workspace-text)] hover:bg-[color-mix(in_srgb,var(--gold)_32%,transparent)]',
@@ -119,11 +119,10 @@ export function DeskFortuneWheel({ className }: { className?: string }) {
       </button>
 
       {display ? (
-        <div className="w-full rounded-md border border-orange-400/30 bg-gradient-to-br from-[#f97316]/[0.14] to-transparent px-2.5 py-2 text-center">
+        <div className="w-full rounded-md border border-orange-400/30 bg-gradient-to-br from-[#f97316]/[0.14] to-transparent px-2.5 py-1.5 text-center">
           <p className="text-[11px] font-normal uppercase tracking-wide text-orange-200/85">Ваш приз</p>
           <p className="text-[14px] font-normal text-[#fde8c8]">{display.label}</p>
           <p className="mt-0.5 text-[11px] leading-snug text-orange-100/70">{display.planHint}</p>
-          <p className="mt-1 text-[10px] text-orange-100/45">Личный план: бонус учтётся, когда появится связка с отчётами.</p>
         </div>
       ) : (
         <p className="max-w-[16rem] text-center text-[11px] leading-snug text-[color:var(--workspace-text-muted)]">

@@ -22,6 +22,7 @@ interface DynamicKpiCardsProps {
     todayData?: DynamicKpi;
     periodLabel: string;
     variant?: "full" | "directOnly";
+    labels?: Partial<Record<keyof DynamicKpi, string>>;
 }
 
 const fullKpiConfig = [
@@ -92,7 +93,7 @@ const directOnlyKpiKeys: (keyof DynamicKpi)[] = [
     "deals",
 ];
 
-export function DynamicKpiCards({ data, todayData, periodLabel, variant = "full" }: DynamicKpiCardsProps) {
+export function DynamicKpiCards({ data, todayData, periodLabel, variant = "full", labels }: DynamicKpiCardsProps) {
     const kpiConfig =
         variant === "directOnly"
             ? fullKpiConfig.filter((kpi) => directOnlyKpiKeys.includes(kpi.key))
@@ -129,7 +130,7 @@ export function DynamicKpiCards({ data, todayData, periodLabel, variant = "full"
                                         {value.toLocaleString("ru-RU")}
                                     </p>
                                     <p className="mt-1 text-base font-normal leading-snug text-slate-800 break-words">
-                                        {kpi.label}
+                                        {labels?.[kpi.key] ?? kpi.label}
                                     </p>
                                     <p className="text-sm font-medium text-slate-700">за {periodLabelLower}</p>
                                 </div>

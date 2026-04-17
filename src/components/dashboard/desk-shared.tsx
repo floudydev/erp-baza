@@ -5,7 +5,7 @@
 import { cn } from '@/lib/utils'
 
 export const DESK_HEADER_LINK_CLASS =
-  'text-[11px] font-normal uppercase tracking-widest text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] transition-colors'
+  'text-[12px] font-normal uppercase tracking-widest text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] transition-colors sm:text-[13px]'
 
 export const FEED_ITEM_CLASS =
   'flex items-start gap-2.5 overflow-hidden rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 sm:px-3.5 sm:py-3'
@@ -88,7 +88,7 @@ export function DeskHeader({
           <h3
             className={cn(
               'min-w-0 flex-1 line-clamp-2 font-normal leading-snug tracking-tight text-[color:var(--workspace-widget-title)]',
-              spacious ? 'text-[14px] sm:text-[15px]' : 'text-[12px] sm:text-[13px]',
+              spacious ? 'text-[15px] sm:text-[16px]' : 'text-[13px] sm:text-[14px]',
               titleClassName,
             )}
           >
@@ -122,8 +122,8 @@ export function DeskTab({
       className={cn(
         'relative inline-flex shrink-0 items-center gap-0.5 transition-colors',
         main
-          ? 'rounded-lg px-2.5 py-1.5 text-[12px] font-normal tracking-tight sm:px-3 sm:text-[13px]'
-          : 'rounded-md px-2.5 py-1 text-[12px] font-normal uppercase tracking-wide sm:text-[13px]',
+          ? 'rounded-lg px-2.5 py-1.5 text-[13px] font-normal tracking-tight sm:px-3 sm:text-[14px]'
+          : 'rounded-md px-2.5 py-1 text-[13px] font-normal uppercase tracking-wide sm:text-[14px]',
         active
           ? 'bg-[color-mix(in_srgb,var(--gold)_24%,transparent)] text-[color:var(--workspace-text)]'
           : 'text-[color:var(--workspace-text-muted)] hover:bg-[rgba(255,255,255,0.05)] hover:text-[color:var(--workspace-text)]',
@@ -180,29 +180,33 @@ export function DeskKpi({
   sub,
   pct,
   color,
+  hint,
 }: {
   label: string
   value: string
   sub?: string
   pct?: number
   color?: string
+  /** Краткая расшифровка метрики (подсказка) */
+  hint?: string
 }) {
-  return (
+  const inner = (
     <div
+      aria-label={hint ? `${label}: ${hint}` : label}
       className="rounded-lg px-2.5 py-2"
       style={{
         background: color ? `${color}0f` : 'var(--workspace-row-bg)',
         border: `1px solid ${color ? `${color}28` : 'var(--workspace-row-border)'}`,
       }}
     >
-      <p className="text-[10px] font-normal uppercase tracking-wider text-[color:var(--workspace-text-dim)]">{label}</p>
+      <p className="text-[11px] font-normal uppercase tracking-wider text-[color:var(--workspace-text-dim)]">{label}</p>
       <p
-        className="mt-0.5 text-[18px] font-normal leading-none"
+        className="mt-0.5 text-[19px] font-normal leading-none"
         style={{ color: color ?? 'var(--workspace-text)' }}
       >
         {value}
         {sub && (
-          <span className="ml-1 text-[9px]" style={{ color: color ? `${color}99` : 'var(--workspace-text-muted)' }}>
+          <span className="ml-1 text-[10px]" style={{ color: color ? `${color}99` : 'var(--workspace-text-muted)' }}>
             {sub}
           </span>
         )}
@@ -214,6 +218,8 @@ export function DeskKpi({
       )}
     </div>
   )
+
+  return inner
 }
 
 /** Крупный герой-метрик для small-виджетов — одно большое число с прогресс-баром. */
@@ -235,11 +241,11 @@ export function DeskHero({
       className="flex flex-1 flex-col justify-center px-3 py-3 border-b border-[color:var(--workspace-row-border)]"
       style={{ background: `${color}07` }}
     >
-      <p className="text-[10px] uppercase tracking-wider text-[color:var(--workspace-text-dim)]">{label}</p>
-      <p className="mt-1.5 text-[32px] font-light leading-none" style={{ color }}>
+      <p className="text-[11px] uppercase tracking-wider text-[color:var(--workspace-text-dim)]">{label}</p>
+      <p className="mt-1.5 text-[30px] font-light leading-none sm:text-[34px]" style={{ color }}>
         {value}
         {sub && (
-          <span className="ml-2 text-[13px] font-normal" style={{ color: `${color}80` }}>
+          <span className="ml-2 text-[14px] font-normal" style={{ color: `${color}80` }}>
             {sub}
           </span>
         )}
@@ -268,9 +274,9 @@ export function DeskMiniStats({
     <div className={cn('grid shrink-0 divide-x divide-[color:var(--workspace-row-border)]', cols)}>
       {items.map((item) => (
         <div key={item.label} className="px-2.5 py-2.5">
-          <p className="text-[9px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{item.label}</p>
+          <p className="text-[10px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{item.label}</p>
           <p
-            className="mt-1 text-[15px] font-normal leading-none"
+            className="mt-1 text-[16px] font-normal leading-none"
             style={{ color: item.color ?? 'var(--workspace-text)' }}
           >
             {item.value}

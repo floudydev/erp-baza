@@ -12,6 +12,13 @@ import {
   DESK_HEADER_LINK_CLASS,
 } from '../desk-shared'
 import { LEAD_STAGES, LEAD_STAGE_COLUMN } from '@/data/leads-mock'
+import {
+  BROKER_DESK_ROWS,
+  NETWORK_DESK_ROWS,
+  OWNER_DESK_ROWS,
+  sumCounts,
+  sumCountsByGroup,
+} from '@/data/funnel-stages-from-csv'
 import type { Lead } from '@/types/leads'
 import type { Deal } from '@/types/deals'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -20,12 +27,6 @@ import type { WidgetSlot } from '@/config/widgets-config'
 const ALL_IN_PROGRESS = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'in_progress')
 const FUNNEL_STAGES_BIG = ALL_IN_PROGRESS
 const FUNNEL_STAGES_MED = ALL_IN_PROGRESS.slice(0, 6)
-
-const DEAL_STAGE_LABELS: Record<string, string> = {
-  showing: 'Показ',
-  deposit: 'Задаток',
-  deal: 'Договор',
-}
 
 /* ── мок активности сегодня (действия / движения по этапу) ── */
 const STAGE_ACTIVITY_TODAY: Record<string, number> = {
@@ -43,26 +44,6 @@ const STAGE_ACTIVITY_TODAY: Record<string, number> = {
   deposit: 1,
   deal: 2,
 }
-
-/* ── мок Собственники ── */
-const OWNER_FUNNEL = [
-  { id: 'o1', name: 'Первый контакт',   count: 14, activity: 4 },
-  { id: 'o2', name: 'Оценка объекта',   count: 9,  activity: 2 },
-  { id: 'o3', name: 'Выставили объект', count: 7,  activity: 1 },
-  { id: 'o4', name: 'Активные показы',  count: 5,  activity: 3 },
-  { id: 'o5', name: 'Переговоры',       count: 3,  activity: 1 },
-  { id: 'o6', name: 'Сделка',           count: 2,  activity: 1 },
-]
-
-/* ── мок Партнёры ── */
-const PARTNER_FUNNEL = [
-  { id: 'p1', name: 'Знакомство',                count: 10, activity: 3 },
-  { id: 'p2', name: 'Брифинг',                   count: 6,  activity: 1 },
-  { id: 'p3', name: 'Рекомендация отправлена',   count: 5,  activity: 2 },
-  { id: 'p4', name: 'Совместный показ',          count: 3,  activity: 1 },
-  { id: 'p5', name: 'Разделение комиссии',       count: 2,  activity: 1 },
-  { id: 'p6', name: 'Закрытая сделка',           count: 1,  activity: 1 },
-]
 
 /* ── хелперы цветов ── */
 function activityColor(n: number): string {
@@ -99,30 +80,27 @@ function FunnelRow({
   const aColor = activityColor(activity)
 
   return (
-    <div className="flex items-center gap-2">
-      {/* название — фиксированная ширина, выравнивание справа */}
-      <p className="w-[148px] shrink-0 truncate text-right text-[10.5px] leading-snug text-[color:var(--workspace-text-muted)]">
+    <div className="grid w-full grid-cols-[minmax(76px,132px)_minmax(0,1fr)_60px] items-center gap-2 sm:grid-cols-[minmax(84px,146px)_minmax(0,1fr)_66px]">
+      <p className="min-w-0 truncate text-right text-[12px] leading-snug text-[color:var(--workspace-text-muted)] sm:text-[13px]">
         {name}
       </p>
 
-      {/* центрированный бар */}
-      <div className="relative flex flex-1 items-center justify-center">
+      <div className="flex min-w-0 justify-center px-0.5">
         <div
-          className="h-[18px] rounded-[3px] transition-all duration-500"
+          className="h-[22px] max-w-full rounded transition-all duration-500 sm:h-[24px]"
           style={{
             width: `${pct}%`,
             background: `linear-gradient(90deg, ${color}bb 0%, ${color} 55%, ${color}cc 100%)`,
-            boxShadow: `0 0 6px ${color}55`,
+            boxShadow: `0 0 10px ${color}45`,
           }}
         />
       </div>
 
-      {/* счётчик + бейдж активности */}
-      <div className="flex w-[52px] shrink-0 items-center justify-end gap-1.5">
-        <span className="text-[12px] tabular-nums text-[color:var(--workspace-text)]">{count}</span>
+      <div className="flex min-w-0 items-center justify-end gap-1.5">
+        <span className="text-[13px] tabular-nums text-[color:var(--workspace-text)] sm:text-[14px]">{count}</span>
         {showActivity && activity > 0 && (
           <span
-            className="shrink-0 rounded-full px-1.5 py-[2px] text-[9px] font-bold leading-none"
+            className="shrink-0 rounded-full px-1.5 py-[3px] text-[10px] font-bold leading-none sm:text-[11px]"
             style={{
               color: aColor,
               background: `${aColor}1a`,
@@ -151,7 +129,7 @@ function StaticFunnelList({
 }) {
   const maxCount = Math.max(1, ...items.map((s) => s.count))
   return (
-    <div className="space-y-1">
+    <div className="space-y-1.5">
       {items.map((s, i) => (
         <FunnelRow
           key={s.id}
@@ -169,17 +147,17 @@ function StaticFunnelList({
 /* ── легенда активности ── */
 function ActivityLegend() {
   return (
-    <div className="flex items-center gap-3 pb-1.5 pl-[156px] text-[9px] uppercase tracking-wider text-[color:var(--workspace-text-dim)]">
-      <span className="flex items-center gap-1">
-        <span className="inline-block size-1.5 rounded-full bg-[#4ade80]" />
-        Высокая
+    <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-1 pb-1.5 text-[10px] uppercase tracking-wider text-[color:var(--workspace-text-dim)] sm:text-[11px]">
+      <span className="flex items-center gap-1.5">
+        <span className="inline-block size-2 rounded-full bg-[#4ade80]" />
+        Высокая активность
       </span>
-      <span className="flex items-center gap-1">
-        <span className="inline-block size-1.5 rounded-full bg-[#fbbf24]" />
+      <span className="flex items-center gap-1.5">
+        <span className="inline-block size-2 rounded-full bg-[#fbbf24]" />
         Есть движение
       </span>
-      <span className="flex items-center gap-1">
-        <span className="inline-block size-1.5 rounded-full bg-[#60a5fa] opacity-40" />
+      <span className="flex items-center gap-1.5">
+        <span className="inline-block size-2 rounded-full bg-[#60a5fa] opacity-55" />
         Тихо
       </span>
     </div>
@@ -187,16 +165,19 @@ function ActivityLegend() {
 }
 
 /* ════════════════ ГЛАВНЫЙ КОМПОНЕНТ ════════════════ */
+type FunnelWorkspaceTab = 'sales' | 'owners' | 'network' | 'broker'
+
 export function WidgetFunnel({
   leads,
-  deals,
+  deals: _deals,
   slot,
 }: {
   leads: Lead[]
   deals: Deal[]
   slot: WidgetSlot
 }) {
-  const [tab, setTab] = useState<'funnel' | 'deals' | 'owners' | 'partners'>('funnel')
+  void _deals
+  const [tab, setTab] = useState<FunnelWorkspaceTab>('sales')
 
   const leadsByStage = useMemo(() => {
     const map: Record<string, number> = {}
@@ -209,12 +190,6 @@ export function WidgetFunnel({
   const convRate = leads.length > 0 ? Math.round((success / leads.length) * 100) : 0
   const totalActivity = Object.values(STAGE_ACTIVITY_TODAY).reduce((a, b) => a + b, 0)
 
-  const dealsByStage = useMemo(() => {
-    const map: Record<string, Deal[]> = { showing: [], deposit: [], deal: [] }
-    for (const d of deals) map[d.stage] = [...(map[d.stage] ?? []), d]
-    return map
-  }, [deals])
-
   /* ── SMALL ── */
   if (slot === 'small') {
     const rejected = leads.filter((l) => LEAD_STAGE_COLUMN[l.stageId] === 'rejection').length
@@ -225,7 +200,7 @@ export function WidgetFunnel({
           title="Воронка"
           accentColor="#a78bfa"
           layout="compact"
-          right={<Link to="/dashboard/leads/poker" className={DESK_HEADER_LINK_CLASS}>CRM →</Link>}
+          right={<Link to="/dashboard/reports/team" className={DESK_HEADER_LINK_CLASS}>BI →</Link>}
         />
         <DeskHero
           label="Лидов в работе"
@@ -235,9 +210,9 @@ export function WidgetFunnel({
         />
         <DeskMiniStats
           items={[
-            { label: 'Новые',     value: String(leadsByStage['new'] ?? 0), color: '#22d3ee' },
-            { label: 'Успешных',  value: String(success),                  color: '#4ade80' },
-            { label: 'Отказов',   value: String(rejected),                 color: '#f87171' },
+            { label: 'Новые', value: String(leadsByStage['new'] ?? 0), color: '#22d3ee' },
+            { label: 'Успешных', value: String(success), color: '#4ade80' },
+            { label: 'Отказы', value: String(rejected), color: '#f87171' },
           ]}
         />
       </DeskShell>
@@ -254,7 +229,7 @@ export function WidgetFunnel({
           title="Воронка продаж"
           accentColor="#a78bfa"
           layout="compact"
-          right={<Link to="/dashboard/leads/poker" className={DESK_HEADER_LINK_CLASS}>CRM →</Link>}
+          right={<Link to="/dashboard/reports/team" className={DESK_HEADER_LINK_CLASS}>BI →</Link>}
         />
         <div className="grid shrink-0 grid-cols-2 gap-1.5 p-2.5 pb-1.5">
           <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">
@@ -312,48 +287,83 @@ export function WidgetFunnel({
         icon={<GitBranch className="size-5" strokeWidth={2} />}
         title="Воронка продаж"
         accentColor="#a78bfa"
-        right={<Link to="/dashboard/leads/poker" className={DESK_HEADER_LINK_CLASS}>CRM →</Link>}
+        right={<Link to="/dashboard/reports/team" className={DESK_HEADER_LINK_CLASS}>BI →</Link>}
       />
 
-      {/* Вкладки */}
+      {/* Вкладки — контуры из матрицы воронок: Продажи · Собственник · Сеть · Посредник */}
       <div className="flex shrink-0 flex-wrap gap-1 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5">
-        <DeskTab variant="main" active={tab === 'funnel'}   onClick={() => setTab('funnel')}>Воронка продаж</DeskTab>
-        <DeskTab variant="main" active={tab === 'deals'}    onClick={() => setTab('deals')}>Продажи</DeskTab>
-        <DeskTab variant="main" active={tab === 'owners'}   onClick={() => setTab('owners')}>Собственники</DeskTab>
-        <DeskTab variant="main" active={tab === 'partners'} onClick={() => setTab('partners')}>Партнёры</DeskTab>
+        <DeskTab variant="main" active={tab === 'sales'} onClick={() => setTab('sales')}>
+          Продажи
+        </DeskTab>
+        <DeskTab variant="main" active={tab === 'owners'} onClick={() => setTab('owners')}>
+          Собственник
+        </DeskTab>
+        <DeskTab variant="main" active={tab === 'network'} onClick={() => setTab('network')}>
+          Сеть
+        </DeskTab>
+        <DeskTab variant="main" active={tab === 'broker'} onClick={() => setTab('broker')}>
+          Посредник
+        </DeskTab>
       </div>
 
       {/* Сводка */}
-      {tab === 'funnel' && (
-        <div className="grid shrink-0 grid-cols-4 gap-1.5 px-2.5 py-2">
-          <DeskKpi label="В работе"   value={String(inProg)}           color="#60a5fa" />
-          <DeskKpi label="Успешных"   value={String(success)}          color="#4ade80" />
-          <DeskKpi label="Конверсия"  value={`${convRate}%`}           color="#a78bfa" />
-          <DeskKpi label="Активность" value={`+${totalActivity}`}      color="#fbbf24" />
+      {tab === 'sales' && (
+        <div className="grid shrink-0 grid-cols-2 gap-1.5 px-2.5 py-2 sm:grid-cols-4">
+          <DeskKpi
+            label="В работе"
+            value={String(inProg)}
+            color="#60a5fa"
+            hint="Лиды в активных этапах воронки (до договора), без отказов и без золотого фонда."
+          />
+          <DeskKpi
+            label="Успешных в работе"
+            value={String(success)}
+            color="#4ade80"
+            hint="Лиды в золотом фонде и постпродажных этапах: повторные сделки и рекомендации."
+          />
+          <DeskKpi
+            label="Конверсия"
+            value={`${convRate}%`}
+            color="#a78bfa"
+            hint="Доля успешных лидов в текущем пуле."
+          />
+          <DeskKpi
+            label="Активность"
+            value={`+${totalActivity}`}
+            color="#fbbf24"
+            hint="Касания и движения по этапам за сегодня."
+          />
         </div>
       )}
 
       {tab === 'owners' && (
         <div className="grid shrink-0 grid-cols-3 gap-1.5 px-2.5 py-2">
-          <DeskKpi label="Всего"      value={String(OWNER_FUNNEL.reduce((s, r) => s + r.count, 0))}    color="#38bdf8" />
-          <DeskKpi label="На показах" value={String(OWNER_FUNNEL[3]?.count ?? 0)}                      color="#fbbf24" />
-          <DeskKpi label="Сделок"     value={String(OWNER_FUNNEL[5]?.count ?? 0)}                      color="#4ade80" />
+          <DeskKpi label="Всего этапов" value={String(sumCounts(OWNER_DESK_ROWS))} color="#38bdf8" />
+          <DeskKpi label="Подготовка" value={String(sumCountsByGroup(OWNER_DESK_ROWS, 'Подготовка'))} color="#fbbf24" />
+          <DeskKpi label="В работе" value={String(sumCountsByGroup(OWNER_DESK_ROWS, 'В работе'))} color="#4ade80" />
         </div>
       )}
 
-      {tab === 'partners' && (
+      {tab === 'network' && (
         <div className="grid shrink-0 grid-cols-3 gap-1.5 px-2.5 py-2">
-          <DeskKpi label="Знакомства"  value={String(PARTNER_FUNNEL[0]?.count ?? 0)} color="#a3e635" />
-          <DeskKpi label="Совм. показ" value={String(PARTNER_FUNNEL[3]?.count ?? 0)} color="#fbbf24" />
-          <DeskKpi label="Сделок"      value={String(PARTNER_FUNNEL[5]?.count ?? 0)} color="#4ade80" />
+          <DeskKpi label="Отказ" value={String(sumCountsByGroup(NETWORK_DESK_ROWS, 'Отказ'))} color="#f87171" />
+          <DeskKpi label="В работе" value={String(sumCountsByGroup(NETWORK_DESK_ROWS, 'В работе'))} color="#a3e635" />
+          <DeskKpi label="Активные" value={String(sumCountsByGroup(NETWORK_DESK_ROWS, 'Активный'))} color="#4ade80" />
+        </div>
+      )}
+
+      {tab === 'broker' && (
+        <div className="grid shrink-0 grid-cols-3 gap-1.5 px-2.5 py-2">
+          <DeskKpi label="Отказ" value={String(sumCountsByGroup(BROKER_DESK_ROWS, 'Отказ'))} color="#f87171" />
+          <DeskKpi label="В работе" value={String(sumCountsByGroup(BROKER_DESK_ROWS, 'В работе'))} color="#38bdf8" />
+          <DeskKpi label="Активные" value={String(sumCountsByGroup(BROKER_DESK_ROWS, 'Активный'))} color="#4ade80" />
         </div>
       )}
 
       {/* Основной контент */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 py-1.5">
-        {/* ── Воронка продаж ── */}
-        {tab === 'funnel' && (
-          <div className="space-y-[3px]">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-2.5">
+        {tab === 'sales' && (
+          <div className="space-y-1.5">
             <ActivityLegend />
             {FUNNEL_STAGES_BIG.map((stage, i) => (
               <FunnelRow
@@ -365,73 +375,30 @@ export function WidgetFunnel({
                 color={stageBarColor(i, FUNNEL_STAGES_BIG.length)}
               />
             ))}
-            <p className="mt-2 pl-[156px] text-[10px] text-[color:var(--workspace-text-dim)]">
+            <p className="mt-2 text-center text-[12px] text-[color:var(--workspace-text-dim)] sm:text-[13px]">
               Всего лидов: {leads.length} · конверсия в успех: {convRate}%
             </p>
           </div>
         )}
 
-        {/* ── Продажи (сделки) ── */}
-        {tab === 'deals' && (
-          <ul className="space-y-1.5">
-            {Object.entries(DEAL_STAGE_LABELS).map(([stageKey, stageLabel]) => {
-              const items = dealsByStage[stageKey] ?? []
-              return (
-                <li key={stageKey}>
-                  <div className="mb-1 flex items-center gap-2">
-                    <p className="text-[11px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
-                      {stageLabel}
-                    </p>
-                    <span
-                      className="rounded-full px-1.5 py-px text-[9px] font-bold leading-none"
-                      style={{ color: '#a78bfa', background: '#a78bfa1a' }}
-                    >
-                      {items.length}
-                    </span>
-                  </div>
-                  {items.length === 0 ? (
-                    <p className="pl-1 text-[11px] text-[color:var(--workspace-text-dim)] opacity-50">
-                      Нет сделок
-                    </p>
-                  ) : (
-                    items.slice(0, 4).map((d) => (
-                      <Link
-                        key={d.id}
-                        to="/dashboard/deals"
-                        className="mb-0.5 flex items-center justify-between gap-2 rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5 hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
-                      >
-                        <p className="truncate text-[12px] text-[color:var(--workspace-text)]">{d.clientName}</p>
-                        <span className="shrink-0 text-[11px] text-[color:var(--workspace-text-muted)]">
-                          {(d.commission / 1000).toFixed(0)}k
-                        </span>
-                      </Link>
-                    ))
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        )}
-
-        {/* ── Собственники ── */}
         {tab === 'owners' && (
-          <div className="space-y-[3px]">
+          <div className="space-y-1.5">
             <ActivityLegend />
-            <StaticFunnelList items={OWNER_FUNNEL} />
-            <p className="mt-2 pl-[156px] text-[10px] text-[color:var(--workspace-text-dim)]">
-              Всего объектов: {OWNER_FUNNEL.reduce((s, r) => s + r.count, 0)}
-            </p>
+            <StaticFunnelList items={OWNER_DESK_ROWS} />
           </div>
         )}
 
-        {/* ── Партнёры ── */}
-        {tab === 'partners' && (
-          <div className="space-y-[3px]">
+        {tab === 'network' && (
+          <div className="space-y-1.5">
             <ActivityLegend />
-            <StaticFunnelList items={PARTNER_FUNNEL} />
-            <p className="mt-2 pl-[156px] text-[10px] text-[color:var(--workspace-text-dim)]">
-              Партнёрских контактов: {PARTNER_FUNNEL.reduce((s, r) => s + r.count, 0)}
-            </p>
+            <StaticFunnelList items={NETWORK_DESK_ROWS} />
+          </div>
+        )}
+
+        {tab === 'broker' && (
+          <div className="space-y-1.5">
+            <ActivityLegend />
+            <StaticFunnelList items={BROKER_DESK_ROWS} />
           </div>
         )}
       </div>

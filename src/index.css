@@ -67,15 +67,15 @@ html {
   --hub-desc: rgba(179, 205, 187, 0.55);
   --hub-body: rgba(194, 200, 196, 0.75);
 
-  --workspace-card-bg: rgba(15, 35, 30, 0.8);
-  --workspace-card-hover: rgba(25, 46, 40, 0.9);
-  --workspace-card-ring: rgba(230, 195, 100, 0.15);
-  --workspace-card-ring-hover: rgba(230, 195, 100, 0.35);
-  --workspace-text: #d0e8df;
-  --workspace-text-muted: rgba(194, 200, 196, 0.55);
-  --workspace-text-dim: rgba(194, 200, 196, 0.4);
-  --workspace-row-bg: rgba(0, 17, 13, 0.35);
-  --workspace-row-border: rgba(230, 195, 100, 0.08);
+  --workspace-card-bg: rgba(10, 42, 34, 0.88);
+  --workspace-card-hover: rgba(18, 58, 46, 0.94);
+  --workspace-card-ring: rgba(212, 175, 75, 0.22);
+  --workspace-card-ring-hover: rgba(236, 201, 108, 0.42);
+  --workspace-text: #e2f4eb;
+  --workspace-text-muted: rgba(190, 225, 208, 0.72);
+  --workspace-text-dim: rgba(170, 210, 190, 0.55);
+  --workspace-row-bg: rgba(0, 28, 20, 0.48);
+  --workspace-row-border: rgba(212, 175, 75, 0.12);
   --hub-stat-label: rgba(230, 195, 100, 0.5);
   --hub-progress-track: rgba(15, 35, 30, 0.8);
   --hub-action-hover: rgba(230, 195, 100, 0.07);

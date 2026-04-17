@@ -47,6 +47,12 @@ interface LeaderboardTableProps {
     sortDirection: SortDirection;
     onSortChange: (column: SortColumn) => void;
     onResetFilters?: () => void;
+    onOpenPartner?: (partnerId: string) => void;
+    title?: string;
+    participantLabel?: string;
+    commissionLabel?: string;
+    formatCommission?: (value: number) => string;
+    showActions?: boolean;
     className?: string;
 }
 
@@ -58,7 +64,7 @@ interface ColumnConfig {
     className?: string;
 }
 
-const columns: ColumnConfig[] = [
+const baseColumns: ColumnConfig[] = [
     { key: "participant", label: "Участник", sortable: false, className: "min-w-[200px]" },
     { key: "leadsAdded", label: "Лиды", sortable: true, sortKey: "leadsAdded", className: "min-w-[140px]" },
     { key: "activity", label: "Активность", sortable: true, sortKey: "activityTotal", className: "min-w-[150px]" },
@@ -104,21 +110,39 @@ export function LeaderboardTable({
     sortDirection,
     onSortChange,
     onResetFilters,
+    onOpenPartner,
+    title = "Лидерборд: Мои рефералы L1",
+    participantLabel = "Участник",
+    commissionLabel = "Комиссия, USD",
+    formatCommission = (value) => `$${value.toLocaleString("ru-RU")}`,
+    showActions = true,
     className,
 }: LeaderboardTableProps) {
     const navigate = useNavigate();
     const { cityId } = useParams<{ cityId: string }>();
+    const canOpenPartner = Boolean(onOpenPartner || cityId);
     const openPartner = (id: string) => {
+        if (onOpenPartner) {
+            onOpenPartner(id);
+            return;
+        }
         if (!cityId) return;
         navigate(`/dashboard/city/${cityId}/partner/${id}`);
     };
+    const columns = baseColumns
+        .filter((column) => showActions || column.key !== "actions")
+        .map((column) => {
+            if (column.key === "participant") return { ...column, label: participantLabel };
+            if (column.key === "commissionUsd") return { ...column, label: commissionLabel };
+            return column;
+        });
 
     if (partners.length === 0) {
         return (
             <Card className={cn("w-full overflow-hidden", className)}>
                 <CardHeader className="pb-3">
                     <CardTitle className="text-center text-base font-normal sm:text-lg">
-                        Лидерборд: Мои рефералы L1
+                        {title}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-1 items-center justify-center px-6 pb-6">
@@ -142,7 +166,7 @@ export function LeaderboardTable({
         <Card className={cn("flex h-full min-h-0 w-full flex-col overflow-hidden", className)}>
             <CardHeader className="pb-3">
                 <CardTitle className="text-center text-base font-normal sm:text-lg">
-                    Лидерборд: Мои рефералы L1
+                    {title}
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex min-h-0 flex-1 flex-col px-0 pb-0">
@@ -153,6 +177,8 @@ export function LeaderboardTable({
                             partner={partner}
                             maxLeadsAdded={maxLeadsAdded}
                             maxStageChangesCount={maxStageChangesCount}
+                            commissionLabel={commissionLabel}
+                            formatCommission={formatCommission}
                             onOpenPartner={openPartner}
                         />
                     ))}
@@ -199,7 +225,10 @@ export function LeaderboardTable({
                                 {partners.map((partner) => (
                                     <TableRow
                                         key={partner.id}
-                                        className="cursor-pointer border-0 transition-colors hover:bg-muted/40"
+                                        className={cn(
+                                            "border-0 transition-colors hover:bg-muted/40",
+                                            canOpenPartner && "cursor-pointer"
+                                        )}
                                         onClick={() => openPartner(partner.id)}
                                     >
                                         <TableCell className="p-3 ps-6">
@@ -259,47 +288,49 @@ export function LeaderboardTable({
 
                                         <TableCell className="p-3 hidden lg:table-cell">
                                             <span className="font-normal text-slate-900 tabular-nums">
-                                                ${partner.commissionUsd.toLocaleString("ru-RU")}
+                                                {formatCommission(partner.commissionUsd)}
                                             </span>
                                         </TableCell>
 
-                                        <TableCell className="p-3 pe-6" onClick={(event) => event.stopPropagation()}>
-                                            <DropdownMenu>
-                                                <DropdownMenuTrigger asChild>
-                                                    <Button
-                                                        variant="ghost"
-                                                        size="icon"
-                                                        className="h-8 w-8"
-                                                        onClick={(event) => event.stopPropagation()}
-                                                    >
-                                                        <EllipsisVertical className="h-4 w-4" />
-                                                    </Button>
-                                                </DropdownMenuTrigger>
-                                                <DropdownMenuContent align="end">
-                                                    <DropdownMenuItem onClick={() => openPartner(partner.id)}>
-                                                        Открыть аналитику
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem className="lg:hidden text-muted-foreground" disabled>
-                                                        Онлайн 7 дней: {partner.onlineDaysLast7}/7
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem className="lg:hidden text-muted-foreground" disabled>
-                                                        Комиссия: ${partner.commissionUsd.toLocaleString("ru-RU")}
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem onClick={() => openPartner(partner.id)}>
-                                                        <Eye className="h-4 w-4 mr-2" />
-                                                        Посмотреть профиль
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem className="cursor-pointer">
-                                                        <UserPlus className="h-4 w-4 mr-2" />
-                                                        Назначить лида
-                                                    </DropdownMenuItem>
-                                                    <DropdownMenuItem className="cursor-pointer text-destructive">
-                                                        <Ban className="h-4 w-4 mr-2" />
-                                                        Ограничить
-                                                    </DropdownMenuItem>
-                                                </DropdownMenuContent>
-                                            </DropdownMenu>
-                                        </TableCell>
+                                        {showActions && (
+                                            <TableCell className="p-3 pe-6" onClick={(event) => event.stopPropagation()}>
+                                                <DropdownMenu>
+                                                    <DropdownMenuTrigger asChild>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            className="h-8 w-8"
+                                                            onClick={(event) => event.stopPropagation()}
+                                                        >
+                                                            <EllipsisVertical className="h-4 w-4" />
+                                                        </Button>
+                                                    </DropdownMenuTrigger>
+                                                    <DropdownMenuContent align="end">
+                                                        <DropdownMenuItem onClick={() => openPartner(partner.id)}>
+                                                            Открыть аналитику
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuItem className="lg:hidden text-muted-foreground" disabled>
+                                                            Онлайн 7 дней: {partner.onlineDaysLast7}/7
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuItem className="lg:hidden text-muted-foreground" disabled>
+                                                            {commissionLabel}: {formatCommission(partner.commissionUsd)}
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuItem onClick={() => openPartner(partner.id)}>
+                                                            <Eye className="h-4 w-4 mr-2" />
+                                                            Посмотреть профиль
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuItem className="cursor-pointer">
+                                                            <UserPlus className="h-4 w-4 mr-2" />
+                                                            Назначить лида
+                                                        </DropdownMenuItem>
+                                                        <DropdownMenuItem className="cursor-pointer text-destructive">
+                                                            <Ban className="h-4 w-4 mr-2" />
+                                                            Ограничить
+                                                        </DropdownMenuItem>
+                                                    </DropdownMenuContent>
+                                                </DropdownMenu>
+                                            </TableCell>
+                                        )}
                                     </TableRow>
                                 ))}
                             </TableBody>
@@ -316,11 +347,15 @@ function MobilePartnerCard({
     partner,
     maxLeadsAdded,
     maxStageChangesCount,
+    commissionLabel,
+    formatCommission,
     onOpenPartner,
 }: {
     partner: PartnerRow;
     maxLeadsAdded: number;
     maxStageChangesCount: number;
+    commissionLabel: string;
+    formatCommission: (value: number) => string;
     onOpenPartner: (partnerId: string) => void;
 }) {
     return (
@@ -359,7 +394,7 @@ function MobilePartnerCard({
             <div className="flex items-center justify-between text-xs text-[color:var(--app-text-muted)]">
                 <span>Онлайн 7 дней: {partner.onlineDaysLast7}/7</span>
                 <span className="font-normal tabular-nums text-[color:var(--app-text)]">
-                    Комиссия: ${partner.commissionUsd.toLocaleString("ru-RU")}
+                    {commissionLabel}: {formatCommission(partner.commissionUsd)}
                 </span>
             </div>
         </div>

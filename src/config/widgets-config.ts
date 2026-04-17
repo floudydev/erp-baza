@@ -18,6 +18,7 @@ export type WidgetId =
   | 'newbuilds'
   | 'community'
   | 'documents'
+  | 'owner_pulse'
 
 export type WidgetSlot = 'big' | 'med' | 'small'
 
@@ -61,6 +62,7 @@ export const WIDGET_META: Record<WidgetId, { label: string; accent: string }> = 
   newbuilds:      { label: 'Первичный рынок',           accent: '#fdba74' },
   community:      { label: 'Сообщество',                accent: '#67e8f9' },
   documents:      { label: 'Документы',                 accent: '#94a3b8' },
+  owner_pulse:    { label: 'Пульс бизнеса',             accent: '#22d3ee' },
 }
 
 /**
@@ -79,19 +81,19 @@ export const WIDGET_META: Record<WidgetId, { label: string; accent: string }> = 
  */
 export const ROLE_BENTO: Partial<Record<UserRole, BentoCell[]>> = {
   owner: [
-    { widgetId: 'funnel',        col: 1, row: 1, colSpan: 2, rowSpan: 2, slot: 'big'   },
-    { widgetId: 'income',        col: 3, row: 1, colSpan: 2,             slot: 'med'   },
-    { widgetId: 'team',          col: 5, row: 1, colSpan: 2,             slot: 'med'   },
-    { widgetId: 'plan_result',   col: 3, row: 2,                         slot: 'small' },
-    { widgetId: 'deals',         col: 4, row: 2,                         slot: 'small' },
-    { widgetId: 'marketing',     col: 5, row: 2,                         slot: 'small' },
-    { widgetId: 'problem_leads', col: 6, row: 2,                         slot: 'small' },
+    { widgetId: 'funnel',        col: 1, row: 1, colSpan: 2, rowSpan: 3, slot: 'big'   },
+    { widgetId: 'income',        col: 3, row: 1, colSpan: 2, rowSpan: 2, slot: 'big'   },
+    { widgetId: 'owner_pulse',   col: 5, row: 1, colSpan: 2,             slot: 'med'   },
+    { widgetId: 'plan_result',   col: 5, row: 2,                         slot: 'small' },
+    { widgetId: 'deals',         col: 6, row: 2,                         slot: 'small' },
+    { widgetId: 'marketing',     col: 3, row: 3, colSpan: 2,             slot: 'med'   },
+    { widgetId: 'problem_leads', col: 5, row: 3, colSpan: 2,             slot: 'med'   },
   ],
 
   director: [
     { widgetId: 'funnel',        col: 1, row: 1, colSpan: 2, rowSpan: 2, slot: 'big'   },
-    { widgetId: 'income',        col: 3, row: 1, colSpan: 2,             slot: 'med'   },
-    { widgetId: 'team',          col: 5, row: 1, colSpan: 2,             slot: 'med'   },
+    { widgetId: 'income',        col: 3, row: 1, colSpan: 3,             slot: 'med'   },
+    { widgetId: 'team',          col: 6, row: 1, colSpan: 1,             slot: 'med'   },
     { widgetId: 'deals',         col: 3, row: 2,                         slot: 'small' },
     { widgetId: 'plan_result',   col: 4, row: 2,                         slot: 'small' },
     { widgetId: 'objects',       col: 5, row: 2,                         slot: 'small' },

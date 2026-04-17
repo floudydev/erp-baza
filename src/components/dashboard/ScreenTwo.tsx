@@ -28,6 +28,7 @@ import { WidgetMarketing }     from './widgets/WidgetMarketing'
 import { WidgetObjects }       from './widgets/WidgetObjects'
 import { WidgetObjectQuality } from './widgets/WidgetObjectQuality'
 import { WidgetDocuments }     from './widgets/WidgetDocuments'
+import { WidgetOwnerPulse }    from './widgets/WidgetOwnerPulse'
 import { DeskShell, DeskHeader } from './desk-shared'
 import { Construction } from 'lucide-react'
 
@@ -73,6 +74,7 @@ function WidgetRenderer({
       case 'objects':        return <WidgetObjects slot={slot} />
       case 'object_quality': return <WidgetObjectQuality slot={slot} />
       case 'documents':      return <WidgetDocuments slot={slot} />
+      case 'owner_pulse':    return <WidgetOwnerPulse leads={leads} deals={deals} progress={progress} slot={slot} />
       default: {
         const meta = WIDGET_META[widgetId as WidgetId]
         return (
@@ -107,9 +109,13 @@ function BentoGrid({
   currentUserId: string | null
 }) {
   const sharedProps = { leads, deals, progress, currentUserId }
+  const rowCount = Math.max(2, ...cells.map((cell) => cell.row + (cell.rowSpan ?? 1) - 1))
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-6 grid-rows-2 gap-2.5">
+    <div
+      className="grid h-full min-h-0 grid-cols-6 gap-2.5"
+      style={{ gridTemplateRows: `repeat(${rowCount}, minmax(0, 1fr))` }}
+    >
       {cells.map((cell) => (
         <div
           key={cell.widgetId}

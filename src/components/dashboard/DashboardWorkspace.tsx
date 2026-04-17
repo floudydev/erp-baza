@@ -10,7 +10,6 @@ import {
   CheckCircle,
   Clock,
   Eye,
-  Flame,
   Info,
   ListTodo,
   Phone,
@@ -42,7 +41,6 @@ import { DEALS_MOCK } from '@/data/deals-mock'
 import {
   DASHBOARD_NOTIFICATIONS_PREVIEW,
   HOME_PROGRESS_MOCK,
-  HOME_STREAK_MOCK,
 } from '@/data/home-workspace-mock'
 import { INITIAL_LEAD_MANAGERS } from '@/data/leads-mock'
 import { MiniCalendar } from '@/components/dashboard/MiniCalendar'
@@ -51,8 +49,6 @@ import {
   WorkspaceDayEventsMenu,
   WorkspaceDayEventsPanel,
 } from '@/components/dashboard/WorkspaceDayEventsMenu'
-import { DeskFortuneWheel } from '@/components/dashboard/DeskFortuneWheel'
-import { DeskQualityDay } from '@/components/dashboard/DeskQualityDay'
 import { ScreenTwo } from '@/components/dashboard/ScreenTwo'
 import { SetPlansModal } from '@/components/dashboard/SetPlansModal'
 import { PRIORITY_LABELS, STATUS_LABELS, type Task } from '@/types/tasks'
@@ -90,12 +86,6 @@ const LEADS_POKER_HREF = '/dashboard/leads/poker'
 
 const DESK_HEADER_LINK_CLASS =
   'text-[13px] font-normal uppercase tracking-wide text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] sm:text-[14px]'
-
-const DAY_STATUS_LABEL = {
-  done: 'Выполнено',
-  on_track: 'В плане',
-  at_risk: 'В зоне риска',
-} as const
 
 /* ── переиспользуемые блоки ── */
 
@@ -438,7 +428,6 @@ export function DashboardWorkspace() {
 
   const [selectedNews, setSelectedNews] = useState<NewsArticle | null>(null)
   const [mainTab, setMainTab] = useState<'tasks' | 'leads'>('tasks')
-  const [deskMotivationTab, setDeskMotivationTab] = useState<'game' | 'quality' | 'quant'>('game')
   const [showSetPlans, setShowSetPlans] = useState(false)
   const [taskMode, setTaskMode] = useState<'all' | 'today' | 'overdue'>('today')
   const [infoTab, setInfoTab] = useState<'notifs' | 'reminders' | 'news'>('notifs')
@@ -539,8 +528,6 @@ export function DashboardWorkspace() {
 
   /* ── прогресс и показатели ── */
   const progress = HOME_PROGRESS_MOCK
-  const streak = HOME_STREAK_MOCK
-  const xpPct = streak.xpToday.goal > 0 ? Math.min(100, Math.round((streak.xpToday.current / streak.xpToday.goal) * 100)) : 0
   const dayPlanGapPct = Math.max(0, 100 - progress.dayPlanPercent)
   const focusKpi = useMemo(() => {
     if (!progress.activityKpis.length) return null
@@ -558,8 +545,60 @@ export function DashboardWorkspace() {
       : canOpenMyReport
         ? '/dashboard/my-report'
         : null
-  const focusDeskLinkLabel =
-    focusGap > 0 && deskShowTasks ? 'Открыть задачи →' : canOpenMyReport ? 'К отчёту →' : null
+  const todayActionItems = useMemo(() => {
+    const finalDeals = DEALS_MOCK.filter((deal) => deal.stage === 'deposit' || deal.stage === 'deal')
+    const requiredDealGap = finalDeals.reduce(
+      (sum, deal) => sum + deal.checklist.filter((item) => item.required && !item.done).length,
+      0,
+    )
+    const leadGap = Math.max(0, progress.leadsToday.plan - progress.leadsToday.count)
+    const overdueTasksCount = TASKS_MOCK.filter(mineTask).filter((task) => isTaskOverdue(task, todayIso)).length
+    const todayTasksCount = todayOverlayTasks.length
+    const focusHref = focusDeskHref ?? (canOpenMyReport ? '/dashboard/my-report' : '/dashboard/tasks')
+
+    return [
+      {
+        id: 'deals',
+        label: 'Дожать финальные сделки',
+        value: String(finalDeals.length),
+        meta: requiredDealGap > 0 ? `${requiredDealGap} обязательных пунктов в чек-листах` : 'финальные сделки без блокеров',
+        href: '/dashboard/deals',
+        icon: CheckCircle,
+        tone: '#4ade80',
+        badge: 'Деньги',
+      },
+      {
+        id: 'leads',
+        label: leadGap > 0 ? 'Добрать лиды до плана' : 'Проверить свежие лиды',
+        value: leadGap > 0 ? `+${leadGap}` : String(progress.leadsToday.count),
+        meta: `сейчас ${progress.leadsToday.count}/${progress.leadsToday.plan} за день`,
+        href: LEADS_POKER_HREF,
+        icon: Users,
+        tone: '#60a5fa',
+        badge: leadGap > 0 ? 'План' : 'Норма',
+      },
+      {
+        id: 'focus',
+        label: focusKpi && focusGap > 0 ? `Закрыть ${focusKpi.label.toLowerCase()}` : 'Удержать темп дня',
+        value: focusGap > 0 ? `+${focusGap}` : `${progress.dayPlanPercent}%`,
+        meta: focusKpi ? `${focusKpi.current}/${focusKpi.plan} сейчас` : 'критичных просадок нет',
+        href: focusHref,
+        icon: Target,
+        tone: '#fb923c',
+        badge: 'Фокус',
+      },
+      {
+        id: 'tasks',
+        label: overdueTasksCount > 0 ? 'Разобрать просроченные задачи' : 'Проверить задачи дня',
+        value: String(overdueTasksCount > 0 ? overdueTasksCount : todayTasksCount),
+        meta: overdueTasksCount > 0 ? 'горят по сроку' : `${todayTasksCount} задач на сегодня`,
+        href: '/dashboard/tasks',
+        icon: overdueTasksCount > 0 ? AlertTriangle : Clock,
+        tone: overdueTasksCount > 0 ? '#f87171' : '#a78bfa',
+        badge: overdueTasksCount > 0 ? 'SLA' : 'День',
+      },
+    ]
+  }, [canOpenMyReport, focusDeskHref, focusGap, focusKpi, mineTask, progress, todayIso, todayOverlayTasks.length])
 
   const removeNotification = useCallback((id: string) => {
     setNotifHiddenIds((prev) => new Set(prev).add(id))
@@ -853,7 +892,7 @@ export function DashboardWorkspace() {
          ║  2–4. Центр: календарь + планы (оверлей дел) ║
          ╚══════════════════════════════════════════╝ */}
       <div className="order-3 flex h-full min-h-0 flex-col gap-1.5 lg:order-3">
-      <HubWidgetShell accent="rgba(96,165,250,0.6)" className="flex min-h-0 flex-[1.45] flex-col rounded-xl">
+      <HubWidgetShell accent="rgba(96,165,250,0.6)" className="flex min-h-0 flex-[1.2] flex-col rounded-xl">
         <WidgetHeader
           icon={<CalendarDays className="size-5" strokeWidth={2} />}
           title="Календарь"
@@ -869,10 +908,10 @@ export function DashboardWorkspace() {
             ) : null
           }
         />
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-2.5">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-2 py-1.5 sm:px-2.5 sm:py-2">
           {deskShowCalendar ? (
             <>
-              <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)]/50 p-2 sm:p-2.5">
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)]/50 px-2 py-1.5 sm:px-2.5 sm:py-2">
                 <MiniCalendar
                   variant="workspace"
                   hideFooterLink
@@ -882,7 +921,7 @@ export function DashboardWorkspace() {
                   onTodayReactivate={() => setTodayTasksOverlayOpen((o) => !o)}
                 />
               </div>
-              <div className="mt-0.5 flex shrink-0 items-center gap-1.5">
+              <div className="mt-0 flex shrink-0 items-center gap-1.5">
                 <WorkspaceDayEventsMenu
                   className="min-w-0 flex-1"
                   dateIso={workspaceCalDate}
@@ -919,10 +958,10 @@ export function DashboardWorkspace() {
       {/* ╔══════════════════════════════════════════╗
          ║  4. ПЛАНЫ + СТРИК (нижняя половина центра)  ║
          ╚══════════════════════════════════════════╝ */}
-      <HubWidgetShell accent="rgba(251,146,60,0.6)" className="flex min-h-0 flex-[0.72] flex-col rounded-xl">
+      <HubWidgetShell accent="rgba(251,146,60,0.6)" className="flex min-h-0 flex-[0.8] flex-col rounded-xl">
         <WidgetHeader
           icon={<Target className="size-5" strokeWidth={2} />}
-          title="Планы и мотивация"
+          title="Что сделать сегодня"
           titleClassName="!text-[15px] sm:!text-base"
           accentColor="#fb923c"
           right={
@@ -933,170 +972,96 @@ export function DashboardWorkspace() {
             ) : null
           }
         />
-        <div className="flex shrink-0 flex-wrap gap-1 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5 sm:px-3">
-          <TabBtn variant="deskMain" active={deskMotivationTab === 'game'} onClick={() => setDeskMotivationTab('game')}>
-            Игра дня
-          </TabBtn>
-          <TabBtn variant="deskMain" active={deskMotivationTab === 'quality'} onClick={() => setDeskMotivationTab('quality')}>
-            Качество дня
-          </TabBtn>
-          <TabBtn variant="deskMain" active={deskMotivationTab === 'quant'} onClick={() => setDeskMotivationTab('quant')}>
-            Цифры от руководителя
-          </TabBtn>
-        </div>
-
-        <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-x-hidden overflow-y-auto px-2.5 py-2 sm:px-3 sm:py-2.5">
-          {deskMotivationTab === 'game' ? (
-            <div className="flex min-h-0 flex-1 flex-col gap-2">
-              <DeskFortuneWheel className="py-1" />
-              <div className="shrink-0 rounded-md border border-orange-400/25 bg-gradient-to-r from-[#f97316]/[0.12] via-[#f97316]/[0.06] to-transparent px-2.5 py-2">
-                <div className="flex items-center gap-2">
-                  <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#fb923c] to-[#ea580c] shadow-sm shadow-orange-900/30">
-                    <Flame className="size-4 text-[#fef3c7]" strokeWidth={2.2} fill="rgba(254,243,199,0.25)" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-[18px] font-normal tabular-nums leading-none text-[#fde8c8]">{streak.currentStreak}</span>
-                      <span className="text-[10px] font-normal uppercase text-orange-200/80">дн. подряд</span>
-                    </div>
-                    <p className="text-[9px] text-orange-100/55">
-                      рек. <span className="font-normal text-orange-100">{streak.bestStreak}</span>
-                    </p>
-                  </div>
-                  <div className="ml-auto flex shrink-0 gap-0.5">
-                    {streak.slots.map((s, i) => (
-                      <div
-                        key={i}
-                        className={cn(
-                          'flex size-5 items-center justify-center rounded-full border text-[7px] font-normal',
-                          s.active
-                            ? 'border-[#fbbf24] bg-gradient-to-b from-[#fbbf24] to-[#f59e0b] text-[#422006]'
-                            : s.isToday
-                              ? 'border-dashed border-[#fdba74] bg-[#f97316]/15'
-                              : 'border-orange-200/20 bg-black/10 text-orange-100/40',
-                        )}
-                        title={s.weekday}
-                      >
-                        {s.active ? <Check className="size-3" strokeWidth={3} /> : s.weekday[0].toUpperCase()}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="mt-1 flex items-center gap-2">
-                  <span className="text-[9px] font-normal uppercase text-orange-100/60">Цель: {streak.xpToday.current}/{streak.xpToday.goal}</span>
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-black/25">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#fde047] via-[#facc15] to-[#eab308] transition-all"
-                      style={{ width: `${xpPct}%` }}
-                    />
-                  </div>
-                </div>
-                <p className="mt-1.5 text-[10px] leading-snug text-orange-100/50">{streak.streakTagline}</p>
-              </div>
-            </div>
-          ) : null}
-
-          {deskMotivationTab === 'quality' ? <DeskQualityDay /> : null}
-
-          {deskMotivationTab === 'quant' ? (
-            <>
-          {canAccessTeamPlans ? (
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowSetPlans(true)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[color:color-mix(in_srgb,var(--gold)_35%,transparent)] bg-[color-mix(in_srgb,var(--gold)_10%,transparent)] px-2.5 py-1 text-[11px] font-normal text-[color:var(--gold)] transition-colors hover:bg-[color-mix(in_srgb,var(--gold)_18%,transparent)]"
-              >
-                Поставить планы сотрудникам
-              </button>
-              <Link
-                to="/dashboard/team/kpi"
-                className="text-[11px] font-normal text-[color:var(--workspace-text-muted)] hover:text-[color:var(--workspace-text)]"
-              >
-                Отчёт →
-              </Link>
-            </div>
-          ) : null}
-          <div className="grid shrink-0 grid-cols-2 gap-1.5">
-            <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
-              <div className="flex items-center justify-between text-[10px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
-                <span>План дня</span>
-                <span className="flex items-center gap-1 tabular-nums">
-                  <span className="text-[14px] leading-none text-[color:var(--workspace-text)]">{progress.dayPlanPercent}%</span>
-                  <span className={cn(
-                    'rounded px-1 py-px text-[8px]',
-                    progress.dayPlanStatus === 'done' ? 'bg-emerald-500/20 text-emerald-300' :
-                    progress.dayPlanStatus === 'at_risk' ? 'bg-red-500/20 text-red-300' :
-                    'bg-blue-500/20 text-blue-300',
-                  )}>
-                    {DAY_STATUS_LABEL[progress.dayPlanStatus]}
-                  </span>
-                </span>
-              </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[rgba(255,255,255,0.06)]">
-                <div className="h-full rounded-full" style={{ width: `${Math.min(100, progress.dayPlanPercent)}%`, background: 'linear-gradient(90deg, var(--gold), var(--gold-dark))' }} />
-              </div>
-            </div>
-
-            <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
-              <div className="flex items-center justify-between text-[10px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">
-                <span>План недели</span>
-                <span className="text-[14px] leading-none tabular-nums text-[color:var(--workspace-text)]">{progress.weekPlanPercent}%</span>
-              </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[rgba(255,255,255,0.06)]">
-                <div className="h-full rounded-full" style={{ width: `${Math.min(100, progress.weekPlanPercent)}%`, background: 'linear-gradient(90deg, #60a5fa, #3b82f6)' }} />
-              </div>
-            </div>
-          </div>
-
+        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden px-2.5 py-2 sm:px-3 sm:py-2.5">
           <div className="grid shrink-0 grid-cols-3 gap-1.5">
             {[
-              { label: 'Выручка', value: progress.revenue.currentLabel, sub: `/ ${progress.revenue.planLabel}`, pct: progress.revenue.percent, color: 'var(--gold)' },
-              { label: 'Воронка', value: `${progress.funnelProgress.percent}%`, sub: '', pct: progress.funnelProgress.percent, color: '#34d399' },
-              { label: 'Лиды', value: `${progress.leadsToday.count}`, sub: `/ ${progress.leadsToday.plan}`, pct: progress.leadsToday.plan > 0 ? (progress.leadsToday.count / progress.leadsToday.plan) * 100 : 0, color: '#60a5fa' },
-            ].map((m) => (
-              <div key={m.label} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
-                <p className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{m.label}</p>
-                <p className="text-[18px] font-normal leading-none text-[color:var(--workspace-text)]">
-                  {m.value}
-                  {m.sub && <span className="text-[9px] font-normal text-[color:var(--workspace-text-muted)]"> {m.sub}</span>}
-                </p>
-                <div className="mt-1"><MiniBar pct={m.pct} color={m.color} /></div>
+              { label: 'День', value: `${progress.dayPlanPercent}%`, pct: progress.dayPlanPercent, color: 'var(--gold)' },
+              { label: 'Неделя', value: `${progress.weekPlanPercent}%`, pct: progress.weekPlanPercent, color: '#60a5fa' },
+              { label: 'Выручка', value: progress.revenue.currentLabel, pct: progress.revenue.percent, color: '#4ade80' },
+            ].map((metric) => (
+              <div key={metric.label} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">
+                <div className="flex items-center justify-between gap-1">
+                  <p className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">{metric.label}</p>
+                  <p className="text-[13px] font-normal leading-none text-[color:var(--workspace-text)]">{metric.value}</p>
+                </div>
+                <div className="mt-1">
+                  <MiniBar pct={metric.pct} color={metric.color} />
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="shrink-0 rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)]/65 px-2.5 py-2">
+          <div className="min-h-0 flex-1 space-y-1.5">
+            {todayActionItems.map((item) => {
+              const Icon = item.icon
+              return (
+                <Link
+                  key={item.id}
+                  to={item.href}
+                  className="group grid grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2 transition-colors hover:border-[color:var(--theme-accent-link-dim)] hover:bg-[var(--workspace-card-hover)]"
+                >
+                  <span
+                    className="flex size-8 items-center justify-center rounded-lg"
+                    style={{ background: `${item.tone}18`, color: item.tone }}
+                  >
+                    <Icon className="size-4" strokeWidth={2.15} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className="truncate text-[13px] font-normal leading-tight text-[color:var(--workspace-text)] sm:text-[14px]">
+                        {item.label}
+                      </span>
+                      <span className="shrink-0 rounded px-1.5 py-px text-[8px] font-normal uppercase tracking-wide" style={{ background: `${item.tone}18`, color: item.tone }}>
+                        {item.badge}
+                      </span>
+                    </span>
+                    <span className="mt-0.5 block truncate text-[11px] leading-snug text-[color:var(--workspace-text-muted)] sm:text-[12px]">
+                      {item.meta}
+                    </span>
+                  </span>
+                  <span className="text-right">
+                    <span className="block text-[18px] font-normal leading-none tabular-nums text-[color:var(--workspace-text)]">
+                      {item.value}
+                    </span>
+                    <span className="text-[9px] uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] opacity-80 group-hover:opacity-100">
+                      открыть
+                    </span>
+                  </span>
+                </Link>
+              )
+            })}
+          </div>
+
+          <div className="shrink-0 rounded-md border border-amber-400/25 bg-[color-mix(in_srgb,var(--gold)_9%,transparent)] px-2.5 py-2">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] font-normal uppercase tracking-wide text-[color:var(--workspace-text-dim)]">Фокус дня</p>
+              <div className="min-w-0">
+                <p className="text-[10px] font-normal uppercase tracking-wide text-[color:var(--theme-accent-link-dim)]">Итог дня</p>
+                <p className="truncate text-[12px] leading-snug text-[color:var(--workspace-text)]">
+                  {focusKpi ? `${focusKpi.label}: ${focusKpi.current}/${focusKpi.plan}` : 'Темп без критичных просадок'}
+                </p>
+              </div>
               <span className={cn(
-                'rounded px-1 py-px text-[8px] font-normal uppercase',
+                'shrink-0 rounded px-1.5 py-1 text-[9px] font-normal uppercase tracking-wide',
                 dayPlanGapPct > 0 ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300',
               )}>
-                {dayPlanGapPct > 0 ? `-${dayPlanGapPct}% к плану` : 'План закрыт'}
+                {dayPlanGapPct > 0 ? `-${dayPlanGapPct}%` : 'план ок'}
               </span>
             </div>
-            {focusKpi ? (
-              <p className="mt-0.5 text-[12px] leading-snug text-[color:var(--workspace-text)]">
-                Узкое место: {focusKpi.label} ({focusKpi.current}/{focusKpi.plan})
-              </p>
-            ) : null}
-            <div className="mt-1 flex items-center justify-between gap-2 border-t border-[color:var(--workspace-row-border)] pt-1">
-              <p className="min-w-0 text-[11px] leading-snug text-[color:var(--workspace-text-muted)]">
-                {focusGap > 0 ? `Закрыть +${focusGap} по фокусу` : 'Удержать темп'}
-              </p>
-              {focusDeskHref && focusDeskLinkLabel ? (
-                <Link
-                  to={focusDeskHref}
-                  className="shrink-0 text-[10px] font-normal uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)]"
+            {canAccessTeamPlans ? (
+              <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-[color:var(--workspace-row-border)] pt-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowSetPlans(true)}
+                  className="text-[10px] font-normal uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)]"
                 >
-                  {focusDeskLinkLabel}
+                  Поставить планы
+                </button>
+                <Link to="/dashboard/reports/team" className="text-[10px] font-normal uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)]">
+                  BI-отчёт →
                 </Link>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </div>
-            </>
-          ) : null}
         </div>
       </HubWidgetShell>
 

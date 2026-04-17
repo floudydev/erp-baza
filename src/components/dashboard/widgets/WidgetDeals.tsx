@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Handshake } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DeskKpi, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskKpi, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
 import type { Deal } from '@/types/deals'
 import type { WidgetSlot } from '@/config/widgets-config'
 import { cn } from '@/lib/utils'
@@ -26,7 +26,6 @@ export function WidgetDeals({ deals, slot }: { deals: Deal[]; slot: WidgetSlot }
   const active = useMemo(() => deals.filter((d) => d.stage === 'showing' || d.stage === 'deposit'), [deals])
   const risky  = useMemo(() => deals.filter((d) => d.checklist.some((c) => c.required && !c.done)), [deals])
 
-  const totalCommission = useMemo(() => deals.reduce((s, d) => s + d.commission, 0), [deals])
   const activeCommission = useMemo(() => active.reduce((s, d) => s + d.commission, 0), [active])
 
   const displayed = tab === 'active' ? active : tab === 'risk' ? risky : deals
@@ -41,19 +40,32 @@ export function WidgetDeals({ deals, slot }: { deals: Deal[]; slot: WidgetSlot }
           layout="compact"
           right={<Link to="/dashboard/deals" className={DESK_HEADER_LINK_CLASS}>Канбан →</Link>}
         />
-        <DeskHero
-          label="Активных сделок"
-          value={String(active.length)}
-          color="#fbbf24"
-          pct={deals.length > 0 ? (active.length / deals.length) * 100 : 0}
-        />
-        <DeskMiniStats
-          items={[
-            { label: 'В риске', value: String(risky.length), color: '#f87171' },
-            { label: 'Всего', value: String(deals.length), color: '#94a3b8' },
-            { label: 'Комиссия', value: `$${(totalCommission / 1000).toFixed(0)}k`, color: '#4ade80' },
-          ]}
-        />
+        <div className="flex min-h-0 flex-1 flex-col justify-between gap-2 px-3 py-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-[11px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">Активных</p>
+              <p className="mt-1 text-[34px] font-light leading-none text-[#fbbf24]">{active.length}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-[11px] uppercase tracking-wide text-[color:var(--workspace-text-dim)]">Комиссия</p>
+              <p className="mt-1 text-[20px] leading-none text-[#4ade80]">${(activeCommission / 1000).toFixed(0)}k</p>
+              <p className="mt-1 text-[11px] text-[#fb7185]">{risky.length} в риске</p>
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            {(['showing', 'deposit', 'deal'] as const).map((stage) => {
+              const count = deals.filter((deal) => deal.stage === stage).length
+              const pct = deals.length > 0 ? (count / deals.length) * 100 : 0
+              return (
+                <div key={stage} className="grid grid-cols-[4.5rem_1fr_1.5rem] items-center gap-2">
+                  <span className="truncate text-[11px] text-[color:var(--workspace-text-muted)]">{STAGE_LABELS[stage]}</span>
+                  <MiniBar pct={pct} color={STAGE_COLORS[stage]} />
+                  <span className="text-right text-[12px] tabular-nums text-[color:var(--workspace-text)]">{count}</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
       </DeskShell>
     )
   }

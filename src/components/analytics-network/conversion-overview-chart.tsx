@@ -43,14 +43,15 @@ type ConversionAxisTickPropsWithVariant = ConversionAxisTickProps & { variant?: 
 
 function ConversionAxisTick({ x = 0, y = 0, payload, variant }: ConversionAxisTickPropsWithVariant) {
     const isLeads = variant === "leads";
+    const fill = isLeads ? "#e8dcc4" : "var(--workspace-text-muted, #475569)";
     return (
         <text
             x={Number(x) - 4}
             y={Number(y) + 5}
             textAnchor="end"
             className={isLeads ? "text-[14px] font-medium" : ""}
-            fill={isLeads ? "#e8dcc4" : undefined}
-            style={isLeads ? { fill: "#e8dcc4" } : undefined}
+            fill={fill}
+            style={{ fill }}
         >
             {payload?.value ?? ""}
         </text>
@@ -122,8 +123,10 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
         },
     ];
 
-    const tickFill = isLeads ? "#e8dcc4" : "#475569";
-    const labelListClass = isLeads ? "text-[16px] font-normal" : "fill-slate-900 text-[16px] font-normal";
+    const tickFill = isLeads ? "#e8dcc4" : "var(--workspace-text-muted)";
+    const valueFill = isLeads ? "var(--app-text)" : "var(--workspace-text)";
+    const mutedFill = isLeads ? "#e8dcc4" : "var(--workspace-text-muted)";
+    const labelListClass = "text-[16px] font-normal";
 
     return (
         <Card className={cn(className, isLeads && "leads-card border border-[rgba(229,196,136,0.35)] bg-gradient-to-b from-[rgba(45,32,18,0.92)] to-[rgba(32,22,12,0.9)] text-[#f7ecd4] shadow-[0_4px_16px_rgba(0,0,0,0.25)]")}>
@@ -132,13 +135,13 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                     <div className="min-w-0 flex-1">
                         <CardTitle className={cn(
                             "text-center text-xl font-normal sm:text-left sm:text-3xl",
-                            isLeads ? "text-[color:var(--app-text)]" : "text-slate-900"
+                            isLeads ? "text-[color:var(--app-text)]" : "text-[color:var(--workspace-text)]"
                         )}>
                             Конверсии
                         </CardTitle>
                         <p className={cn(
                             "mt-1 text-center text-sm font-medium sm:text-left sm:text-base",
-                            isLeads ? "text-[#e8dcc4]" : "text-slate-700"
+                            isLeads ? "text-[#e8dcc4]" : "text-[color:var(--workspace-text-muted)]"
                         )}>
                             Процент лидов, перешедших на следующий шаг воронки.
                         </p>
@@ -195,11 +198,11 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                                             return (
                                                 <div className="w-full space-y-1">
                                                     <div className="flex items-center justify-between gap-2">
-                                                        <span className={isLeads ? "text-[#e8dcc4]" : "text-muted-foreground"}>{row?.label ?? "Конверсия"}</span>
+                                                        <span style={{ color: mutedFill }}>{row?.label ?? "Конверсия"}</span>
                                                         <span className={cn("font-medium tabular-nums", isLeads && "text-[color:var(--app-text)]")}>{Number(value)}%</span>
                                                     </div>
                                                     {row?.description && (
-                                                        <p className={cn("text-[11px]", isLeads ? "text-[#e8dcc4]" : "text-muted-foreground")}>{row.description}</p>
+                                                        <p className="text-[11px]" style={{ color: mutedFill }}>{row.description}</p>
                                                     )}
                                                 </div>
                                             );
@@ -213,8 +216,8 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                                     position="right"
                                     formatter={(value) => `${value ?? 0}%`}
                                     className={labelListClass}
-                                    fill={isLeads ? 'var(--app-text)' : undefined}
-                                    style={isLeads ? { fill: 'var(--app-text)' } : undefined}
+                                    fill={valueFill}
+                                    style={{ fill: valueFill }}
                                 />
                                 {data.map((item) => (
                                     <Cell key={item.key} fill={item.color} />
@@ -238,11 +241,11 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                             <div className="flex items-center justify-between gap-2">
                                 <div className="min-w-0 flex-1 flex items-center gap-1.5">
                                     <span className="h-2.5 w-2.5 shrink-0 rounded-full sm:h-3 sm:w-3" style={{ backgroundColor: item.color }} />
-                                    <span className={cn("text-base font-medium break-words", isLeads ? "text-[#e8dcc4]" : "text-slate-700")}>{item.label}</span>
+                                    <span className={cn("text-base font-medium break-words", isLeads ? "text-[#e8dcc4]" : "text-[color:var(--workspace-text-muted)]")}>{item.label}</span>
                                 </div>
-                                <span className={cn("shrink-0 text-xl font-normal leading-none tabular-nums", isLeads ? "text-[color:var(--app-text)]" : "text-slate-900")}>{item.value}%</span>
+                                <span className={cn("shrink-0 text-xl font-normal leading-none tabular-nums", isLeads ? "text-[color:var(--app-text)]" : "text-[color:var(--workspace-text)]")}>{item.value}%</span>
                             </div>
-                            <p className={cn("mt-1 text-sm leading-snug", isLeads ? "text-[#e8dcc4]" : "text-slate-700")}>{item.description}</p>
+                            <p className={cn("mt-1 text-sm leading-snug", isLeads ? "text-[#e8dcc4]" : "text-[color:var(--workspace-text-muted)]")}>{item.description}</p>
                         </div>
                     ))}
                 </div>
