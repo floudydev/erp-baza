@@ -318,6 +318,278 @@ html {
   background-color: rgba(255, 255, 255, 0.12);
 }
 
+/*
+ * Отчёт по менеджерам: отдельная «покерная» тема.
+ * Здесь намеренно гасим чистый белый и заменяем его сукном, старым золотом и мягким серо-зелёным текстом.
+ */
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme {
+  --app-text: #d8e4dc;
+  --app-text-muted: rgba(184, 205, 194, 0.74);
+  --app-text-subtle: rgba(129, 154, 141, 0.58);
+  --workspace-text: #d8e4dc;
+  --workspace-text-muted: rgba(184, 205, 194, 0.74);
+  --workspace-text-dim: rgba(129, 154, 141, 0.58);
+  --green-card: #062417;
+  --green-card-hover: #0a3020;
+  --green-border: rgba(143, 117, 48, 0.32);
+  --hub-card-bg: rgba(5, 29, 20, 0.92);
+  --hub-card-border: rgba(143, 117, 48, 0.34);
+  --workspace-row-bg: rgba(9, 39, 27, 0.72);
+  --workspace-row-border: rgba(143, 117, 48, 0.28);
+  --rail-bg: #031811;
+  --gold: #b89237;
+  --gold-light: #cfb35f;
+  --gold-dark: #80621f;
+  --theme-accent-heading: #c5a348;
+  --theme-accent-link: #c5a348;
+  --theme-accent-link-dim: rgba(197, 163, 72, 0.72);
+  --network-row-hover: rgba(184, 146, 55, 0.08);
+  --network-table-stripe: rgba(184, 146, 55, 0.035);
+  background:
+    radial-gradient(900px 420px at 62% -12%, rgba(22, 105, 71, 0.16), transparent 62%),
+    linear-gradient(180deg, #041a12 0%, #03150f 48%, #02110c 100%);
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='card'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .bg-card {
+  background:
+    linear-gradient(180deg, rgba(7, 34, 23, 0.96), rgba(4, 25, 17, 0.96)) !important;
+  border-color: rgba(143, 117, 48, 0.34) !important;
+  color: var(--workspace-text) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(205, 179, 95, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='card-title'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-slate-800,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-slate-900,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-foreground,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='text-white'] {
+  color: var(--workspace-text) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-slate-500,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-slate-600,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-slate-700,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-muted-foreground,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='text-muted-foreground'] {
+  color: var(--workspace-text-muted) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .bg-white,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .bg-background,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-background'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-slate-50'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-slate-100'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-muted'] {
+  background-color: rgba(9, 39, 27, 0.72) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .border-slate-100,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .border-slate-200,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .border-slate-300,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .border-border,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .border-input,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='border-border'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='border-input'] {
+  border-color: rgba(143, 117, 48, 0.3) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='badge'] {
+  background-color: rgba(184, 146, 55, 0.13) !important;
+  border-color: rgba(184, 146, 55, 0.28) !important;
+  color: rgba(207, 193, 148, 0.9) !important;
+  box-shadow: none !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='button'] {
+  border-color: rgba(143, 117, 48, 0.34) !important;
+  color: var(--workspace-text) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='button']:not(:disabled):hover {
+  background-color: rgba(184, 146, 55, 0.12) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='tabs-list'] {
+  background-color: rgba(13, 47, 32, 0.86) !important;
+  border: 1px solid rgba(143, 117, 48, 0.22);
+  color: var(--workspace-text-muted) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='tabs-trigger'] {
+  color: var(--workspace-text-muted) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='tabs-trigger'][data-state='active'] {
+  background-color: rgba(184, 146, 55, 0.18) !important;
+  border-color: rgba(184, 146, 55, 0.26) !important;
+  color: var(--workspace-text) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme select,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme input {
+  background-color: rgba(8, 34, 23, 0.88) !important;
+  border-color: rgba(143, 117, 48, 0.3) !important;
+  color: var(--workspace-text) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme input::placeholder {
+  color: var(--workspace-text-dim) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .network-mini-bar-track {
+  background-color: rgba(184, 205, 194, 0.12);
+}
+
+/* Второй проход: отчёт должен быть матовым, без белых рамок и кислотных баров. */
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme {
+  --app-text: #aebeb5;
+  --app-text-muted: rgba(130, 151, 140, 0.74);
+  --app-text-subtle: rgba(91, 112, 101, 0.58);
+  --workspace-text: #aebeb5;
+  --workspace-text-muted: rgba(130, 151, 140, 0.74);
+  --workspace-text-dim: rgba(91, 112, 101, 0.58);
+  --theme-accent-heading: #a9822e;
+  --theme-accent-link: #a9822e;
+  --theme-accent-link-dim: rgba(169, 130, 46, 0.58);
+  --gold: #9a7427;
+  --gold-light: #aa9048;
+  --gold-dark: #5f481b;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme * {
+  border-color: rgba(98, 79, 33, 0.16) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='card'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme section,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme aside > *,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme main > * {
+  background-color: rgba(4, 26, 18, 0.93) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='card'] {
+  box-shadow:
+    inset 0 1px 0 rgba(169, 130, 46, 0.025),
+    0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme h1,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme h2,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme h3,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='card-title'] {
+  color: var(--theme-accent-heading) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme p,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme td,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme th,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme span,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme label {
+  color: inherit;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-\[color\:var\(--workspace-text\)\],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-\[color\:var\(--app-text\)\],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-foreground,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .dark\:text-slate-100 {
+  color: var(--workspace-text) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-\[color\:var\(--workspace-text-muted\)\],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-\[color\:var\(--app-text-muted\)\],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-\[color\:var\(--app-text-subtle\)\],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-muted-foreground {
+  color: var(--workspace-text-muted) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-emerald-500'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-green-500'] {
+  background-color: #0a6a48 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-rose-500'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-red-500'] {
+  background-color: #7f3145 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-amber-500'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-orange-500'] {
+  background-color: #7c5b19 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-sky-500'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-blue-500'] {
+  background-color: #245d66 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-emerald-300,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-emerald-400,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-emerald-600,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-emerald-700 {
+  color: #6f9884 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-rose-300,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-rose-400,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-rose-600,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-rose-700 {
+  color: #a06974 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-300,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-400,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-600,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-700,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-800 {
+  color: #a58d50 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='badge'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .rounded-full,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-secondary'] {
+  background-color: rgba(143, 113, 39, 0.12) !important;
+  color: rgba(185, 169, 118, 0.82) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='tabs-list'] {
+  background-color: rgba(8, 35, 24, 0.76) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='tabs-trigger'][data-state='active'] {
+  background-color: rgba(143, 113, 39, 0.16) !important;
+  color: #c0c9c2 !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .bg-background,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-background'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [class*='bg-muted'] {
+  background-color: rgba(5, 29, 20, 0.72) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme input,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme select {
+  background-color: rgba(4, 25, 17, 0.82) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme svg text,
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .recharts-text {
+  fill: rgba(143, 162, 152, 0.78) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .recharts-cartesian-grid line {
+  stroke: rgba(98, 79, 33, 0.12) !important;
+}
+
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [style*='color: var(--workspace-text)'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [style*='color:var(--workspace-text)'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [style*='color: var(--app-text)'],
+:root:not([data-theme='light']) .network-analytics-theme.team-report-theme [style*='color:var(--app-text)'] {
+  color: var(--workspace-text) !important;
+}
+
 * {
   box-sizing: border-box;
 }

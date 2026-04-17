@@ -5,11 +5,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, XAxis, YAxis } from "recharts";
 import { cn } from "@/lib/utils";
 import type { FunnelBoard } from "@/types/analytics";
-import type { SVGProps } from "react";
 
 interface ConversionOverviewChartProps {
     funnel: FunnelBoard;
@@ -20,43 +17,14 @@ interface ConversionOverviewChartProps {
     variant?: "default" | "leads";
 }
 
-const chartConfig = {
-    value: {
-        label: "Конверсия",
-        color: "hsl(214, 84%, 56%)",
-    },
-} satisfies ChartConfig;
-
-type ConversionAxisTickProps = SVGProps<SVGTextElement> & {
-    payload?: { value?: string };
-};
-
 type ConversionItem = {
     key: string;
     label: string;
     value: number;
     color: string;
+    valueTone: string;
     description: string;
 };
-
-type ConversionAxisTickPropsWithVariant = ConversionAxisTickProps & { variant?: "default" | "leads" };
-
-function ConversionAxisTick({ x = 0, y = 0, payload, variant }: ConversionAxisTickPropsWithVariant) {
-    const isLeads = variant === "leads";
-    const fill = isLeads ? "#e8dcc4" : "var(--workspace-text-muted, #475569)";
-    return (
-        <text
-            x={Number(x) - 4}
-            y={Number(y) + 5}
-            textAnchor="end"
-            className={isLeads ? "text-[14px] font-medium" : ""}
-            fill={fill}
-            style={{ fill }}
-        >
-            {payload?.value ?? ""}
-        </text>
-    );
-}
 
 function getStageCumulativeCount(board: FunnelBoard, stageName: string): number {
     let count = 0;
@@ -90,6 +58,19 @@ const LEADS_BAR_COLORS = {
     leadToDeal: "hsl(35, 75%, 55%)",
 } as const;
 
+const REPORT_BAR_COLORS = {
+    leadToPresentation: "#557691",
+    presentationToShowing: "#287582",
+    showingToDeal: "#317052",
+    leadToDeal: "#8a6923",
+} as const;
+
+const REPORT_VALUE_TONES = {
+    high: "#9fb5aa",
+    medium: "#a9904e",
+    low: "#9b7860",
+} as const;
+
 export function ConversionOverviewChart({ funnel, className, onViewNetwork, variant = "default" }: ConversionOverviewChartProps) {
     const isLeads = variant === "leads";
     const data: ConversionItem[] = [
@@ -97,36 +78,35 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
             key: "leadToPresentation",
             label: "Лид → През.",
             value: calculateConversion(funnel, "Новый лид", "Презентовали компанию"),
-            color: isLeads ? LEADS_BAR_COLORS.leadToPresentation : "hsl(214, 84%, 56%)",
+            color: isLeads ? LEADS_BAR_COLORS.leadToPresentation : REPORT_BAR_COLORS.leadToPresentation,
+            valueTone: isLeads ? "#f7ecd4" : REPORT_VALUE_TONES.high,
             description: "Из новых лидов дошли до презентации",
         },
         {
             key: "presentationToShowing",
             label: "Презент. → Показ",
             value: calculateConversion(funnel, "Презентовали компанию", "Показ"),
-            color: isLeads ? LEADS_BAR_COLORS.presentationToShowing : "hsl(195, 92%, 45%)",
+            color: isLeads ? LEADS_BAR_COLORS.presentationToShowing : REPORT_BAR_COLORS.presentationToShowing,
+            valueTone: isLeads ? "#f7ecd4" : REPORT_VALUE_TONES.medium,
             description: "Из презентаций дошли до показа",
         },
         {
             key: "showingToDeal",
             label: "Показ → Сделка",
             value: calculateConversion(funnel, "Показ", "Заключен договор"),
-            color: isLeads ? LEADS_BAR_COLORS.showingToDeal : "hsl(152, 72%, 37%)",
+            color: isLeads ? LEADS_BAR_COLORS.showingToDeal : REPORT_BAR_COLORS.showingToDeal,
+            valueTone: isLeads ? "#f7ecd4" : REPORT_VALUE_TONES.high,
             description: "Из показов закрылись в сделку",
         },
         {
             key: "leadToDeal",
             label: "Лид → Сделка",
             value: calculateConversion(funnel, "Новый лид", "Заключен договор"),
-            color: isLeads ? LEADS_BAR_COLORS.leadToDeal : "hsl(35, 92%, 50%)",
+            color: isLeads ? LEADS_BAR_COLORS.leadToDeal : REPORT_BAR_COLORS.leadToDeal,
+            valueTone: isLeads ? "#f7ecd4" : REPORT_VALUE_TONES.low,
             description: "Сквозная конверсия от лида до сделки",
         },
     ];
-
-    const tickFill = isLeads ? "#e8dcc4" : "var(--workspace-text-muted)";
-    const valueFill = isLeads ? "var(--app-text)" : "var(--workspace-text)";
-    const mutedFill = isLeads ? "#e8dcc4" : "var(--workspace-text-muted)";
-    const labelListClass = "text-[16px] font-normal";
 
     return (
         <Card className={cn(className, isLeads && "leads-card border border-[rgba(229,196,136,0.35)] bg-gradient-to-b from-[rgba(45,32,18,0.92)] to-[rgba(32,22,12,0.9)] text-[#f7ecd4] shadow-[0_4px_16px_rgba(0,0,0,0.25)]")}>
@@ -163,89 +143,51 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                     )}
                 </div>
             </CardHeader>
-            <CardContent className="space-y-4 px-2 pt-1 sm:px-6">
-                <div className="overflow-hidden">
-                    <ChartContainer config={chartConfig} className="h-[360px] w-full">
-                        <BarChart data={data} layout="vertical" margin={{ top: 8, right: 24, left: 20, bottom: 8 }}>
-                            <CartesianGrid
-                                horizontal={true}
-                                vertical={false}
-                                strokeDasharray="3 3"
-                                stroke={isLeads ? "rgba(229, 196, 136, 0.2)" : undefined}
-                            />
-                            <XAxis
-                                type="number"
-                                domain={[0, 100]}
-                                tickLine={false}
-                                axisLine={false}
-                                tickFormatter={(value) => `${value}%`}
-                                tick={{ fill: tickFill, fontSize: 13, fontWeight: 500 }}
-                            />
-                            <YAxis
-                                type="category"
-                                dataKey="label"
-                                width={200}
-                                tickLine={false}
-                                axisLine={false}
-                                tick={<ConversionAxisTick variant={variant} />}
-                            />
-                            <ChartTooltip
-                                cursor={false}
-                                content={
-                                    <ChartTooltipContent
-                                        formatter={(value, _name, item) => {
-                                            const row = item?.payload as ConversionItem | undefined;
-                                            return (
-                                                <div className="w-full space-y-1">
-                                                    <div className="flex items-center justify-between gap-2">
-                                                        <span style={{ color: mutedFill }}>{row?.label ?? "Конверсия"}</span>
-                                                        <span className={cn("font-medium tabular-nums", isLeads && "text-[color:var(--app-text)]")}>{Number(value)}%</span>
-                                                    </div>
-                                                    {row?.description && (
-                                                        <p className="text-[11px]" style={{ color: mutedFill }}>{row.description}</p>
-                                                    )}
-                                                </div>
-                                            );
-                                        }}
-                                    />
-                                }
-                            />
-                            <Bar dataKey="value" radius={6}>
-                                <LabelList
-                                    dataKey="value"
-                                    position="right"
-                                    formatter={(value) => `${value ?? 0}%`}
-                                    className={labelListClass}
-                                    fill={valueFill}
-                                    style={{ fill: valueFill }}
-                                />
-                                {data.map((item) => (
-                                    <Cell key={item.key} fill={item.color} />
-                                ))}
-                            </Bar>
-                        </BarChart>
-                    </ChartContainer>
-                </div>
-
-                <div className="mt-4 grid grid-cols-1 gap-2.5 text-sm sm:grid-cols-2">
+            <CardContent className="space-y-2.5 px-3 pt-1 sm:px-6">
+                <div className="grid gap-2.5">
                     {data.map((item) => (
                         <div
                             key={item.key}
                             className={cn(
-                                "rounded-lg border px-3 py-2.5 sm:px-3.5 sm:py-3",
+                                "grid gap-3 rounded-lg border px-3 py-3 sm:grid-cols-[minmax(130px,0.95fr)_minmax(180px,1.45fr)_76px] sm:items-center",
                                 isLeads
                                     ? "border-[rgba(229,196,136,0.25)] bg-[rgba(36,26,14,0.6)]"
-                                    : "bg-muted/20"
+                                    : "bg-[rgba(5,29,20,0.64)]"
                             )}
                         >
-                            <div className="flex items-center justify-between gap-2">
-                                <div className="min-w-0 flex-1 flex items-center gap-1.5">
-                                    <span className="h-2.5 w-2.5 shrink-0 rounded-full sm:h-3 sm:w-3" style={{ backgroundColor: item.color }} />
-                                    <span className={cn("text-base font-medium break-words", isLeads ? "text-[#e8dcc4]" : "text-[color:var(--workspace-text-muted)]")}>{item.label}</span>
+                            <div className="min-w-0">
+                                <div className="flex min-w-0 items-center gap-2">
+                                    <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                                    <span className={cn("min-w-0 break-words text-[14px] font-normal leading-tight", isLeads ? "text-[#e8dcc4]" : "text-[color:var(--workspace-text)]")}>
+                                        {item.label}
+                                    </span>
                                 </div>
-                                <span className={cn("shrink-0 text-xl font-normal leading-none tabular-nums", isLeads ? "text-[color:var(--app-text)]" : "text-[color:var(--workspace-text)]")}>{item.value}%</span>
+                                <p className={cn("mt-1 text-[12px] leading-snug", isLeads ? "text-[#e8dcc4]/75" : "text-[color:var(--workspace-text-muted)]")}>
+                                    {item.description}
+                                </p>
                             </div>
-                            <p className={cn("mt-1 text-sm leading-snug", isLeads ? "text-[#e8dcc4]" : "text-[color:var(--workspace-text-muted)]")}>{item.description}</p>
+                            <div className="min-w-0">
+                                <div className={cn("h-2 overflow-hidden rounded-full", isLeads ? "bg-[rgba(0,0,0,0.32)]" : "bg-[rgba(130,151,140,0.12)]")}>
+                                    <div
+                                        className="h-full rounded-full"
+                                        style={{ width: `${Math.max(4, Math.min(100, item.value))}%`, backgroundColor: item.color }}
+                                    />
+                                </div>
+                                <div className="mt-1 flex justify-between text-[10px] tabular-nums text-[color:var(--workspace-text-dim)]">
+                                    <span>0</span>
+                                    <span>50</span>
+                                    <span>100</span>
+                                </div>
+                            </div>
+                            <div
+                                className="flex h-10 items-center justify-end rounded-md px-2 text-[22px] font-normal leading-none tabular-nums"
+                                style={{
+                                    color: item.valueTone,
+                                    backgroundColor: isLeads ? "rgba(229,196,136,0.08)" : "rgba(143,113,39,0.09)",
+                                }}
+                            >
+                                {item.value}%
+                            </div>
                         </div>
                     ))}
                 </div>

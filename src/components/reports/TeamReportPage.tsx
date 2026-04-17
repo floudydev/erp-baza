@@ -167,7 +167,7 @@ export default function TeamReportPage() {
 
     return (
         <DashboardShell>
-            <div className="network-analytics-theme min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
+            <div className="network-analytics-theme team-report-theme min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6">
                 <div className="mx-auto w-full max-w-[1680px] space-y-5">
                     <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                         <div className="min-w-0 space-y-2">
