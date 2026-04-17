@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertTriangle } from 'lucide-react'
-import { DeskShell, DeskHeader, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
 import { LEAD_STAGES } from '@/data/leads-mock'
@@ -69,8 +69,8 @@ export function WidgetProblemLeads({ leads, slot }: { leads: Lead[]; slot: Widge
                 Всего {totalProblems} проблемных
               </span>
             )}
-            <Link to="/dashboard/leads/poker?violations=1" className={DESK_HEADER_LINK_CLASS}>
-              Все →
+            <Link to={REPORT_LINKS.leads} className={DESK_HEADER_LINK_CLASS}>
+              Отчёт →
             </Link>
           </div>
         }

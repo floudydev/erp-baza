@@ -61,14 +61,14 @@ export function LeadPartnersTab() {
     <div className="space-y-6">
       {!isDirector && (
         <p className="text-sm text-slate-600">
-          Выдавать доступ к разделу «Контроль лидов» может только директор.
+          Выдавать доступ к рабочему столу лидов может только директор.
         </p>
       )}
 
       <Card className="leads-card">
         <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-4 space-y-0">
           <div>
-            <CardTitle className="text-base font-normal">Кто имеет доступ к разделу «Контроль лидов»</CardTitle>
+            <CardTitle className="text-base font-normal">Кто имеет доступ к рабочему столу лидов</CardTitle>
             <p className="mt-1 text-sm text-slate-600">
               Пользователи, которым открыт этот раздел (видят облако лидов, настройки, менеджеров и т.д.). Добавляются по email личного кабинета.
             </p>

@@ -21,14 +21,14 @@ export function LeadsPokerPage() {
           <div className="space-y-1">
             <h2 className="text-xl font-normal text-[color:var(--app-text)]">Нет доступа</h2>
             <p className="text-sm text-[#e8dcc4]">
-              У вас нет прав для просмотра раздела «Контроль лидов».
+              У вас нет прав для просмотра рабочего стола лидов.
             </p>
           </div>
           <Button
-            onClick={() => navigate('/dashboard/leads')}
+            onClick={() => navigate('/dashboard')}
             className="rounded-full px-6 bg-[var(--gold)]/25 text-[color:var(--app-text)] hover:bg-[var(--gold)]/35"
           >
-            К контролю лидов
+            На главный экран
           </Button>
         </div>
       </div>
@@ -41,7 +41,7 @@ export function LeadsPokerPage() {
         variant="page"
         selectedManagerId={selectedManagerId}
         onSelectedManagerIdChange={setSelectedManagerId}
-        onBack={() => navigate("/dashboard/leads")}
+        onBack={() => navigate('/dashboard/crm')}
       />
     </div>
   )

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ClipboardCheck } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskKpi, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskKpi, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import { mockProperties } from '@/components/management/my-properties/mock-data'
 import type { WidgetSlot } from '@/config/widgets-config'
 
@@ -20,7 +20,7 @@ export function WidgetObjectQuality({ slot }: { slot: WidgetSlot }) {
           title="Качество базы"
           accentColor="#fb7185"
           layout="compact"
-          right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>База →</Link>}
+          right={<Link to={REPORT_LINKS.objects} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <DeskHero
           label="Качественных объектов"
@@ -46,7 +46,7 @@ export function WidgetObjectQuality({ slot }: { slot: WidgetSlot }) {
         icon={<ClipboardCheck className="size-5" strokeWidth={2} />}
         title="Качество объектов"
         accentColor="#fb7185"
-        right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>База →</Link>}
+        right={<Link to={REPORT_LINKS.objects} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
         <div className="grid grid-cols-2 gap-1.5">

@@ -7,6 +7,17 @@ import { cn } from '@/lib/utils'
 export const DESK_HEADER_LINK_CLASS =
   'text-[12px] font-normal uppercase tracking-widest text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--theme-accent-link)] transition-colors sm:text-[13px]'
 
+export const REPORT_LINKS = {
+  leads: '/dashboard/leads/report/general',
+  marketing: '/dashboard/leads/report/marketing',
+  deals: '/dashboard/deals/report',
+  finance: '/dashboard/finance/report',
+  objects: '/dashboard/objects/report',
+  team: '/dashboard/reports/team',
+  manager: '/dashboard/reports/manager',
+  personal: '/dashboard/my-report',
+} as const
+
 export const FEED_ITEM_CLASS =
   'flex items-start gap-2.5 overflow-hidden rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 sm:px-3.5 sm:py-3'
 export const FEED_TITLE_CLASS =

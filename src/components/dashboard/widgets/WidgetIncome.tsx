@@ -8,6 +8,7 @@ import {
   DeskKpi,
   DeskMiniStats,
   DeskShell,
+  REPORT_LINKS,
 } from '../desk-shared'
 import type { Deal } from '@/types/deals'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -42,7 +43,7 @@ export function WidgetIncome({ deals, slot }: { deals: Deal[]; slot: WidgetSlot 
           title="Доход"
           accentColor="#4ade80"
           layout="compact"
-          right={<Link to="/dashboard/finance" className={DESK_HEADER_LINK_CLASS}>Финансы →</Link>}
+          right={<Link to={REPORT_LINKS.finance} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <DeskHero
           label="Заработано"
@@ -69,7 +70,7 @@ export function WidgetIncome({ deals, slot }: { deals: Deal[]; slot: WidgetSlot 
           icon={<BadgeDollarSign className="size-5" strokeWidth={2} />}
           title="Доход и финрезультат"
           accentColor="#4ade80"
-          right={<Link to="/dashboard/finance" className={DESK_HEADER_LINK_CLASS}>Финансы →</Link>}
+          right={<Link to={REPORT_LINKS.finance} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="min-h-0 flex-1 overflow-hidden px-3 py-2.5">
           <div className="grid h-full min-h-0 grid-cols-[1.1fr_1fr] gap-2">
@@ -105,7 +106,7 @@ export function WidgetIncome({ deals, slot }: { deals: Deal[]; slot: WidgetSlot 
         icon={<BadgeDollarSign className="size-5" strokeWidth={2} />}
         title="Доход и финрезультат"
         accentColor="#4ade80"
-        right={<Link to="/dashboard/finance" className={DESK_HEADER_LINK_CLASS}>Финансы →</Link>}
+        right={<Link to={REPORT_LINKS.finance} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="min-h-0 flex-1 overflow-hidden p-3">
         <div className="grid h-full min-h-0 grid-rows-[auto_auto_1fr] gap-2">

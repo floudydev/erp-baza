@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Users2 } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, MiniBar, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import { INITIAL_LEAD_MANAGERS } from '@/data/leads-mock'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -49,7 +49,7 @@ export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot })
           title="Команда"
           accentColor="#60a5fa"
           layout="compact"
-          right={<Link to="/dashboard/team/kpi" className={DESK_HEADER_LINK_CLASS}>KPI →</Link>}
+          right={<Link to={REPORT_LINKS.team} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="grid shrink-0 grid-cols-2 gap-1.5 p-2 pb-1.5">
           <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2">
@@ -75,7 +75,7 @@ export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot })
                       {i + 1}
                     </span>
                     <Link
-                      to="/dashboard/team/kpi"
+                      to={REPORT_LINKS.team}
                       className="min-w-0 flex-1 truncate text-left text-[12px] text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--workspace-text)] hover:underline"
                     >
                       {s.manager.name}
@@ -103,7 +103,7 @@ export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot })
           icon={<Users2 className="size-4" strokeWidth={2} />}
           title="Команда"
           accentColor="#60a5fa"
-          right={<Link to="/dashboard/team/kpi" className={DESK_HEADER_LINK_CLASS}>KPI →</Link>}
+          right={<Link to={REPORT_LINKS.team} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
           <ul className="space-y-1">
@@ -111,7 +111,7 @@ export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot })
               <li key={s.manager.id} className="flex items-center gap-2 rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-1.5">
                 <span className="size-4 shrink-0 rounded-full text-center text-[10px] leading-4" style={{ background: i === 0 ? '#fbbf24' : i === 1 ? '#94a3b8' : '#b45309', color: '#fff' }}>{i + 1}</span>
                 <Link
-                  to="/dashboard/team/kpi"
+                  to={REPORT_LINKS.team}
                   className="min-w-0 flex-1 truncate text-[12px] text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--workspace-text)] hover:underline"
                 >
                   {s.manager.name}
@@ -131,7 +131,7 @@ export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot })
         icon={<Users2 className="size-5" strokeWidth={2} />}
         title="Команда"
         accentColor="#60a5fa"
-        right={<Link to="/dashboard/team/kpi" className={DESK_HEADER_LINK_CLASS}>Полный KPI →</Link>}
+        right={<Link to={REPORT_LINKS.team} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="flex shrink-0 gap-1 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5">
         <DeskTab variant="main" active={tab === 'rating'} onClick={() => setTab('rating')}>Рейтинг</DeskTab>
@@ -152,7 +152,7 @@ export function WidgetTeam({ leads, slot }: { leads: Lead[]; slot: WidgetSlot })
                     {i + 1}
                   </span>
                   <Link
-                    to="/dashboard/team/kpi"
+                    to={REPORT_LINKS.team}
                     className="min-w-0 flex-1 truncate text-[13px] text-[color:var(--theme-accent-link-dim)] hover:text-[color:var(--workspace-text)] hover:underline"
                   >
                     {s.manager.name}

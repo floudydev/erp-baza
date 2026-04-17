@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Users } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import { LEAD_STATUS_LABELS, LEAD_STATUS_COLORS } from '@/types/leads'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -44,7 +44,7 @@ export function WidgetClients({ leads, slot }: { leads: Lead[]; slot: WidgetSlot
           title="Клиенты"
           accentColor="#8b5cf6"
           layout="compact"
-          right={<Link to="/dashboard/leads" className={DESK_HEADER_LINK_CLASS}>Все →</Link>}
+          right={<Link to={REPORT_LINKS.leads} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <DeskHero
           label="Активных клиентов"
@@ -69,7 +69,7 @@ export function WidgetClients({ leads, slot }: { leads: Lead[]; slot: WidgetSlot
         icon={<Users className="size-5" strokeWidth={2} />}
         title="Клиенты"
         accentColor="#8b5cf6"
-        right={<Link to="/dashboard/leads" className={DESK_HEADER_LINK_CLASS}>CRM →</Link>}
+        right={<Link to={REPORT_LINKS.leads} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="flex shrink-0 gap-0.5 overflow-x-auto border-b border-[color:var(--workspace-row-border)] px-2 py-1.5">
         {TABS.map((t) => (

@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom'
 import { FileText } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskHero, DeskMiniStats } from '../desk-shared'
 import type { WidgetSlot } from '@/config/widgets-config'
 
 const MOCK_DOCS = [
@@ -29,7 +28,6 @@ export function WidgetDocuments({ slot }: { slot: WidgetSlot }) {
           title="Документы"
           accentColor="#94a3b8"
           layout="compact"
-          right={<Link to="/dashboard/deals" className={DESK_HEADER_LINK_CLASS}>Сделки →</Link>}
         />
         <DeskHero
           label="Готовы к подписанию"
@@ -55,7 +53,6 @@ export function WidgetDocuments({ slot }: { slot: WidgetSlot }) {
         icon={<FileText className="size-5" strokeWidth={2} />}
         title="Документы"
         accentColor="#94a3b8"
-        right={<Link to="/dashboard/deals" className={DESK_HEADER_LINK_CLASS}>Сделки →</Link>}
       />
       <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
         <ul className="space-y-1">

@@ -86,7 +86,7 @@ export function MainScreenOptimized() {
     {
       title: 'Лиды',
       description: 'Управление потенциальными клиентами',
-      href: '/dashboard/leads',
+      href: '/dashboard/leads/poker',
       icon: Users,
       variant: isFeltStyle ? ('felt' as const) : ('default' as const),
     },

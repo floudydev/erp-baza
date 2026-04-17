@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
 import { Zap, Phone, MessageSquare, AlertTriangle } from 'lucide-react'
-import { DeskShell, DeskHeader, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader } from '../desk-shared'
 import { TASKS_MOCK } from '@/data/tasks-mock'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -74,7 +73,6 @@ export function WidgetNextActions({
         icon={<Zap className="size-5" strokeWidth={2} />}
         title="Следующие действия"
         accentColor="#f87171"
-        right={<Link to="/dashboard/tasks" className={DESK_HEADER_LINK_CLASS}>Задачи →</Link>}
       />
       <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
         {preview.length === 0 ? (

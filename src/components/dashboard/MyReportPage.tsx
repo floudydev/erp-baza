@@ -1,6 +1,9 @@
+import { useEffect, useMemo, useState } from 'react'
 import { DashboardShell } from '@/components/layout/DashboardShell'
 import { HOME_PROGRESS_MOCK, HOME_STREAK_MOCK } from '@/data/home-workspace-mock'
 import { useAuth } from '@/context/AuthContext'
+import { currentPeriod, type ManagerPlan, usePlans } from '@/context/PlansContext'
+import { MOCK_EMPLOYEES } from '@/data/personnel-mock'
 
 const DAY_STATUS_LABEL = { done: 'Выполнено', on_track: 'В плане', at_risk: 'В зоне риска' } as const
 const DAY_STATUS_COLOR = { done: '#4ade80', on_track: '#60a5fa', at_risk: '#ef4444' } as const
@@ -21,21 +24,195 @@ function Bar({ pct, color, h = 'h-2' }: { pct: number; color: string; h?: string
   )
 }
 
+type PlanDraft = Omit<ManagerPlan, 'employeeId' | 'period'>
+
+function defaultSelfPlan(employeeId: string, plan?: ManagerPlan): ManagerPlan {
+  return plan ?? {
+    employeeId,
+    period: currentPeriod(),
+    revenueTarget: 6_000_000,
+    leadsTarget: 8,
+    dealsTarget: 2,
+    callsTarget: 15,
+    meetingsTarget: 3,
+    showingsTarget: 2,
+  }
+}
+
+function toDraft(plan: ManagerPlan): PlanDraft {
+  return {
+    revenueTarget: plan.revenueTarget,
+    leadsTarget: plan.leadsTarget,
+    dealsTarget: plan.dealsTarget,
+    callsTarget: plan.callsTarget,
+    meetingsTarget: plan.meetingsTarget,
+    showingsTarget: plan.showingsTarget,
+  }
+}
+
+function formatUsdShort(value: number) {
+  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(value % 1_000_000 === 0 ? 0 : 1)}M`
+  return `$${Math.round(value / 1000)}K`
+}
+
 export function MyReportPage() {
   const p = HOME_PROGRESS_MOCK
   const streak = HOME_STREAK_MOCK
   const { currentUser } = useAuth()
+  const { dispatch, getPlan } = usePlans()
   const name = currentUser?.name ?? 'Сотрудник'
+  const selfEmployee = useMemo(
+    () => MOCK_EMPLOYEES.find((employee) => employee.name === currentUser?.name),
+    [currentUser?.name],
+  )
+  const selfEmployeeId = selfEmployee?.id ?? currentUser?.id ?? 'self'
+  const period = currentPeriod()
+  const savedSelfPlan = getPlan(selfEmployeeId, period)
+  const effectiveSelfPlan = useMemo(
+    () => defaultSelfPlan(selfEmployeeId, savedSelfPlan),
+    [savedSelfPlan, selfEmployeeId],
+  )
+  const [planOpen, setPlanOpen] = useState(false)
+  const [planSaved, setPlanSaved] = useState(false)
+  const [planDraft, setPlanDraft] = useState<PlanDraft>(() => toDraft(effectiveSelfPlan))
+
+  useEffect(() => {
+    setPlanDraft(toDraft(effectiveSelfPlan))
+  }, [effectiveSelfPlan])
+
+  function updatePlanDraft(field: keyof PlanDraft, value: number) {
+    setPlanDraft((prev) => ({ ...prev, [field]: Math.max(0, Number.isFinite(value) ? value : 0) }))
+    setPlanSaved(false)
+  }
+
+  function saveSelfPlan() {
+    dispatch({
+      type: 'SET_PLAN',
+      plan: {
+        employeeId: selfEmployeeId,
+        period,
+        ...planDraft,
+      },
+    })
+    setPlanSaved(true)
+    setPlanOpen(false)
+    window.setTimeout(() => setPlanSaved(false), 1800)
+  }
 
   return (
     <DashboardShell>
       <div style={{ padding: '16px 28px 48px', width: '100%', maxWidth: 'none', fontFamily: "'Montserrat', sans-serif" }}>
-        <h1 style={{ fontSize: 26, fontWeight: 400, color: 'var(--theme-accent-heading)', marginBottom: 4 }}>
-          Мой отчёт
-        </h1>
-        <p style={{ fontSize: 14, color: 'var(--app-text-muted)', marginBottom: 24 }}>
-          {name} · сводка за текущую неделю
-        </p>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 24 }}>
+          <div>
+            <h1 style={{ fontSize: 26, fontWeight: 400, color: 'var(--theme-accent-heading)', marginBottom: 4 }}>
+              Мой отчёт
+            </h1>
+            <p style={{ fontSize: 14, color: 'var(--app-text-muted)' }}>
+              {name} · сводка за текущую неделю
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPlanOpen((open) => !open)}
+            style={{
+              border: '1px solid var(--hub-card-border)',
+              background: planOpen ? 'color-mix(in_srgb,var(--gold)_18%,transparent)' : 'var(--workspace-row-bg)',
+              color: 'var(--app-text)',
+              borderRadius: 8,
+              padding: '10px 14px',
+              fontSize: 13,
+              fontWeight: 400,
+              cursor: 'pointer',
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+            }}
+          >
+            {planSaved ? 'План сохранён' : 'Поставить себе планы'}
+          </button>
+        </div>
+
+        {planOpen && (
+          <div style={{ background: 'var(--hub-card-bg)', border: '1px solid var(--hub-card-border)', borderRadius: 10, padding: '18px 20px', marginBottom: 24 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 14 }}>
+              <div>
+                <h2 style={{ fontSize: 15, fontWeight: 400, color: 'var(--app-text)', marginBottom: 4 }}>Личный план на месяц</h2>
+                <p style={{ fontSize: 12, color: 'var(--app-text-muted)' }}>
+                  Период {period}. Эти значения попадут в общий контур планов и будут видны в вашем отчёте.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={saveSelfPlan}
+                style={{
+                  border: '1px solid color-mix(in_srgb,var(--gold)_45%,transparent)',
+                  background: 'var(--gold)',
+                  color: 'var(--hub-tile-icon-hover-fg)',
+                  borderRadius: 8,
+                  padding: '9px 13px',
+                  fontSize: 13,
+                  fontWeight: 400,
+                  cursor: 'pointer',
+                }}
+              >
+                Сохранить план
+              </button>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', gap: 10 }}>
+              {([
+                { key: 'revenueTarget', label: 'Выручка, $', step: 100000 },
+                { key: 'leadsTarget', label: 'Лиды', step: 1 },
+                { key: 'dealsTarget', label: 'Сделки', step: 1 },
+                { key: 'callsTarget', label: 'Звонки', step: 1 },
+                { key: 'meetingsTarget', label: 'Встречи', step: 1 },
+                { key: 'showingsTarget', label: 'Показы', step: 1 },
+              ] as { key: keyof PlanDraft; label: string; step: number }[]).map((field) => (
+                <label key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <span style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--app-text-muted)' }}>
+                    {field.label}
+                  </span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={field.step}
+                    value={planDraft[field.key]}
+                    onChange={(event) => updatePlanDraft(field.key, Number(event.target.value))}
+                    style={{
+                      width: '100%',
+                      border: '1px solid var(--workspace-row-border)',
+                      background: 'var(--workspace-row-bg)',
+                      color: 'var(--app-text)',
+                      borderRadius: 8,
+                      padding: '9px 10px',
+                      fontSize: 13,
+                      outline: 'none',
+                    }}
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div style={{ background: 'color-mix(in_srgb,var(--gold)_7%,transparent)', border: '1px solid color-mix(in_srgb,var(--gold)_24%,transparent)', borderRadius: 10, padding: '12px 16px', marginBottom: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr repeat(5, 1fr)', gap: 10, alignItems: 'center' }}>
+            <div>
+              <p style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--theme-accent-link-dim)', marginBottom: 4 }}>Мой план</p>
+              <p style={{ fontSize: 20, color: 'var(--app-text)', lineHeight: 1 }}>{formatUsdShort(effectiveSelfPlan.revenueTarget)}</p>
+            </div>
+            {[
+              ['Лиды', effectiveSelfPlan.leadsTarget],
+              ['Сделки', effectiveSelfPlan.dealsTarget],
+              ['Звонки', effectiveSelfPlan.callsTarget],
+              ['Встречи', effectiveSelfPlan.meetingsTarget],
+              ['Показы', effectiveSelfPlan.showingsTarget],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <p style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--app-text-muted)', marginBottom: 4 }}>{label}</p>
+                <p style={{ fontSize: 18, color: 'var(--app-text)', lineHeight: 1 }}>{value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* ── Summary cards ── */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 24 }}>

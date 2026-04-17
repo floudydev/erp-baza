@@ -89,7 +89,7 @@ export function ManagerDashboard() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
               <div style={S.cardTitle}>Новые лиды</div>
               <button
-                onClick={() => navigate('/dashboard/leads')}
+                onClick={() => navigate('/dashboard/leads/poker')}
                 style={{
                   fontSize: 10,
                   fontWeight: 400,
@@ -132,7 +132,7 @@ export function ManagerDashboard() {
             ))}
 
             <button
-              onClick={() => navigate('/dashboard/leads')}
+              onClick={() => navigate('/dashboard/leads/poker')}
               style={{
                 width: '100%',
                 padding: '10px',

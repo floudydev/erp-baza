@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BarChart3 } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DeskKpi, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskKpi, MiniBar, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
 
@@ -46,7 +46,7 @@ export function WidgetMarketing({ leads, slot }: { leads: Lead[]; slot: WidgetSl
           title="Маркетинг"
           accentColor="#c084fc"
           layout="compact"
-          right={<Link to="/dashboard/leads/report/marketing" className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
+          right={<Link to={REPORT_LINKS.marketing} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="flex min-h-0 flex-1 flex-col justify-between gap-2 px-3 py-2.5">
           <div className="flex items-start justify-between gap-2">
@@ -80,7 +80,7 @@ export function WidgetMarketing({ leads, slot }: { leads: Lead[]; slot: WidgetSl
         icon={<BarChart3 className="size-5" strokeWidth={2} />}
         title="Маркетинг"
         accentColor="#c084fc"
-        right={<Link to="/dashboard/leads/report/marketing" className={DESK_HEADER_LINK_CLASS}>Полный отчёт →</Link>}
+        right={<Link to={REPORT_LINKS.marketing} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="flex shrink-0 gap-1 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5">
         <DeskTab variant="main" active={tab === 'channels'} onClick={() => setTab('channels')}>Каналы</DeskTab>

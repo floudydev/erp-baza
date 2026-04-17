@@ -79,8 +79,6 @@ const FEED_META_CLASS =
   'text-[11px] font-normal leading-snug text-[color:var(--workspace-text-muted)] sm:text-[12px]'
 const FEED_STACK_CLASS = 'flex min-w-0 flex-1 flex-col gap-1'
 
-/** Обзор CRM / контроль лидов (LeadsAdminPage) */
-const LEADS_CRM_OVERVIEW_HREF = '/dashboard/leads'
 /** Рабочий стол воронки */
 const LEADS_POKER_HREF = '/dashboard/leads/poker'
 
@@ -670,8 +668,8 @@ export function DashboardWorkspace() {
                 Все задачи →
               </Link>
             ) : deskShowLeads ? (
-              <Link to={LEADS_CRM_OVERVIEW_HREF} className={DESK_HEADER_LINK_CLASS}>
-                Контроль лидов →
+              <Link to={LEADS_POKER_HREF} className={DESK_HEADER_LINK_CLASS}>
+                На стол →
               </Link>
             ) : null
           }

@@ -10,6 +10,7 @@ import {
   MiniBar,
   DeskKpi,
   DESK_HEADER_LINK_CLASS,
+  REPORT_LINKS,
 } from '../desk-shared'
 import { LEAD_STAGES, LEAD_STAGE_COLUMN } from '@/data/leads-mock'
 import {
@@ -200,7 +201,7 @@ export function WidgetFunnel({
           title="Воронка"
           accentColor="#a78bfa"
           layout="compact"
-          right={<Link to="/dashboard/reports/team" className={DESK_HEADER_LINK_CLASS}>BI →</Link>}
+          right={<Link to={REPORT_LINKS.team} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <DeskHero
           label="Лидов в работе"
@@ -229,7 +230,7 @@ export function WidgetFunnel({
           title="Воронка продаж"
           accentColor="#a78bfa"
           layout="compact"
-          right={<Link to="/dashboard/reports/team" className={DESK_HEADER_LINK_CLASS}>BI →</Link>}
+          right={<Link to={REPORT_LINKS.team} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="grid shrink-0 grid-cols-2 gap-1.5 p-2.5 pb-1.5">
           <div className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5">
@@ -287,7 +288,7 @@ export function WidgetFunnel({
         icon={<GitBranch className="size-5" strokeWidth={2} />}
         title="Воронка продаж"
         accentColor="#a78bfa"
-        right={<Link to="/dashboard/reports/team" className={DESK_HEADER_LINK_CLASS}>BI →</Link>}
+        right={<Link to={REPORT_LINKS.team} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
 
       {/* Вкладки — контуры из матрицы воронок: Продажи · Собственник · Сеть · Посредник */}

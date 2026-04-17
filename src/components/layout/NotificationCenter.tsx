@@ -20,7 +20,7 @@ const MOCK_NOTIFICATIONS: Notification[] = [
     body: 'Иванов А.В. ждёт ответа уже 48 часов',
     time: '18 мин назад',
     read: false,
-    link: '/dashboard/leads',
+    link: '/dashboard/leads/poker',
   },
   {
     id: 'n2',
@@ -64,7 +64,7 @@ const MOCK_NOTIFICATIONS: Notification[] = [
     body: '3к, Москва, до 12M — назначьте ответственного',
     time: '4 часа назад',
     read: true,
-    link: '/dashboard/leads',
+    link: '/dashboard/leads/poker',
   },
 ]
 

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
-import { DeskShell, DeskHeader, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import { LEAD_STAGE_COLUMN } from '@/data/leads-mock'
 import type { Lead } from '@/types/leads'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -31,7 +31,7 @@ export function WidgetOpportunities({ leads, slot }: { leads: Lead[]; slot: Widg
         icon={<Star className="size-5" strokeWidth={2} />}
         title="Возможности"
         accentColor="#f59e0b"
-        right={<Link to="/dashboard/leads/poker" className={DESK_HEADER_LINK_CLASS}>Все →</Link>}
+        right={<Link to={REPORT_LINKS.leads} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
         {hot.length === 0 ? (

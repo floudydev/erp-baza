@@ -268,7 +268,7 @@ export function DashboardTopHeader() {
             </p>
             <div className="flex flex-col gap-2">
               <Link
-                to="/dashboard/leads"
+                to="/dashboard/leads/poker"
                 onClick={() => setAiOpen(false)}
                 className="rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2.5 text-[13px] font-normal text-[color:var(--workspace-text)] transition-colors hover:border-[color:color-mix(in_srgb,var(--gold)_40%,transparent)]"
               >

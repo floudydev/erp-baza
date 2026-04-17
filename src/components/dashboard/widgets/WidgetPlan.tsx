@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Target } from 'lucide-react'
-import { DeskShell, DeskHeader, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, MiniBar, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import type { HomeProgressMetrics } from '@/data/home-workspace-mock'
 import type { WidgetSlot } from '@/config/widgets-config'
 import { cn } from '@/lib/utils'
@@ -70,7 +70,7 @@ export function WidgetPlan({ progress, slot }: { progress: HomeProgressMetrics; 
           title="План"
           accentColor="#fb923c"
           layout="compact"
-          right={<Link to="/dashboard/my-report" className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
+          right={<Link to={REPORT_LINKS.personal} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="flex min-h-0 flex-1 flex-col justify-between gap-2 px-3 py-2.5">
           <div className="grid grid-cols-[1fr_auto] items-center gap-2">
@@ -106,7 +106,7 @@ export function WidgetPlan({ progress, slot }: { progress: HomeProgressMetrics; 
           title="План и результат"
           accentColor="#fb923c"
           layout="compact"
-          right={<Link to="/dashboard/my-report" className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
+          right={<Link to={REPORT_LINKS.personal} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-2.5 py-2">
           <div className="grid grid-cols-2 gap-1.5">
@@ -152,7 +152,7 @@ export function WidgetPlan({ progress, slot }: { progress: HomeProgressMetrics; 
         icon={<Target className="size-5" strokeWidth={2} />}
         title="План и результат"
         accentColor="#fb923c"
-        right={<Link to="/dashboard/my-report" className={DESK_HEADER_LINK_CLASS}>Полный отчёт →</Link>}
+        right={<Link to={REPORT_LINKS.personal} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-2.5 py-2">
         <div className="grid grid-cols-2 gap-1.5">

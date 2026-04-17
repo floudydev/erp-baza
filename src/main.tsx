@@ -19,7 +19,6 @@ import { CityMailingsPage } from '@/components/city/CityMailingsPage'
 import { SupremeOwnerDashboardPage } from '@/components/owner/SupremeOwnerDashboardPage'
 import { ProductPage } from '@/components/product/ProductPage'
 import { SettingsPage } from '@/components/settings/SettingsPage'
-import { LeadsAdminPage } from '@/components/leads/LeadsAdminPage'
 import { LeadsPokerPage } from '@/components/leads/LeadsPokerPage'
 import { RuntimeErrorBoundary } from '@/components/common/RuntimeErrorBoundary'
 import {
@@ -391,9 +390,9 @@ createRoot(document.getElementById('root')!).render(
                             path="leads/report/marketing"
                             element={<LeadsMarketingReportPage />}
                           />
-                          <Route path="leads" element={<LeadsErrorBoundary><RuntimeErrorBoundary><LeadsAdminPage /></RuntimeErrorBoundary></LeadsErrorBoundary>} />
+                          <Route path="leads" element={<Navigate to="/dashboard/leads/poker" replace />} />
                           <Route path="leads/poker" element={<LeadsErrorBoundary><RuntimeErrorBoundary><LeadsPokerPage /></RuntimeErrorBoundary></LeadsErrorBoundary>} />
-                          <Route path="leads/analytics" element={<Navigate to="/dashboard/leads" replace />} />
+                          <Route path="leads/analytics" element={<Navigate to="/dashboard/leads/report/general" replace />} />
                           <Route path="my-properties" element={<MyPropertiesPage />} />
                           <Route path="personnel" element={<Navigate to="/dashboard/team/org" replace />} />
                           <Route path="lms" element={<Navigate to="/dashboard/learning" replace />} />

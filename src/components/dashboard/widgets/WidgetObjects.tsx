@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Building2 } from 'lucide-react'
-import { DeskShell, DeskHeader, DeskTab, DeskKpi, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DeskShell, DeskHeader, DeskTab, DeskKpi, DeskHero, DeskMiniStats, DESK_HEADER_LINK_CLASS, REPORT_LINKS } from '../desk-shared'
 import { mockProperties } from '@/components/management/my-properties/mock-data'
 import { getConditionState } from '@/components/management/my-properties/utils'
 import type { WidgetSlot } from '@/config/widgets-config'
@@ -24,7 +24,7 @@ export function WidgetObjects({ slot }: { slot: WidgetSlot }) {
           title="Объекты"
           accentColor="#38bdf8"
           layout="compact"
-          right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>База →</Link>}
+          right={<Link to={REPORT_LINKS.objects} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <DeskHero
           label="Активных объектов"
@@ -52,7 +52,7 @@ export function WidgetObjects({ slot }: { slot: WidgetSlot }) {
           title="Объекты"
           accentColor="#38bdf8"
           layout="compact"
-          right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>База →</Link>}
+          right={<Link to={REPORT_LINKS.objects} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
         />
         <div className="grid shrink-0 grid-cols-2 gap-1.5 p-2.5 pb-1.5">
           <DeskKpi label="Активных" value={String(active.length)} color="#38bdf8" />
@@ -95,7 +95,7 @@ export function WidgetObjects({ slot }: { slot: WidgetSlot }) {
         icon={<Building2 className="size-5" strokeWidth={2} />}
         title="Объекты, спрос и активность"
         accentColor="#38bdf8"
-        right={<Link to="/dashboard/objects/list" className={DESK_HEADER_LINK_CLASS}>База →</Link>}
+        right={<Link to={REPORT_LINKS.objects} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="flex shrink-0 gap-1 border-b border-[color:var(--workspace-row-border)] px-2.5 py-1.5">
         <DeskTab variant="main" active={tab === 'active'} onClick={() => setTab('active')}>Активные</DeskTab>

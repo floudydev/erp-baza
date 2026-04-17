@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity, ShieldAlert, TrendingUp } from 'lucide-react'
-import { DeskHeader, DeskKpi, DeskShell, MiniBar, DESK_HEADER_LINK_CLASS } from '../desk-shared'
+import { DESK_HEADER_LINK_CLASS, DeskHeader, DeskKpi, DeskShell, MiniBar, REPORT_LINKS } from '../desk-shared'
 import { LEAD_STAGE_COLUMN } from '@/data/leads-mock'
 import type { HomeProgressMetrics } from '@/data/home-workspace-mock'
 import type { Deal } from '@/types/deals'
@@ -58,7 +58,7 @@ export function WidgetOwnerPulse({
         title="Пульс бизнеса"
         accentColor="#22d3ee"
         layout={compact ? 'compact' : 'comfort'}
-        right={<Link to="/dashboard/overview" className={DESK_HEADER_LINK_CLASS}>BI →</Link>}
+        right={<Link to={REPORT_LINKS.manager} className={DESK_HEADER_LINK_CLASS}>Отчёт →</Link>}
       />
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden px-2.5 py-2">
         <div className="grid grid-cols-3 gap-1.5">
