@@ -93,14 +93,17 @@ function HubWidgetShell({
   children,
   className,
   accent,
+  dataTestId,
 }: {
   children: React.ReactNode
   className?: string
   /** Цвет тонкой верхней обводки (акцент). */
   accent?: string
+  dataTestId?: string
 }) {
   return (
     <div
+      data-testid={dataTestId}
       className={cn(
         'flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg',
         'bg-[var(--workspace-card-bg)] backdrop-blur-xl',
@@ -891,8 +894,12 @@ export function DashboardWorkspace() {
       {/* ╔══════════════════════════════════════════╗
          ║  2–4. Центр: календарь + планы (оверлей дел) ║
          ╚══════════════════════════════════════════╝ */}
-      <div className="order-3 flex h-full min-h-0 flex-col gap-1.5 lg:order-3">
-      <HubWidgetShell accent="rgba(96,165,250,0.6)" className="flex min-h-0 flex-[1.2] flex-col rounded-xl">
+      <div className="order-3 grid h-full min-h-0 grid-rows-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-1.5 lg:order-3">
+      <HubWidgetShell
+        dataTestId="workspace-calendar-widget"
+        accent="rgba(96,165,250,0.6)"
+        className="flex h-full min-h-0 flex-col rounded-xl"
+      >
         <WidgetHeader
           icon={<CalendarDays className="size-5" strokeWidth={2} />}
           title="Календарь"
@@ -954,11 +961,15 @@ export function DashboardWorkspace() {
         </div>
       </HubWidgetShell>
 
-      <div className="relative flex min-h-0 flex-1 flex-col">
+      <div className="relative min-h-0">
       {/* ╔══════════════════════════════════════════╗
          ║  4. ПЛАНЫ + СТРИК (нижняя половина центра)  ║
          ╚══════════════════════════════════════════╝ */}
-      <HubWidgetShell accent="rgba(251,146,60,0.6)" className="flex min-h-0 flex-[0.8] flex-col rounded-xl">
+      <HubWidgetShell
+        dataTestId="workspace-today-widget"
+        accent="rgba(251,146,60,0.6)"
+        className="flex h-full min-h-0 flex-col rounded-xl"
+      >
         <WidgetHeader
           icon={<Target className="size-5" strokeWidth={2} />}
           title="Что сделать сегодня"
@@ -972,8 +983,8 @@ export function DashboardWorkspace() {
             ) : null
           }
         />
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overflow-x-hidden px-2.5 py-2 sm:px-3 sm:py-2.5">
-          <div className="grid shrink-0 grid-cols-3 gap-1.5">
+        <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden px-2.5 py-2 sm:px-3 sm:py-2.5">
+          <div className="grid shrink-0 grid-cols-3 gap-1">
             {[
               { label: 'День', value: `${progress.dayPlanPercent}%`, pct: progress.dayPlanPercent, color: 'var(--gold)' },
               { label: 'Неделя', value: `${progress.weekPlanPercent}%`, pct: progress.weekPlanPercent, color: '#60a5fa' },
@@ -991,39 +1002,39 @@ export function DashboardWorkspace() {
             ))}
           </div>
 
-          <div className="min-h-0 flex-1 space-y-1.5">
+          <div className="grid min-h-0 flex-1 grid-cols-1 gap-1.5 overflow-hidden sm:grid-cols-2">
             {todayActionItems.map((item) => {
               const Icon = item.icon
               return (
                 <Link
                   key={item.id}
                   to={item.href}
-                  className="group grid grid-cols-[2rem_1fr_auto] items-center gap-2 rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2.5 py-2 transition-colors hover:border-[color:var(--theme-accent-link-dim)] hover:bg-[var(--workspace-card-hover)]"
+                  className="group grid min-h-0 grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-1.5 rounded-lg border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-1.5 transition-colors hover:border-[color:var(--theme-accent-link-dim)] hover:bg-[var(--workspace-card-hover)]"
                 >
                   <span
-                    className="flex size-8 items-center justify-center rounded-lg"
+                    className="flex size-7 items-center justify-center rounded-lg"
                     style={{ background: `${item.tone}18`, color: item.tone }}
                   >
-                    <Icon className="size-4" strokeWidth={2.15} />
+                    <Icon className="size-3.5" strokeWidth={2.15} />
                   </span>
                   <span className="min-w-0">
                     <span className="flex min-w-0 items-center gap-1.5">
-                      <span className="truncate text-[13px] font-normal leading-tight text-[color:var(--workspace-text)] sm:text-[14px]">
+                      <span className="truncate text-[12px] font-normal leading-tight text-[color:var(--workspace-text)] sm:text-[13px]">
                         {item.label}
                       </span>
                       <span className="shrink-0 rounded px-1.5 py-px text-[8px] font-normal uppercase tracking-wide" style={{ background: `${item.tone}18`, color: item.tone }}>
                         {item.badge}
                       </span>
                     </span>
-                    <span className="mt-0.5 block truncate text-[11px] leading-snug text-[color:var(--workspace-text-muted)] sm:text-[12px]">
+                    <span className="mt-0.5 block truncate text-[10px] leading-snug text-[color:var(--workspace-text-muted)] sm:text-[11px]">
                       {item.meta}
                     </span>
                   </span>
                   <span className="text-right">
-                    <span className="block text-[18px] font-normal leading-none tabular-nums text-[color:var(--workspace-text)]">
+                    <span className="block text-[16px] font-normal leading-none tabular-nums text-[color:var(--workspace-text)]">
                       {item.value}
                     </span>
-                    <span className="text-[9px] uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] opacity-80 group-hover:opacity-100">
+                    <span className="text-[8px] uppercase tracking-wider text-[color:var(--theme-accent-link-dim)] opacity-80 group-hover:opacity-100">
                       открыть
                     </span>
                   </span>
