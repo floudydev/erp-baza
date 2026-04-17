@@ -25,7 +25,7 @@ interface LeadsChartProps {
 const chartConfig = {
     leads: {
         label: "Лиды",
-        color: "hsl(142, 76%, 36%)",
+        color: "#24a6b8",
     },
 } satisfies ChartConfig;
 
@@ -72,8 +72,8 @@ export function LeadsChart({ data, period, onPeriodChange }: LeadsChartProps) {
                     <AreaChart accessibilityLayer data={data} margin={{ left: 0, right: 0, top: 0, bottom: 0 }}>
                         <defs>
                             <linearGradient id="leadsGradient" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0.4} />
-                                <stop offset="95%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0.05} />
+                                <stop offset="5%" stopColor="#24a6b8" stopOpacity={0.36} />
+                                <stop offset="95%" stopColor="#24a6b8" stopOpacity={0.04} />
                             </linearGradient>
                         </defs>
                         <CartesianGrid
@@ -102,7 +102,7 @@ export function LeadsChart({ data, period, onPeriodChange }: LeadsChartProps) {
                         <Area
                             type="monotone"
                             dataKey="leads"
-                            stroke="hsl(142, 76%, 36%)"
+                            stroke="#24a6b8"
                             strokeWidth={3}
                             fill="url(#leadsGradient)"
                             fillOpacity={1}

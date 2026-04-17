@@ -59,16 +59,16 @@ const LEADS_BAR_COLORS = {
 } as const;
 
 const REPORT_BAR_COLORS = {
-    leadToPresentation: "#557691",
-    presentationToShowing: "#287582",
-    showingToDeal: "#317052",
-    leadToDeal: "#8a6923",
+    leadToPresentation: "#4f8ed8",
+    presentationToShowing: "#24a6b8",
+    showingToDeal: "#56a879",
+    leadToDeal: "#c58b2e",
 } as const;
 
 const REPORT_VALUE_TONES = {
-    high: "#9fb5aa",
-    medium: "#a9904e",
-    low: "#9b7860",
+    high: "#b9d9e1",
+    medium: "#c5a348",
+    low: "#d39a61",
 } as const;
 
 export function ConversionOverviewChart({ funnel, className, onViewNetwork, variant = "default" }: ConversionOverviewChartProps) {
@@ -167,7 +167,7 @@ export function ConversionOverviewChart({ funnel, className, onViewNetwork, vari
                                 </p>
                             </div>
                             <div className="min-w-0">
-                                <div className={cn("h-2 overflow-hidden rounded-full", isLeads ? "bg-[rgba(0,0,0,0.32)]" : "bg-[rgba(130,151,140,0.12)]")}>
+                                <div className={cn("h-2 overflow-hidden rounded-full", isLeads ? "bg-[rgba(0,0,0,0.32)]" : "bg-[rgba(184,146,55,0.13)]")}>
                                     <div
                                         className="h-full rounded-full"
                                         style={{ width: `${Math.max(4, Math.min(100, item.value))}%`, backgroundColor: item.color }}

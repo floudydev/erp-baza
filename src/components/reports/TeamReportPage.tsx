@@ -16,8 +16,9 @@ import {
 } from "@/components/analytics-network";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getManagerAnalyticsData, type TeamBranchFilter } from "@/lib/bi/manager-analytics-adapter";
-import type { ActivityMarker, AnalyticsPeriod, DynamicKpi, SortColumn, SortDirection } from "@/types/analytics";
+import { MOCK_KPI } from "@/data/team-kpi-mock";
+import { getManagerAnalyticsData, type ManagerAnalyticsData, type TeamBranchFilter } from "@/lib/bi/manager-analytics-adapter";
+import type { ActivityMarker, ActivityTimeseriesPoint, AnalyticsPeriod, DynamicKpi, FunnelBoard, PartnerRow, SortColumn, SortDirection } from "@/types/analytics";
 
 const BRANCH_OPTIONS: { value: TeamBranchFilter; label: string }[] = [
     { value: "all", label: "Вся команда" },
@@ -36,6 +37,12 @@ const DYNAMIC_LABELS: Partial<Record<keyof DynamicKpi, string>> = {
 
 const defaultSortColumn: SortColumn = "leadsAdded";
 const defaultSortDirection: SortDirection = "desc";
+
+type ReportMode = "team" | "manager";
+
+interface TeamAnalyticsReportProps {
+    mode?: ReportMode;
+}
 
 function formatNumber(value: number) {
     return value.toLocaleString("ru-RU");
@@ -74,11 +81,113 @@ function SummaryTile({
     );
 }
 
+function scaleLeadsSeries(rows: { date: string; leads: number }[], ratio: number) {
+    return rows.map((row) => ({
+        ...row,
+        leads: Math.max(0, Math.round(row.leads * ratio)),
+    }));
+}
+
+function scaleActivitySeries(
+    rows: ActivityTimeseriesPoint[],
+    ratios: { calls: number; chats: number; selections: number }
+) {
+    return rows.map((row) => ({
+        ...row,
+        calls: Math.max(0, Math.round(row.calls * ratios.calls)),
+        chats: Math.max(0, Math.round(row.chats * ratios.chats)),
+        selections: Math.max(0, Math.round(row.selections * ratios.selections)),
+    }));
+}
+
+function scaleFunnel(board: FunnelBoard, ratio: number): FunnelBoard {
+    const columns = board.columns.map((column) => {
+        const stages = column.stages.map((stage) => ({
+            ...stage,
+            count: Math.max(0, Math.round(stage.count * ratio)),
+        }));
+        return {
+            ...column,
+            count: stages.reduce((sum, stage) => sum + stage.count, 0),
+            stages,
+        };
+    });
+    const totalCount = columns.reduce((sum, column) => sum + column.count, 0);
+    const rejectionCount = columns
+        .filter((column) => column.id === "rejection")
+        .reduce((sum, column) => sum + column.count, 0);
+    const closedCount = columns
+        .filter((column) => column.id === "success" || column.id === "active")
+        .reduce((sum, column) => sum + column.count, 0);
+
+    return {
+        ...board,
+        totalCount,
+        activeCount: Math.max(0, totalCount - rejectionCount - closedCount),
+        rejectionCount,
+        closedCount,
+        columns,
+    };
+}
+
+function buildFocusedManagerData(
+    base: ManagerAnalyticsData,
+    manager: PartnerRow,
+    planPercent: number
+): ManagerAnalyticsData {
+    const dynamicKpi: DynamicKpi = {
+        addedListings: Math.max(0, Math.round(manager.leadsAdded * 0.58)),
+        addedLevel1Referrals: manager.level1Count > 0 ? 1 : 0,
+        addedLevel2Referrals: manager.level1Count,
+        addedLeads: manager.leadsAdded,
+        callClicks: manager.callClicks,
+        chatOpens: manager.chatOpens,
+        selectionsCreated: manager.selectionsCreated,
+        deals: Math.max(0, Math.round(manager.stageChangesCount / 9)),
+    };
+    const leadsRatio = base.dynamicKpi.addedLeads > 0 ? dynamicKpi.addedLeads / base.dynamicKpi.addedLeads : 0;
+    const activityRatios = {
+        calls: base.dynamicKpi.callClicks > 0 ? dynamicKpi.callClicks / base.dynamicKpi.callClicks : 0,
+        chats: base.dynamicKpi.chatOpens > 0 ? dynamicKpi.chatOpens / base.dynamicKpi.chatOpens : 0,
+        selections:
+            base.dynamicKpi.selectionsCreated > 0
+                ? dynamicKpi.selectionsCreated / base.dynamicKpi.selectionsCreated
+                : 0,
+    };
+
+    return {
+        ...base,
+        branchLabel: manager.name,
+        staticKpi: {
+            level1Referrals: 1,
+            totalListings: manager.level2Count,
+            totalLeads: dynamicKpi.addedLeads,
+            totalDeals: dynamicKpi.deals,
+        },
+        dynamicKpi,
+        leadsTimeseries: scaleLeadsSeries(base.leadsTimeseries, leadsRatio),
+        activityTimeseries: scaleActivitySeries(base.activityTimeseries, activityRatios),
+        funnels: base.funnels.map((funnel) => scaleFunnel(funnel, leadsRatio)),
+        managers: [manager],
+        maxLeadsAdded: Math.max(manager.leadsAdded, 1),
+        maxStageChangesCount: Math.max(manager.stageChangesCount, 1),
+        summary: {
+            managersCount: 1,
+            activeManagersCount: manager.activityMarker === "green" ? 1 : 0,
+            riskManagersCount: manager.onlineDaysLast7 === 0 || manager.activityMarker === "red" ? 1 : 0,
+            avgOnlineDaysLast7: manager.onlineDaysLast7,
+            avgPlanPercent: planPercent,
+            revenueMillions: manager.commissionUsd,
+        },
+    };
+}
+
 /**
  * BI-отчёт по команде: переиспользует аналитику MLS как механику операционных метрик,
  * но субъект отчёта здесь менеджеры, РОПы и директор.
  */
-export default function TeamReportPage() {
+export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps) {
+    const isManagerMode = mode === "manager";
     const [globalPeriod, setGlobalPeriod] = useState<AnalyticsPeriod>("month");
     const [leadsPeriod, setLeadsPeriod] = useState<AnalyticsPeriod>("month");
     const [activityPeriod, setActivityPeriod] = useState<AnalyticsPeriod>("month");
@@ -91,27 +200,71 @@ export default function TeamReportPage() {
     const [selectedActivityMarker, setSelectedActivityMarker] = useState<ActivityMarker | null>(null);
     const [sortColumn, setSortColumn] = useState<SortColumn>(defaultSortColumn);
     const [sortDirection, setSortDirection] = useState<SortDirection>(defaultSortDirection);
+    const [selectedManagerId, setSelectedManagerId] = useState("");
 
-    const globalData = useMemo(
+    const managerBaseData = useMemo(
+        () => getManagerAnalyticsData(globalPeriod, "all"),
+        [globalPeriod]
+    );
+    const managerOptions = managerBaseData.managers;
+    const activeManagerId = selectedManagerId || managerOptions[0]?.id || "";
+    const selectedManager = managerOptions.find((manager) => manager.id === activeManagerId) ?? managerOptions[0];
+    const selectedManagerPlan = selectedManager ? MOCK_KPI[selectedManager.id]?.plan ?? 0 : 0;
+
+    const teamGlobalData = useMemo(
         () => getManagerAnalyticsData(globalPeriod, branchFilter),
         [branchFilter, globalPeriod]
     );
+    const managerGlobalData = useMemo(
+        () => selectedManager
+            ? buildFocusedManagerData(managerBaseData, selectedManager, selectedManagerPlan)
+            : managerBaseData,
+        [managerBaseData, selectedManager, selectedManagerPlan]
+    );
+    const globalData = isManagerMode ? managerGlobalData : teamGlobalData;
     const todayData = useMemo(() => getManagerAnalyticsData("week", branchFilter), [branchFilter]);
-    const leadsData = useMemo(() => getManagerAnalyticsData(leadsPeriod, branchFilter), [branchFilter, leadsPeriod]);
+    const managerTodayData = useMemo(() => {
+        const base = getManagerAnalyticsData("week", "all");
+        const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
+        return manager ? buildFocusedManagerData(base, manager, MOCK_KPI[manager.id]?.plan ?? 0) : base;
+    }, [activeManagerId]);
+    const activeTodayData = isManagerMode ? managerTodayData : todayData;
+    const leadsData = useMemo(() => {
+        const base = getManagerAnalyticsData(leadsPeriod, isManagerMode ? "all" : branchFilter);
+        if (!isManagerMode) return base;
+        const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
+        return manager ? buildFocusedManagerData(base, manager, MOCK_KPI[manager.id]?.plan ?? 0) : base;
+    }, [activeManagerId, branchFilter, isManagerMode, leadsPeriod]);
     const activityData = useMemo(
-        () => getManagerAnalyticsData(activityPeriod, branchFilter),
-        [activityPeriod, branchFilter]
+        () => {
+            const base = getManagerAnalyticsData(activityPeriod, isManagerMode ? "all" : branchFilter);
+            if (!isManagerMode) return base;
+            const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
+            return manager ? buildFocusedManagerData(base, manager, MOCK_KPI[manager.id]?.plan ?? 0) : base;
+        },
+        [activeManagerId, activityPeriod, branchFilter, isManagerMode]
     );
     const topManagers = useMemo(
-        () => getManagerAnalyticsData(topManagersPeriod, branchFilter).managers,
-        [branchFilter, topManagersPeriod]
+        () => {
+            const base = getManagerAnalyticsData(topManagersPeriod, isManagerMode ? "all" : branchFilter);
+            if (!isManagerMode) return base.managers;
+            const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
+            return manager ? [manager] : [];
+        },
+        [activeManagerId, branchFilter, isManagerMode, topManagersPeriod]
     );
     const engagementManagers = useMemo(
-        () => getManagerAnalyticsData(engagementPeriod, branchFilter).managers,
-        [branchFilter, engagementPeriod]
+        () => {
+            const base = getManagerAnalyticsData(engagementPeriod, isManagerMode ? "all" : branchFilter);
+            if (!isManagerMode) return base.managers;
+            const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
+            return manager ? [manager] : [];
+        },
+        [activeManagerId, branchFilter, engagementPeriod, isManagerMode]
     );
 
     const filteredManagers = useMemo(() => {
+        if (isManagerMode) return globalData.managers;
         const query = searchQuery.trim().toLowerCase();
         return globalData.managers.filter((manager) => {
             if (query && !manager.name.toLowerCase().includes(query)) return false;
@@ -120,7 +273,7 @@ export default function TeamReportPage() {
             if (selectedActivityMarker && manager.activityMarker !== selectedActivityMarker) return false;
             return true;
         });
-    }, [globalData.managers, inactiveLast7, onlyOnline, searchQuery, selectedActivityMarker]);
+    }, [globalData.managers, inactiveLast7, isManagerMode, onlyOnline, searchQuery, selectedActivityMarker]);
 
     const sortedManagers = useMemo(() => {
         return [...filteredManagers].sort((a, b) => {
@@ -180,25 +333,41 @@ export default function TeamReportPage() {
                             </div>
                             <div>
                                 <h1 className="text-2xl font-normal text-[color:var(--theme-accent-heading)] sm:text-3xl">
-                                    Отчёт по работе менеджеров
+                                    {isManagerMode ? "Отчёт по менеджеру" : "Отчёт по работе менеджеров"}
                                 </h1>
                                 <p className="mt-1 max-w-3xl text-sm text-[color:var(--app-text-muted)]">
-                                    Лиды, звонки, чаты, подборки, движение по этапам и выполнение плана по команде.
+                                    {isManagerMode
+                                        ? "Та же BI-структура, что в командном отчёте: лиды, активность, воронки, конверсии и KPI по выбранному сотруднику."
+                                        : "Лиды, звонки, чаты, подборки, движение по этапам и выполнение плана по команде."}
                                 </p>
                             </div>
                         </div>
                         <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-                            <select
-                                value={branchFilter}
-                                onChange={(event) => setBranchFilter(event.target.value as TeamBranchFilter)}
-                                className="h-10 rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-3 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]"
-                            >
-                                {BRANCH_OPTIONS.map((option) => (
-                                    <option key={option.value} value={option.value}>
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </select>
+                            {isManagerMode ? (
+                                <select
+                                    value={activeManagerId}
+                                    onChange={(event) => setSelectedManagerId(event.target.value)}
+                                    className="h-10 min-w-[260px] rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-3 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]"
+                                >
+                                    {managerOptions.map((manager) => (
+                                        <option key={manager.id} value={manager.id}>
+                                            {manager.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            ) : (
+                                <select
+                                    value={branchFilter}
+                                    onChange={(event) => setBranchFilter(event.target.value as TeamBranchFilter)}
+                                    className="h-10 rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-3 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]"
+                                >
+                                    {BRANCH_OPTIONS.map((option) => (
+                                        <option key={option.value} value={option.value}>
+                                            {option.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            )}
                             <PeriodTabs selectedPeriod={globalPeriod} onPeriodChange={setGlobalPeriod} />
                         </div>
                     </div>
@@ -206,9 +375,9 @@ export default function TeamReportPage() {
                     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                         <SummaryTile
                             icon={Users}
-                            label="Команда"
+                            label={isManagerMode ? "Сотрудник" : "Команда"}
                             value={formatNumber(globalData.summary.managersCount)}
-                            meta={`${formatNumber(globalData.summary.activeManagersCount)} активных сейчас`}
+                            meta={isManagerMode ? selectedManager?.name ?? "не выбран" : `${formatNumber(globalData.summary.activeManagersCount)} активных сейчас`}
                             tone="bg-emerald-500/10 text-emerald-300"
                         />
                         <SummaryTile
@@ -234,61 +403,88 @@ export default function TeamReportPage() {
                         />
                     </div>
 
-                    <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-                        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                            <div className="flex items-center gap-2">
-                                <Filter className="size-4 text-[color:var(--gold)]" />
-                                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры менеджеров</h2>
-                                {activeFilterCount > 0 && <Badge variant="secondary">{activeFilterCount}</Badge>}
-                            </div>
-                            <Button variant="outline" size="sm" onClick={handleResetFilters}>
-                                <RotateCcw className="size-4" />
-                                Сбросить
-                            </Button>
-                        </div>
-                        <div className="grid gap-2 lg:grid-cols-[minmax(240px,1fr)_auto_auto_auto] lg:items-center">
-                            <label className="flex h-10 min-w-0 items-center gap-2 rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-3">
-                                <Search className="size-4 shrink-0 text-[color:var(--app-text-subtle)]" />
-                                <input
-                                    value={searchQuery}
-                                    onChange={(event) => setSearchQuery(event.target.value)}
-                                    placeholder="Поиск менеджера"
-                                    className="min-w-0 flex-1 border-0 bg-transparent text-sm text-[color:var(--workspace-text)] outline-none placeholder:text-[color:var(--app-text-subtle)]"
-                                />
-                            </label>
-                            <Button
-                                type="button"
-                                variant={onlyOnline ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => setOnlyOnline((current) => !current)}
-                            >
-                                Онлайн
-                            </Button>
-                            <Button
-                                type="button"
-                                variant={inactiveLast7 ? "default" : "outline"}
-                                size="sm"
-                                onClick={() => setInactiveLast7((current) => !current)}
-                            >
-                                Без активности 7 дней
-                            </Button>
-                            <div className="flex items-center gap-2 text-sm text-[color:var(--workspace-text-muted)]">
+                    {isManagerMode ? (
+                        <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
+                            <div className="mb-3 flex items-center gap-2">
                                 <Target className="size-4 text-[color:var(--gold)]" />
-                                Найдено: {formatNumber(sortedManagers.length)}
+                                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фокус менеджера</h2>
                             </div>
-                        </div>
-                    </section>
+                            <div className="grid gap-2 md:grid-cols-4">
+                                <div className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
+                                    <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">План</p>
+                                    <p className="text-lg font-normal text-[color:var(--workspace-text)]">{globalData.summary.avgPlanPercent}%</p>
+                                </div>
+                                <div className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
+                                    <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Онлайн за 7 дней</p>
+                                    <p className="text-lg font-normal text-[color:var(--workspace-text)]">{globalData.summary.avgOnlineDaysLast7}</p>
+                                </div>
+                                <div className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
+                                    <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Лиды</p>
+                                    <p className="text-lg font-normal text-[color:var(--workspace-text)]">{globalData.dynamicKpi.addedLeads}</p>
+                                </div>
+                                <div className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
+                                    <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Выручка</p>
+                                    <p className="text-lg font-normal text-[color:var(--workspace-text)]">${formatDecimal(globalData.summary.revenueMillions)}M</p>
+                                </div>
+                            </div>
+                        </section>
+                    ) : (
+                        <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
+                            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                                <div className="flex items-center gap-2">
+                                    <Filter className="size-4 text-[color:var(--gold)]" />
+                                    <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры менеджеров</h2>
+                                    {activeFilterCount > 0 && <Badge variant="secondary">{activeFilterCount}</Badge>}
+                                </div>
+                                <Button variant="outline" size="sm" onClick={handleResetFilters}>
+                                    <RotateCcw className="size-4" />
+                                    Сбросить
+                                </Button>
+                            </div>
+                            <div className="grid gap-2 lg:grid-cols-[minmax(240px,1fr)_auto_auto_auto] lg:items-center">
+                                <label className="flex h-10 min-w-0 items-center gap-2 rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-3">
+                                    <Search className="size-4 shrink-0 text-[color:var(--app-text-subtle)]" />
+                                    <input
+                                        value={searchQuery}
+                                        onChange={(event) => setSearchQuery(event.target.value)}
+                                        placeholder="Поиск менеджера"
+                                        className="min-w-0 flex-1 border-0 bg-transparent text-sm text-[color:var(--workspace-text)] outline-none placeholder:text-[color:var(--app-text-subtle)]"
+                                    />
+                                </label>
+                                <Button
+                                    type="button"
+                                    variant={onlyOnline ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setOnlyOnline((current) => !current)}
+                                >
+                                    Онлайн
+                                </Button>
+                                <Button
+                                    type="button"
+                                    variant={inactiveLast7 ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setInactiveLast7((current) => !current)}
+                                >
+                                    Без активности 7 дней
+                                </Button>
+                                <div className="flex items-center gap-2 text-sm text-[color:var(--workspace-text-muted)]">
+                                    <Target className="size-4 text-[color:var(--gold)]" />
+                                    Найдено: {formatNumber(sortedManagers.length)}
+                                </div>
+                            </div>
+                        </section>
+                    )}
 
                     <div className="grid items-start gap-5 xl:grid-cols-[380px_minmax(0,1fr)]">
                         <aside className="space-y-4">
                             <StaticKpiCards
                                 data={globalData.staticKpi}
-                                referralsLabel="Менеджеры"
+                                referralsLabel={isManagerMode ? "Менеджер" : "Менеджеры"}
                                 secondMetric={{ label: "Активные задачи", value: globalData.staticKpi.totalListings }}
                             />
                             <DynamicKpiCards
                                 data={globalData.dynamicKpi}
-                                todayData={todayData.dynamicKpi}
+                                todayData={activeTodayData.dynamicKpi}
                                 periodLabel={globalData.periodLabel}
                                 variant="directOnly"
                                 labels={DYNAMIC_LABELS}
@@ -325,8 +521,8 @@ export default function TeamReportPage() {
                                     partners={topManagers}
                                     period={topManagersPeriod}
                                     onPeriodChange={setTopManagersPeriod}
-                                    title="Топ-5 менеджеров по лидам"
-                                    totalLabel="Лидов у топа"
+                                    title={isManagerMode ? "Лиды выбранного менеджера" : "Топ-5 менеджеров по лидам"}
+                                    totalLabel={isManagerMode ? "Лидов" : "Лидов у топа"}
                                 />
                                 <FunnelKanban funnels={reportFunnels} />
                             </div>
@@ -339,7 +535,7 @@ export default function TeamReportPage() {
                                 sortDirection={sortDirection}
                                 onSortChange={handleSortChange}
                                 onResetFilters={handleResetFilters}
-                                title="Рейтинг менеджеров"
+                                title={isManagerMode ? "Карточка менеджера" : "Рейтинг менеджеров"}
                                 participantLabel="Менеджер"
                                 commissionLabel="Выручка, $M"
                                 formatCommission={(value) => `$${formatDecimal(value)}M`}
@@ -351,4 +547,8 @@ export default function TeamReportPage() {
             </div>
         </DashboardShell>
     );
+}
+
+export default function TeamReportPage() {
+    return <TeamAnalyticsReport mode="team" />;
 }

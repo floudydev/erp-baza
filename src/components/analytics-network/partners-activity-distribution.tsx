@@ -34,15 +34,15 @@ interface PartnersActivityDistributionProps {
 const chartConfig = {
     green: {
         label: "Активные",
-        color: "hsl(142, 76%, 36%)",
+        color: "#24a6b8",
     },
     yellow: {
         label: "Средние",
-        color: "hsl(45, 93%, 47%)",
+        color: "#c5a348",
     },
     red: {
         label: "Пассивные",
-        color: "hsl(0, 84%, 60%)",
+        color: "#c25f73",
     },
 } satisfies ChartConfig;
 
@@ -69,8 +69,8 @@ export function PartnersActivityDistribution({
     riskPeriodDescription = "В зоне риска: все пассивные партнёры за выбранный период.",
 }: PartnersActivityDistributionProps) {
     const [highlightedSegment, setHighlightedSegment] = useState<string | null>(null);
-    const centerValueColor = "var(--theme-accent-heading, #e6c364)";
-    const centerLabelColor = "var(--theme-accent-link-dim, rgba(230, 196, 100, 0.7))";
+    const centerValueColor = "var(--theme-accent-heading, #c5a348)";
+    const centerLabelColor = "var(--workspace-text-muted, rgba(184, 205, 194, 0.74))";
 
     if (partners.length === 0) {
         return null;
@@ -133,9 +133,9 @@ export function PartnersActivityDistribution({
                                 </TooltipTrigger>
                                 <TooltipContent side="top" className="max-w-[280px]">
                                     <div className="space-y-1 text-xs">
-                                        <p><span className="font-medium">🟢 Активные:</span> работали в платформе или CRM более 20 минут</p>
-                                        <p><span className="font-medium">🟡 Средние:</span> заходили, но активность минимальная (1-20 мин)</p>
-                                        <p><span className="font-medium">🔴 Пассивные:</span> не проявляли активности</p>
+                                    <p><span className="font-medium">Активные:</span> работали в платформе или CRM более 20 минут</p>
+                                    <p><span className="font-medium">Средние:</span> заходили, но активность минимальная (1-20 мин)</p>
+                                    <p><span className="font-medium">Пассивные:</span> не проявляли активности</p>
                                     </div>
                                 </TooltipContent>
                             </Tooltip>

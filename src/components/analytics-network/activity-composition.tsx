@@ -28,15 +28,15 @@ type ChannelKey = "calls" | "chats" | "selections";
 const chartConfig = {
     calls: {
         label: "Звонки",
-        color: "hsl(22, 90%, 52%)",
+        color: "#c58b2e",
     },
     chats: {
         label: "Чаты",
-        color: "hsl(199, 89%, 48%)",
+        color: "#24a6b8",
     },
     selections: {
         label: "Рассылки",
-        color: "hsl(262, 72%, 58%)",
+        color: "#8f72c9",
     },
 } satisfies ChartConfig;
 
@@ -52,20 +52,20 @@ const channelMeta: Record<
     calls: {
         label: "Звонки",
         Icon: Phone,
-        iconColor: "text-orange-600",
-        iconBg: "bg-orange-500/10",
+        iconColor: "text-[#d3bd75]",
+        iconBg: "bg-[#7c5b19]/20",
     },
     chats: {
         label: "Чаты",
         Icon: MessageCircle,
-        iconColor: "text-sky-600",
-        iconBg: "bg-sky-500/10",
+        iconColor: "text-[#9bcbd1]",
+        iconBg: "bg-[#245d66]/24",
     },
     selections: {
         label: "Рассылки",
         Icon: LayoutList,
-        iconColor: "text-violet-600",
-        iconBg: "bg-violet-500/10",
+        iconColor: "text-[#c7b5ee]",
+        iconBg: "bg-[#60478f]/20",
     },
 };
 
@@ -195,7 +195,7 @@ export function ActivityComposition({ data, className }: ActivityCompositionProp
                         <div className="mt-2 flex flex-wrap items-center gap-2.5">
                             <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                                 <div
-                                    className="h-full rounded-full bg-blue-500 transition-all"
+                                    className="h-full rounded-full bg-[#24a6b8] transition-all"
                                     style={{ width: `${Math.min(100, Math.max(0, touchToDeal))}%` }}
                                 />
                             </div>

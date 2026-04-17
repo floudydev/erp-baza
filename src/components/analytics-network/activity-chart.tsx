@@ -27,22 +27,22 @@ interface ActivityChartProps {
 const chartConfig = {
     calls: {
         label: "Звонки",
-        color: "hsl(22, 90%, 52%)",
+        color: "#c58b2e",
     },
     chats: {
         label: "Чаты",
-        color: "hsl(199, 89%, 48%)",
+        color: "#24a6b8",
     },
     selections: {
         label: "Рассылки",
-        color: "hsl(262, 72%, 58%)",
+        color: "#8f72c9",
     },
 } satisfies ChartConfig;
 
 const legendItems = [
-    { key: "calls", label: "Звонки", color: "bg-orange-500" },
-    { key: "chats", label: "Чаты", color: "bg-sky-500" },
-    { key: "selections", label: "Рассылки", color: "bg-violet-500" },
+    { key: "calls", label: "Звонки", color: "#c58b2e" },
+    { key: "chats", label: "Чаты", color: "#24a6b8" },
+    { key: "selections", label: "Рассылки", color: "#8f72c9" },
 ];
 
 const periods: { value: AnalyticsPeriod; label: string }[] = [
@@ -110,7 +110,7 @@ export function ActivityChart({ data, period, onPeriodChange }: ActivityChartPro
                                             isActive ? "opacity-100" : "opacity-40 grayscale"
                                         )}
                                     >
-                                        <span className={cn("w-2.5 h-2.5 rounded-full", item.color)} />
+                                        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                                         <span>{item.label}</span>
                                     </button>
                                 );
@@ -179,4 +179,3 @@ export function ActivityChart({ data, period, onPeriodChange }: ActivityChartPro
         </Card>
     );
 }
-

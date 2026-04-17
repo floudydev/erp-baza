@@ -37,28 +37,28 @@ function getColumnTone({
 }) {
     if (columnId === "rejection") {
         return {
-            pill: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
-            bar: "bg-rose-500",
+            pill: "bg-[#7f3145]/24 text-[#d69aa6]",
+            bar: "bg-[#c25f73]",
         };
     }
 
     if (columnId === "success" || (boardId !== "sales" && isFinalColumn)) {
         return {
-            pill: "bg-amber-400/20 text-amber-700 dark:text-amber-300",
-            bar: "bg-amber-500",
+            pill: "bg-[#7c5b19]/24 text-[#d3bd75]",
+            bar: "bg-[#c58b2e]",
         };
     }
 
     if (columnId === "in_progress" || columnId === "preparation" || columnId === "active") {
         return {
-            pill: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-            bar: "bg-emerald-500",
+            pill: "bg-[#245d66]/24 text-[#9bcbd1]",
+            bar: "bg-[#24a6b8]",
         };
     }
 
     return {
-        pill: "bg-muted text-muted-foreground",
-        bar: "bg-primary",
+        pill: "bg-[#0f3d2a]/35 text-[#aebeb5]",
+        bar: "bg-[#56a879]",
     };
 }
 
@@ -317,7 +317,6 @@ function FunnelColumnCard({
         </div>
     );
 }
-
 
 
 
