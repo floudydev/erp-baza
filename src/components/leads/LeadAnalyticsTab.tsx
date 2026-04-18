@@ -639,33 +639,8 @@ export function LeadAnalyticsTab() {
             </div>
           </div>
 
-          {/* Старт */}
-          <div className="flex items-center justify-between rounded-xl border border-[color:var(--hub-tile-icon-border)] bg-[var(--hub-action-hover)] px-4 py-3">
-            <span className="text-sm font-normal text-[color:var(--app-text)]">Новый лид</span>
-            <div className="flex items-center gap-3">
-              <span className="text-xl font-normal tabular-nums text-[color:var(--app-text)]">{conversionFunnel.newLeadsCount}</span>
-              <span className="rounded-full border border-[color:var(--hub-card-border)] px-2.5 py-0.5 text-xs text-[color:var(--workspace-text-muted)]">100% · база</span>
-            </div>
-          </div>
-
-          {/* Две колонки */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <p className="mb-2 text-[11px] font-normal uppercase tracking-widest text-red-400/60">Негативные</p>
-              {conversionFunnel.stages.filter(s => s.column === 'rejection').map(s => (
-                <FunnelRow key={s.id} {...s} isRejection={true} />
-              ))}
-            </div>
-            <div className="space-y-1.5">
-              <p className="mb-2 text-[11px] font-normal uppercase tracking-widest text-emerald-400/60">В работе</p>
-              {conversionFunnel.stages.filter(s => s.column === 'in_progress' && s.id !== 'new').map(s => (
-                <FunnelRow key={s.id} {...s} isRejection={false} />
-              ))}
-            </div>
-          </div>
-
           {/* Итог: целевые конверсии */}
-          <div className="grid grid-cols-2 gap-3 border-t border-[color:var(--hub-tile-icon-border)] pt-3">
+          <div className="grid grid-cols-2 gap-3 border-b border-[color:var(--hub-tile-icon-border)] pb-3">
             {(['kp_sent', 'deal'] as const).map(targetId => {
               const s = conversionFunnel.stages.find(x => x.id === targetId)
               if (!s) return null
@@ -682,6 +657,31 @@ export function LeadAnalyticsTab() {
                 </div>
               )
             })}
+          </div>
+
+          {/* Две колонки */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <p className="mb-2 text-[11px] font-normal uppercase tracking-widest text-red-400/60">Негативные</p>
+              {conversionFunnel.stages.filter(s => s.column === 'rejection').reverse().map(s => (
+                <FunnelRow key={s.id} {...s} isRejection={true} />
+              ))}
+            </div>
+            <div className="space-y-1.5">
+              <p className="mb-2 text-[11px] font-normal uppercase tracking-widest text-emerald-400/60">В работе</p>
+              {conversionFunnel.stages.filter(s => s.column === 'in_progress' && s.id !== 'new').reverse().map(s => (
+                <FunnelRow key={s.id} {...s} isRejection={false} />
+              ))}
+            </div>
+          </div>
+
+          {/* Старт */}
+          <div className="flex items-center justify-between rounded-xl border border-[color:var(--hub-tile-icon-border)] bg-[var(--hub-action-hover)] px-4 py-3">
+            <span className="text-sm font-normal text-[color:var(--app-text)]">Новый лид</span>
+            <div className="flex items-center gap-3">
+              <span className="text-xl font-normal tabular-nums text-[color:var(--app-text)]">{conversionFunnel.newLeadsCount}</span>
+              <span className="rounded-full border border-[color:var(--hub-card-border)] px-2.5 py-0.5 text-xs text-[color:var(--workspace-text-muted)]">100% · база</span>
+            </div>
           </div>
         </div>
       </section>

@@ -13,6 +13,10 @@ const STAGE_COLORS: Record<DealStage, string> = {
   showing:   '#60a5fa',
   deposit:   '#f87171',
   deal:      '#c9a84c',
+  golden:    '#d3bd75',
+  check_in:  '#fbbf24',
+  referral:  '#f59e0b',
+  new_deals: '#34d399',
 }
 
 const C = {
@@ -49,6 +53,44 @@ function stageFromLead(stageId: string): DealStage {
   return 'showing'
 }
 
+function checklistForStage(stage: DealStage, leadId: string) {
+  const prefix = `lead-${leadId}`
+
+  switch (stage) {
+    case 'deal':
+      return [
+        { id: `${prefix}-deal-1`, label: 'Договор заключен и зафиксирован в CRM', done: true, required: true },
+        { id: `${prefix}-deal-2`, label: 'Комиссия агентства подтверждена', done: false, required: true },
+        { id: `${prefix}-deal-3`, label: 'Поставлен post-sale follow-up', done: false, required: false },
+      ]
+    case 'golden':
+      return [
+        { id: `${prefix}-golden-1`, label: 'Клиент переведен в золотой фонд', done: true, required: true },
+        { id: `${prefix}-golden-2`, label: 'Назначено постпродажное касание', done: false, required: true },
+      ]
+    case 'check_in':
+      return [
+        { id: `${prefix}-check-1`, label: 'Уточнить, как прошла адаптация после сделки', done: false, required: true },
+        { id: `${prefix}-check-2`, label: 'Зафиксировать NPS / обратную связь', done: false, required: false },
+      ]
+    case 'referral':
+      return [
+        { id: `${prefix}-ref-1`, label: 'Запросить рекомендацию у довольного клиента', done: false, required: true },
+        { id: `${prefix}-ref-2`, label: 'Зафиксировать рекомендателя и контакт', done: false, required: false },
+      ]
+    case 'new_deals':
+      return [
+        { id: `${prefix}-new-1`, label: 'Выявить потребность в новой сделке', done: false, required: true },
+        { id: `${prefix}-new-2`, label: 'Создать следующий лид или подборку', done: false, required: false },
+      ]
+    default:
+      return [
+        { id: `${prefix}-c1`, label: 'Лид переведен в этап сделки', done: true, required: true },
+        { id: `${prefix}-c2`, label: 'Уточнить объект и финальные условия', done: false, required: true },
+      ]
+  }
+}
+
 function createDealFromLead(lead: Lead, agentName?: string): Deal {
   const stage = stageFromLead(lead.stageId)
   const commission = Math.max(120000, Math.round((lead.commissionUsd ?? 1500) * 80))
@@ -76,10 +118,7 @@ function createDealFromLead(lead: Lead, agentName?: string): Deal {
     commission,
     createdAt,
     updatedAt,
-    checklist: [
-      { id: `lead-${lead.id}-c1`, label: 'Лид переведен в этап сделки', done: true, required: true },
-      { id: `lead-${lead.id}-c2`, label: 'Уточнить объект и финальные условия', done: false, required: true },
-    ],
+    checklist: checklistForStage(stage, lead.id),
     notes: `Сделка создана из CRM-лида (${sourceLabel}).`,
   }
 }
@@ -101,20 +140,20 @@ export function DealsKanbanPage() {
     return map
   }, [leadManagers])
 
-  const inProgressLeads = useMemo(
-    () => state.leadPool.filter(lead => LEAD_STAGE_COLUMN[lead.stageId] === 'in_progress'),
+  const salesFunnelLeads = useMemo(
+    () => state.leadPool.filter(lead => LEAD_STAGE_COLUMN[lead.stageId] !== 'rejection'),
     [state.leadPool],
   )
 
   const dealStageLeads = useMemo(
-    () => inProgressLeads.filter(lead => DEAL_STAGE_SET.has(lead.stageId as DealStage)),
-    [inProgressLeads],
+    () => salesFunnelLeads.filter(lead => DEAL_STAGE_SET.has(lead.stageId as DealStage)),
+    [salesFunnelLeads],
   )
 
   const linkedLeadIds = useMemo(() => new Set(deals.map(d => d.sourceLeadId).filter(Boolean)), [deals])
   const selectableLeads = useMemo(
-    () => inProgressLeads.filter(lead => !linkedLeadIds.has(lead.id)),
-    [inProgressLeads, linkedLeadIds],
+    () => salesFunnelLeads.filter(lead => !linkedLeadIds.has(lead.id)),
+    [salesFunnelLeads, linkedLeadIds],
   )
 
   useEffect(() => {
@@ -179,7 +218,7 @@ export function DealsKanbanPage() {
           <div>
             <div style={{ fontSize: 26, fontWeight: 400, color: C.text, letterSpacing: '-0.01em' }}>Сделки</div>
             <div style={{ fontSize: 13, color: C.textSubtle, marginTop: 4 }}>
-              Канбан воронки · {deals.length} активных сделок
+              Канбан воронки · {deals.length} сделок в воронке
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8, position: 'relative' as const }}>
@@ -220,7 +259,7 @@ export function DealsKanbanPage() {
                 boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
               }}>
                 <div style={{ padding: '10px 12px', borderBottom: `1px solid ${C.border}`, fontSize: 11, color: C.textSubtle, fontWeight: 400, letterSpacing: '0.08em', textTransform: 'uppercase' as const }}>
-                  Выбери лида (этапы "в работе")
+                  Выбери лида (этапы "в работе" и постпродажа)
                 </div>
                 {selectableLeads.length === 0 && (
                   <div style={{ padding: '14px 12px', color: C.textSubtle, fontSize: 12 }}>
@@ -376,6 +415,7 @@ function DealCard({
   const doneItems = deal.checklist.filter(c => c.done).length
   const totalItems = deal.checklist.length
   const checklistPct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0
+  const canAdvance = STAGE_ORDER.indexOf(deal.stage) < STAGE_ORDER.length - 1
   return (
     <div
       style={{
@@ -472,7 +512,7 @@ function DealCard({
           <Briefcase size={12} strokeWidth={2.25} color="var(--gold)" aria-hidden />
           Карточка
         </button>
-        {deal.stage !== 'deal' && (
+        {canAdvance && (
           <button
             onClick={e => { e.stopPropagation(); onAdvance() }}
             style={{

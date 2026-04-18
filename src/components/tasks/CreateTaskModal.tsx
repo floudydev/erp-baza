@@ -96,6 +96,7 @@ export function CreateTaskModal({
   const [title, setTitle] = useState('')
   const [leadQuery, setLeadQuery] = useState('')
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null)
+  const [assigneeId, setAssigneeId] = useState('')
   const [description, setDescription] = useState('')
   const [urgent, setUrgent] = useState(false)
   const [important, setImportant] = useState(true)
@@ -116,6 +117,7 @@ export function CreateTaskModal({
     setTitle('')
     setLeadQuery('')
     setSelectedLeadId(null)
+    setAssigneeId(currentUser?.id ?? 'lm-1')
     setDescription('')
     setUrgent(false)
     setImportant(true)
@@ -131,12 +133,42 @@ export function CreateTaskModal({
     setNewSubtask('')
     setAttachmentNames([])
     setError(null)
-  }, [open])
+  }, [open, currentUser?.id])
 
   const selectedLead = useMemo(
     () => (selectedLeadId ? leadsState.leadPool.find(l => l.id === selectedLeadId) ?? null : null),
     [selectedLeadId, leadsState.leadPool],
   )
+
+  useEffect(() => {
+    if (!open || !selectedLead?.managerId) return
+    setAssigneeId(selectedLead.managerId)
+  }, [open, selectedLead?.managerId])
+
+  const assigneeOptions = useMemo(() => {
+    const options = leadsState.leadManagers.map(manager => ({
+      id: manager.id,
+      name: manager.name,
+    }))
+    const fallbackId = currentUser?.id ?? 'lm-1'
+    const fallbackName = currentUser?.name ?? 'Пользователь'
+    if (!options.some(option => option.id === fallbackId)) {
+      options.unshift({ id: fallbackId, name: fallbackName })
+    }
+    return options
+  }, [currentUser?.id, currentUser?.name, leadsState.leadManagers])
+
+  const selectedAssignee = useMemo(
+    () => assigneeOptions.find(option => option.id === assigneeId) ?? null,
+    [assigneeId, assigneeOptions],
+  )
+
+  const canSubmit =
+    title.trim().length > 0 &&
+    title.trim().length <= TITLE_MAX &&
+    Boolean(startDate) &&
+    Boolean(endDate) &&
+    Boolean(assigneeId)
 
   const leadSuggestions = useMemo(() => {
     const q = leadQuery.trim().toLowerCase()
@@ -191,8 +223,16 @@ export function CreateTaskModal({
       setError('Укажите дату начала')
       return
     }
+    if (!endDate.trim()) {
+      setError('Укажите срок окончания')
+      return
+    }
+    if (!assigneeId || !selectedAssignee) {
+      setError('Выберите исполнителя')
+      return
+    }
 
-    const endD = endDate.trim() || startDate
+    const endD = endDate.trim()
     const endT = endTime || startTime
     const priority = eisenhowerToPriority(urgent, important)
 
@@ -205,7 +245,6 @@ export function CreateTaskModal({
           }))
         : undefined
 
-    const uid = currentUser?.id ?? 'lm-1'
     const uname = currentUser?.name ?? 'Пользователь'
 
     let entityType: Task['entityType'] = 'none'
@@ -223,8 +262,8 @@ export function CreateTaskModal({
       description: description.trim() || undefined,
       status: 'pending',
       priority,
-      assignedToId: uid,
-      assignedToName: uname,
+      assignedToId: selectedAssignee.id,
+      assignedToName: selectedAssignee.name,
       createdByName: uname,
       dueDate: endD,
       dueTime: endT,
@@ -326,6 +365,29 @@ export function CreateTaskModal({
                   </li>
                 ))}
               </ul>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-[color:var(--app-text)]">
+              Исполнитель <span className="text-rose-400">*</span>
+            </Label>
+            <Select value={assigneeId || undefined} onValueChange={setAssigneeId}>
+              <SelectTrigger className="border-[var(--green-border)] bg-[var(--green-deep)] text-[color:var(--app-text)]">
+                <SelectValue placeholder="Выберите исполнителя" />
+              </SelectTrigger>
+              <SelectContent className="max-h-72 border-[var(--green-border)] bg-[var(--green-card)] text-[color:var(--app-text)]">
+                {assigneeOptions.map(assignee => (
+                  <SelectItem key={assignee.id} value={assignee.id} className="focus:bg-white/10">
+                    {assignee.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {selectedLead?.managerId && (
+              <p className="text-[11px] text-[color:var(--app-text-muted)]">
+                При выборе лида исполнитель автоматически ставится ответственным менеджером карточки.
+              </p>
             )}
           </div>
 
@@ -462,7 +524,9 @@ export function CreateTaskModal({
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-[color:var(--app-text)]">Срок окончания</Label>
+              <Label className="text-[color:var(--app-text)]">
+                Срок окончания <span className="text-rose-400">*</span>
+              </Label>
               <Input
                 type="date"
                 value={endDate}
@@ -548,9 +612,14 @@ export function CreateTaskModal({
           >
             Отмена
           </Button>
-          <Button type="submit" form={formId} className="bg-[var(--gold-dark)] text-[#3d2e00] hover:brightness-110">
+          <Button
+            type="submit"
+            form={formId}
+            disabled={!canSubmit}
+            className="bg-[var(--gold-dark)] text-[#3d2e00] hover:brightness-110 disabled:cursor-not-allowed disabled:bg-[rgba(120,98,42,0.45)] disabled:text-[#d9c58b]/45"
+          >
             <Plus className="mr-1.5 h-4 w-4" />
-            Создать задачу
+            Отправить
           </Button>
         </DialogFooter>
       </DialogContent>

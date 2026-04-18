@@ -28,6 +28,8 @@ import type { WidgetSlot } from '@/config/widgets-config'
 const ALL_IN_PROGRESS = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'in_progress')
 const FUNNEL_STAGES_BIG = ALL_IN_PROGRESS
 const FUNNEL_STAGES_MED = ALL_IN_PROGRESS.slice(0, 6)
+const DISPLAY_FUNNEL_STAGES_BIG = [...FUNNEL_STAGES_BIG].reverse()
+const DISPLAY_FUNNEL_STAGES_MED = [...FUNNEL_STAGES_MED].reverse()
 
 /* ── мок активности сегодня (действия / движения по этапу) ── */
 const STAGE_ACTIVITY_TODAY: Record<string, number> = {
@@ -129,9 +131,10 @@ function StaticFunnelList({
   items: { id: string; name: string; count: number; activity: number }[]
 }) {
   const maxCount = Math.max(1, ...items.map((s) => s.count))
+  const displayItems = [...items].reverse()
   return (
     <div className="space-y-1.5">
-      {items.map((s, i) => (
+      {displayItems.map((s, i) => (
         <FunnelRow
           key={s.id}
           name={s.name}
@@ -244,14 +247,14 @@ export function WidgetFunnel({
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-1.5">
           <div className="space-y-1">
-            {FUNNEL_STAGES_MED.map((stage, i) => {
+            {DISPLAY_FUNNEL_STAGES_MED.map((stage, i) => {
               const count = leadsByStage[stage.id] ?? 0
               const pct = Math.round((count / maxCount) * 100)
               return (
                 <li key={stage.id} className="grid list-none grid-cols-[1fr_auto] items-center gap-2">
                   <div className="min-w-0">
                     <p className="truncate text-[12px] text-[color:var(--workspace-text)]">{stage.name}</p>
-                    <MiniBar pct={pct} color={stageBarColor(i, FUNNEL_STAGES_MED.length)} />
+                    <MiniBar pct={pct} color={stageBarColor(i, DISPLAY_FUNNEL_STAGES_MED.length)} />
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="shrink-0 text-[12px] tabular-nums text-[color:var(--workspace-text-muted)]">{count}</span>
@@ -366,14 +369,14 @@ export function WidgetFunnel({
         {tab === 'sales' && (
           <div className="space-y-1.5">
             <ActivityLegend />
-            {FUNNEL_STAGES_BIG.map((stage, i) => (
+            {DISPLAY_FUNNEL_STAGES_BIG.map((stage, i) => (
               <FunnelRow
                 key={stage.id}
                 name={stage.name}
                 count={leadsByStage[stage.id] ?? 0}
                 maxCount={maxLeadCount}
                 activity={STAGE_ACTIVITY_TODAY[stage.id] ?? 0}
-                color={stageBarColor(i, FUNNEL_STAGES_BIG.length)}
+                color={stageBarColor(i, DISPLAY_FUNNEL_STAGES_BIG.length)}
               />
             ))}
             <p className="mt-2 text-center text-[12px] text-[color:var(--workspace-text-dim)] sm:text-[13px]">

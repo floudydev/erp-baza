@@ -24,12 +24,16 @@ import { useRolePermissions } from '@/hooks/useRolePermissions'
 import { DEALS_MOCK } from '@/data/deals-mock'
 import { FMT_USD, formatUsdMillions, formatUsdThousands } from '@/lib/format-currency'
 import { CLIENTS_MOCK } from '@/data/clients-mock'
-import { STAGE_LABELS, STAGE_ORDER, type Deal } from '@/types/deals'
+import { STAGE_LABELS, STAGE_ORDER, type Deal, type DealStage } from '@/types/deals'
 
-const STAGE_COLORS: Record<string, string> = {
+const STAGE_COLORS: Record<DealStage, string> = {
   showing:   '#60a5fa',
   deposit:   '#f87171',
   deal:      '#c9a84c',
+  golden:    '#d3bd75',
+  check_in:  '#fbbf24',
+  referral:  '#f59e0b',
+  new_deals: '#34d399',
 }
 
 const C = {

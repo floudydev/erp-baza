@@ -1,169 +1,206 @@
 import { useMemo, useState } from 'react'
-import { AlertTriangle, BarChart3, Filter, Landmark, TrendingUp } from 'lucide-react'
+import { BarChart3, Briefcase, Filter, TrendingUp } from 'lucide-react'
 import { DashboardShell } from '@/components/layout/DashboardShell'
+import { DEALS_MOCK } from '@/data/deals-mock'
+import { STAGE_LABELS, STAGE_ORDER, SUCCESS_DEAL_STAGE_SET, type Deal, type DealStage, type DealType } from '@/types/deals'
+
+const DEALS_STORAGE_KEY = 'agency-new.deals.kanban'
 
 const money = new Intl.NumberFormat('ru-RU')
 
-const REPORT_ROWS = [
-  { period: 'Неделя 14', income: 612000, expense: 198000, commission: 286000, payouts: 154000, manager: 'Анна Первичкина', operationType: 'all' as const },
-  { period: 'Неделя 13', income: 550000, expense: 221000, commission: 254000, payouts: 133000, manager: 'Дмитрий Коваль', operationType: 'all' as const },
-  { period: 'Неделя 12', income: 479000, expense: 184000, commission: 219000, payouts: 121000, manager: 'Анна Первичкина', operationType: 'all' as const },
-  { period: 'Неделя 11', income: 428000, expense: 176000, commission: 201000, payouts: 117000, manager: 'Лариса Морозова', operationType: 'all' as const },
-]
+const TYPE_LABEL: Record<DealType, string> = {
+  primary: 'Первичка',
+  secondary: 'Вторичка',
+}
+
+function readDealsSnapshot(): Deal[] {
+  if (typeof window === 'undefined') return DEALS_MOCK
+  try {
+    const raw = window.localStorage.getItem(DEALS_STORAGE_KEY)
+    if (!raw) return DEALS_MOCK
+    const parsed = JSON.parse(raw) as unknown
+    return Array.isArray(parsed) ? (parsed as Deal[]) : DEALS_MOCK
+  } catch {
+    return DEALS_MOCK
+  }
+}
+
+function isInsidePeriod(deal: Deal, period: '30d' | '90d' | 'all') {
+  if (period === 'all') return true
+  const days = period === '30d' ? 30 : 90
+  const updated = new Date(deal.updatedAt).getTime()
+  if (Number.isNaN(updated)) return true
+  return updated >= Date.now() - days * 24 * 60 * 60 * 1000
+}
 
 export default function FinanceReportPage() {
-  const [period, setPeriod] = useState<'12w' | '4w' | 'all'>('12w')
-  const [operationType, setOperationType] = useState<'all' | 'income' | 'expense'>('all')
-  const [manager, setManager] = useState<'all' | string>('all')
+  const deals = useMemo(() => readDealsSnapshot(), [])
+  const [period, setPeriod] = useState<'30d' | '90d' | 'all'>('90d')
+  const [stage, setStage] = useState<'all' | DealStage>('all')
+  const [agent, setAgent] = useState<'all' | string>('all')
 
-  const managerOptions = useMemo(() => Array.from(new Set(REPORT_ROWS.map((r) => r.manager))), [])
+  const agentOptions = useMemo(() => Array.from(new Set(deals.map((deal) => deal.agentName))).sort(), [deals])
 
   const filtered = useMemo(() => {
-    let rows = [...REPORT_ROWS]
-    if (period === '4w') rows = rows.slice(0, 4)
-    if (manager !== 'all') rows = rows.filter((r) => r.manager === manager)
-    if (operationType === 'income') rows = rows.map((r) => ({ ...r, expense: 0, payouts: 0 }))
-    if (operationType === 'expense') rows = rows.map((r) => ({ ...r, income: 0, commission: 0 }))
+    let rows = deals.filter((deal) => isInsidePeriod(deal, period))
+    if (stage !== 'all') rows = rows.filter((deal) => deal.stage === stage)
+    if (agent !== 'all') rows = rows.filter((deal) => deal.agentName === agent)
     return rows
-  }, [manager, operationType, period])
+  }, [agent, deals, period, stage])
 
   const kpi = useMemo(() => {
-    const income = filtered.reduce((s, r) => s + r.income, 0)
-    const expense = filtered.reduce((s, r) => s + r.expense, 0)
-    const commission = filtered.reduce((s, r) => s + r.commission, 0)
-    const payouts = filtered.reduce((s, r) => s + r.payouts, 0)
-    const result = income - expense
-    return { income, expense, commission, payouts, result }
+    const commission = filtered.reduce((sum, deal) => sum + deal.commission, 0)
+    const volume = filtered.reduce((sum, deal) => sum + deal.price, 0)
+    const completed = filtered.filter((deal) => SUCCESS_DEAL_STAGE_SET.has(deal.stage)).length
+    const active = filtered.length - completed
+    const avgCommission = filtered.length > 0 ? Math.round(commission / filtered.length) : 0
+    return { commission, volume, completed, active, avgCommission }
   }, [filtered])
 
-  const riskWeeks = useMemo(() => filtered.filter((r) => r.income - r.expense < 250000), [filtered])
-  const maxIncome = Math.max(1, ...filtered.map((r) => r.income))
+  const byAgent = useMemo(() => {
+    const map = new Map<string, { agent: string; deals: number; commission: number }>()
+    filtered.forEach((deal) => {
+      const row = map.get(deal.agentName) ?? { agent: deal.agentName, deals: 0, commission: 0 }
+      row.deals += 1
+      row.commission += deal.commission
+      map.set(deal.agentName, row)
+    })
+    return Array.from(map.values()).sort((a, b) => b.commission - a.commission)
+  }, [filtered])
+
+  const maxAgentCommission = Math.max(1, ...byAgent.map((row) => row.commission))
 
   return (
     <DashboardShell>
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="w-full space-y-4">
           <div>
-            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Отчёт по финансам</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Сделки</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
-              Сводка по доходам, расходам, комиссиям и выплатам в динамике.
+              Простая сводка по сделкам: сколько закрыто, какая комиссия и кто ведёт клиентов.
             </p>
           </div>
+
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="size-4 text-[color:var(--gold)]" />
               <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
             <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
-              <select value={period} onChange={(e) => setPeriod(e.target.value as '12w' | '4w' | 'all')} className="rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]">
-                <option value="4w">Период: 4 недели</option>
-                <option value="12w">Период: 12 недель</option>
+              <select value={period} onChange={(e) => setPeriod(e.target.value as '30d' | '90d' | 'all')} className="rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]">
+                <option value="30d">Период: 30 дней</option>
+                <option value="90d">Период: 90 дней</option>
                 <option value="all">Период: весь</option>
               </select>
-              <select value={operationType} onChange={(e) => setOperationType(e.target.value as 'all' | 'income' | 'expense')} className="rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]">
-                <option value="all">Тип операции: все</option>
-                <option value="income">Доходы</option>
-                <option value="expense">Расходы</option>
+              <select value={stage} onChange={(e) => setStage(e.target.value as 'all' | DealStage)} className="rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]">
+                <option value="all">Этап: все</option>
+                {STAGE_ORDER.map((stageId) => (
+                  <option key={stageId} value={stageId}>{STAGE_LABELS[stageId]}</option>
+                ))}
               </select>
-              <select value={manager} onChange={(e) => setManager(e.target.value)} className="rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]">
-                <option value="all">Сотрудник: все</option>
-                {managerOptions.map((m) => <option key={m} value={m}>{m}</option>)}
+              <select value={agent} onChange={(e) => setAgent(e.target.value)} className="rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]">
+                <option value="all">Менеджер: все</option>
+                {agentOptions.map((name) => <option key={name} value={name}>{name}</option>)}
               </select>
             </div>
           </section>
+
           <section className="grid grid-cols-2 gap-2 md:grid-cols-5">
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Доходы</p><p className="text-xl font-normal text-emerald-300">{money.format(kpi.income)} $</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Расходы</p><p className="text-xl font-normal text-red-300">{money.format(kpi.expense)} $</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Комиссии</p><p className="text-xl font-normal text-[color:var(--workspace-text)]">{money.format(kpi.commission)} $</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Выплаты</p><p className="text-xl font-normal text-[color:var(--workspace-text)]">{money.format(kpi.payouts)} $</p></div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3"><p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Результат</p><p className={kpi.result >= 0 ? 'text-xl font-normal text-emerald-300' : 'text-xl font-normal text-red-300'}>{money.format(kpi.result)} $</p></div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
+              <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Сделок</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{filtered.length}</p>
+            </div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
+              <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">В работе</p>
+              <p className="text-xl font-normal text-sky-300">{kpi.active}</p>
+            </div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
+              <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Закрытые</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.completed}</p>
+            </div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
+              <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Комиссия</p>
+              <p className="text-xl font-normal text-[color:var(--gold)]">{money.format(kpi.commission)} $</p>
+            </div>
+            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
+              <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">Средняя</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{money.format(kpi.avgCommission)} $</p>
+            </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
-              <BarChart3 className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Финансовая динамика</h2>
+              <Briefcase className="size-4 text-[color:var(--gold)]" />
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Список сделок</h2>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[780px] border-collapse text-sm">
+              <table className="w-full min-w-[820px] border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-[color:var(--workspace-row-border)] text-left text-[11px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">
-                    <th className="px-2 py-2">Период</th>
-                    <th className="px-2 py-2">Доходы</th>
-                    <th className="px-2 py-2">Расходы</th>
-                    <th className="px-2 py-2">Комиссии</th>
-                    <th className="px-2 py-2">Выплаты</th>
-                    <th className="px-2 py-2">Результат</th>
+                    <th className="px-2 py-2">Клиент / объект</th>
+                    <th className="px-2 py-2">Этап</th>
+                    <th className="px-2 py-2">Тип</th>
+                    <th className="px-2 py-2">Менеджер</th>
+                    <th className="px-2 py-2">Сумма</th>
+                    <th className="px-2 py-2">Комиссия</th>
+                    <th className="px-2 py-2">Обновлено</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filtered.map((row) => {
-                    const result = row.income - row.expense
-                    return (
-                      <tr key={row.period} className="border-b border-[color:var(--workspace-row-border)]">
-                        <td className="px-2 py-2 text-[color:var(--workspace-text)]">{row.period}</td>
-                        <td className="px-2 py-2 text-emerald-300">{money.format(row.income)} $</td>
-                        <td className="px-2 py-2 text-red-300">{money.format(row.expense)} $</td>
-                        <td className="px-2 py-2 text-[color:var(--workspace-text)]">{money.format(row.commission)} $</td>
-                        <td className="px-2 py-2 text-[color:var(--workspace-text)]">{money.format(row.payouts)} $</td>
-                        <td className={result >= 0 ? 'px-2 py-2 text-emerald-300' : 'px-2 py-2 text-red-300'}>
-                          {money.format(result)} $
-                        </td>
-                      </tr>
-                    )
-                  })}
+                  {filtered.map((deal) => (
+                    <tr key={deal.id} className="border-b border-[color:var(--workspace-row-border)]">
+                      <td className="px-2 py-2">
+                        <p className="font-normal text-[color:var(--workspace-text)]">{deal.clientName}</p>
+                        <p className="mt-0.5 text-xs text-[color:var(--workspace-text-muted)]">{deal.propertyAddress}</p>
+                      </td>
+                      <td className="px-2 py-2 text-[color:var(--workspace-text)]">{STAGE_LABELS[deal.stage]}</td>
+                      <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{TYPE_LABEL[deal.type]}</td>
+                      <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{deal.agentName}</td>
+                      <td className="px-2 py-2 text-[color:var(--workspace-text)]">{money.format(deal.price)} $</td>
+                      <td className="px-2 py-2 text-[color:var(--gold)]">{money.format(deal.commission)} $</td>
+                      <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{deal.updatedAt}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
+            {filtered.length === 0 && (
+              <p className="mt-3 text-sm text-[color:var(--workspace-text-muted)]">Нет сделок по выбранным фильтрам.</p>
+            )}
           </section>
+
           <section className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
-                <AlertTriangle className="size-4 text-amber-300" />
-                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Рисковые периоды</h2>
+                <TrendingUp className="size-4 text-[color:var(--gold)]" />
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Комиссия по менеджерам</h2>
               </div>
               <div className="space-y-2">
-                {riskWeeks.map((row) => (
-                  <div key={row.period} className="rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
-                    <p className="text-sm font-normal text-[color:var(--workspace-text)]">{row.period}</p>
-                    <p className="mt-1 text-xs text-[color:var(--workspace-text-muted)]">
-                      Доход: {money.format(row.income)} $ · Расход: {money.format(row.expense)} $
-                    </p>
+                {byAgent.map((row) => (
+                  <div key={row.agent}>
+                    <div className="mb-1 flex items-center justify-between text-xs text-[color:var(--workspace-text-muted)]">
+                      <span>{row.agent}</span>
+                      <span>{row.deals} сдел. · {money.format(row.commission)} $</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-[rgba(255,255,255,0.07)]">
+                      <div className="h-full rounded-full bg-[var(--gold)]" style={{ width: `${Math.round((row.commission / maxAgentCommission) * 100)}%` }} />
+                    </div>
                   </div>
                 ))}
-                {riskWeeks.length === 0 && <p className="text-sm text-[color:var(--workspace-text-muted)]">Рисковых периодов нет.</p>}
               </div>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
               <div className="mb-2 flex items-center gap-2">
-                <TrendingUp className="size-4 text-[color:var(--gold)]" />
-                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Тренд доходов</h2>
+                <BarChart3 className="size-4 text-[color:var(--gold)]" />
+                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Итого по выборке</h2>
               </div>
-              <div className="space-y-2">
-                {filtered.map((row) => (
-                  <div key={`${row.period}-bar`}>
-                    <div className="mb-1 flex items-center justify-between text-xs text-[color:var(--workspace-text-muted)]">
-                      <span>{row.period}</span>
-                      <span>{money.format(row.income)} $</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-[rgba(255,255,255,0.07)]">
-                      <div className="h-full rounded-full bg-[var(--gold)]" style={{ width: `${Math.round((row.income / maxIncome) * 100)}%` }} />
-                    </div>
-                  </div>
-                ))}
+              <div className="space-y-3 text-sm text-[color:var(--workspace-text-muted)]">
+                <p>Объём сделок: <span className="text-[color:var(--workspace-text)]">{money.format(kpi.volume)} $</span></p>
+                <p>Комиссия агентства: <span className="text-[color:var(--gold)]">{money.format(kpi.commission)} $</span></p>
+                <p>В выборке учитываются только сделки, суммы объектов и комиссия агентства.</p>
               </div>
             </div>
           </section>
-
-          <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-            <p className="flex items-center gap-2 text-sm font-normal text-[color:var(--theme-accent-heading)]">
-              <Landmark className="size-4 text-[color:var(--gold)]" />
-              Комментарий
-            </p>
-            <p className="mt-2 text-sm text-[color:var(--workspace-text-muted)]">
-              На текущем UI-этапе отчет показывает структуру таблицы и KPI-блоков; детализация по менеджерам/сделкам подключается после API.
-            </p>
-          </div>
         </div>
       </div>
     </DashboardShell>

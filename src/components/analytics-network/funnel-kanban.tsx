@@ -267,6 +267,7 @@ function FunnelColumnCard({
     const isLeads = variant === "leads";
     const tone = getColumnTone({ boardId, columnId: column.id, isFinalColumn });
     const maxStageCount = Math.max(...column.stages.map((stage) => stage.count), 1);
+    const displayStages = [...column.stages].reverse();
 
     return (
         <div
@@ -283,7 +284,7 @@ function FunnelColumnCard({
             </div>
             <Separator className={cn("my-2", isLeads && "bg-[rgba(229,196,136,0.25)]")} />
             <div className="space-y-2">
-                {column.stages.map((stage) => {
+                {displayStages.map((stage) => {
                     const width = Math.max(6, Math.round((stage.count / maxStageCount) * 100));
                     return (
                         <div
@@ -317,6 +318,5 @@ function FunnelColumnCard({
         </div>
     );
 }
-
 
 

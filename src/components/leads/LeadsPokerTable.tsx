@@ -26,9 +26,9 @@ import type { Lead } from '@/types/leads'
 import { cn } from '@/lib/utils'
 import { LeadDetailPanel } from './LeadDetailPanel'
 
-const IN_PROGRESS = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'in_progress')
-const REJECTION   = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'rejection')
-const SUCCESS     = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'success')
+const IN_PROGRESS = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'in_progress').reverse()
+const REJECTION   = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'rejection').reverse()
+const SUCCESS     = LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === 'success').reverse()
 
 function fmt(iso: string) {
   return new Date(iso).toLocaleString('ru-RU', {
@@ -51,7 +51,7 @@ function PlayingCard({ lead, onClick }: { lead: Lead; onClick: () => void }) {
       {...attributes}
       onClick={onClick}
       className={cn(
-        'v2-card-face relative w-[90px] min-h-[100px] rounded-[14px] px-2 py-2 flex flex-col justify-center cursor-grab active:cursor-grabbing select-none shadow-[0_4px_10px_rgba(0,0,0,0.26)]',
+        'v2-card-face leads-poker-card relative w-[90px] min-h-[100px] rounded-[14px] px-2 py-2 flex flex-col justify-center cursor-grab active:cursor-grabbing select-none shadow-[0_8px_22px_rgba(0,0,0,0.36)]',
         lead.taskOverdue && 'v2-card-face is-critical',
         isDragging && 'opacity-50 scale-105 shadow-[0_8px_24px_rgba(0,0,0,0.4)]',
       )}
@@ -73,7 +73,7 @@ function PlayingCard({ lead, onClick }: { lead: Lead; onClick: () => void }) {
 
 function OverlayCard({ lead }: { lead: Lead }) {
   return (
-    <div className="v2-card-face w-[90px] min-h-[100px] rounded-[14px] px-2 py-2 flex flex-col justify-center pointer-events-none shadow-[0_8px_24px_rgba(0,0,0,0.4)] rotate-2 scale-105">
+    <div className="v2-card-face leads-poker-card w-[90px] min-h-[100px] rounded-[14px] px-2 py-2 flex flex-col justify-center pointer-events-none shadow-[0_12px_30px_rgba(0,0,0,0.48)] rotate-2 scale-105">
       <p className="text-[11px] font-medium leading-tight text-[#2a2318] line-clamp-2">
         {lead.name ?? lead.id}
       </p>
@@ -297,10 +297,10 @@ export function LeadsPokerTable() {
             onChange={(e) => setFilterManager(e.target.value)}
             className="bg-[rgba(0,0,0,0.3)] border border-[color:var(--hub-card-border)] rounded text-[11px]
               text-[color:var(--app-text-muted)] px-2 py-0.5 outline-none cursor-pointer
-              hover:border-[color:var(--hub-card-border-hover)] transition-colors"
+              hover:border-[color:var(--hub-card-border-hover)] transition-colors [color-scheme:dark]"
           >
-            <option value="all">Вся сеть</option>
-            {leadManagers.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            <option value="all" className="bg-[#10281f] text-[#f7e8c6]">Вся сеть</option>
+            {leadManagers.map((m) => <option key={m.id} value={m.id} className="bg-[#10281f] text-[#f7e8c6]">{m.name}</option>)}
           </select>
           <div className="flex-1" />
           <input

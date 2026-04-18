@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { DashboardShell } from '@/components/layout/DashboardShell'
 import { DEALS_MOCK } from '@/data/deals-mock'
 import { formatUsdMillions, formatUsdThousands } from '@/lib/format-currency'
-import { STAGE_LABELS, type Deal, type DealStage, type DealType } from '@/types/deals'
+import { STAGE_LABELS, STAGE_ORDER, SUCCESS_DEAL_STAGE_SET, type Deal, type DealStage, type DealType } from '@/types/deals'
 
 const C = {
   gold: 'var(--gold)',
@@ -65,12 +65,11 @@ export function DealsReportPage() {
   }, [agent, deals, stage, type])
 
   const totalCommission = filtered.reduce((s, d) => s + d.commission, 0)
-  const successStages = new Set(['deal'])
-  const successDeals = filtered.filter((d) => successStages.has(d.stage))
-  const activeDeals = filtered.filter((d) => !successStages.has(d.stage))
+  const successDeals = filtered.filter((d) => SUCCESS_DEAL_STAGE_SET.has(d.stage))
+  const activeDeals = filtered.filter((d) => !SUCCESS_DEAL_STAGE_SET.has(d.stage))
 
   const stuck = useMemo(
-    () => deals.filter((d) => d.stage !== 'deal' && daysSinceUpdate(d.updatedAt) >= 10),
+    () => deals.filter((d) => !SUCCESS_DEAL_STAGE_SET.has(d.stage) && daysSinceUpdate(d.updatedAt) >= 10),
     [deals],
   )
 
@@ -98,9 +97,11 @@ export function DealsReportPage() {
             style={filterSelectStyle}
           >
             <option value="all">Этап: все</option>
-            <option value="showing">{STAGE_LABELS.showing}</option>
-            <option value="deposit">{STAGE_LABELS.deposit}</option>
-            <option value="deal">{STAGE_LABELS.deal}</option>
+            {STAGE_ORDER.map((stageId) => (
+              <option key={stageId} value={stageId}>
+                {STAGE_LABELS[stageId]}
+              </option>
+            ))}
           </select>
           <select
             value={type}

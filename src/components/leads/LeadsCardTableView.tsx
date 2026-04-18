@@ -51,13 +51,13 @@ import "./leads-secret-table.css"
 
 const IN_PROGRESS_STAGES = LEAD_STAGES.filter(
   (stage) => LEAD_STAGE_COLUMN[stage.id] === "in_progress"
-)
+).reverse()
 const REJECTION_STAGES = LEAD_STAGES.filter(
   (stage) => LEAD_STAGE_COLUMN[stage.id] === "rejection"
-)
+).reverse()
 const SUCCESS_STAGES = LEAD_STAGES.filter(
   (stage) => LEAD_STAGE_COLUMN[stage.id] === "success"
-)
+).reverse()
 
 const REJECTION_STAGE_IDS = new Set(
   LEAD_STAGES.filter((stage) => LEAD_STAGE_COLUMN[stage.id] === "rejection").map((stage) => stage.id)
@@ -82,11 +82,6 @@ function getDeckVisualState(stageId: string, leads: Lead[]): "neutral" | "critic
   if (REJECTION_STAGE_IDS.has(stageId)) return "critical"
   if (leads.length === 0) return "neutral"
   return leads.some((lead) => getLeadProblemState(lead) === "neutral") ? "neutral" : "critical"
-}
-
-function managerLabel(managerId: string | null, managerNameById: Record<string, string>): string {
-  if (!managerId) return "Не назначен"
-  return managerNameById[managerId] ?? managerId
 }
 
 function stageTopArcPosition(index: number, total: number): { x: number; y: number } {
@@ -462,13 +457,13 @@ export function LeadsCardTableView({
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="border-[rgba(239,205,142,0.24)] bg-[rgba(24,17,10,0.98)] text-[#f7e8c6]">
-              <SelectItem value="_all">Вся сеть</SelectItem>
+              <SelectItem value="_all" className="text-[#f7e8c6] focus:bg-[rgba(77,53,24,0.82)] focus:text-white">Вся сеть</SelectItem>
               {leadManagers.map((manager) => (
-                <SelectItem key={manager.id} value={manager.id}>
+                <SelectItem key={manager.id} value={manager.id} className="text-[#f7e8c6] focus:bg-[rgba(77,53,24,0.82)] focus:text-white">
                   {manager.name}
                 </SelectItem>
               ))}
-              <SelectItem value="_unassigned">Не назначен</SelectItem>
+              <SelectItem value="_unassigned" className="text-[#f7e8c6] focus:bg-[rgba(77,53,24,0.82)] focus:text-white">Не назначен</SelectItem>
             </SelectContent>
           </Select>
         )}
@@ -815,10 +810,7 @@ export function LeadsCardTableView({
                     <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Задача</span>
                     <span className={cn("text-[13px] font-black leading-none", taskOk ? "text-[#c8f0d8]" : "text-rose-300")}>{taskOk ? "Да" : "Нет"}</span>
                   </div>
-                  <div
-                    className="flex flex-col items-center gap-1"
-                    title={activeLead ? `Ответственный: ${managerLabel(activeLead.managerId, managerNameById)}` : undefined}
-                  >
+                  <div className="flex flex-col items-center gap-1">
                     <UserCheck className={cn("size-6 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]", managerOk ? "text-[#9bf2ce]" : "text-rose-400")} />
                     <span className="text-[9px] uppercase tracking-widest text-[rgba(243,225,188,0.85)] mt-0.5">Менеджер</span>
                     <span className={cn("text-[13px] font-black leading-none", managerOk ? "text-[#c8f0d8]" : "text-rose-300")}>{managerOk ? "Да" : "Нет"}</span>
@@ -836,7 +828,6 @@ export function LeadsCardTableView({
                     <button
                       type="button"
                       className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl border border-[rgba(243,209,139,0.3)] bg-[rgba(18,45,36,0.7)] text-[rgba(243,225,188,0.85)] hover:bg-[rgba(18,65,46,0.9)] hover:border-[rgba(243,225,188,0.5)] transition-colors"
-                      title="Позвонить"
                     >
                       <Phone className="size-4" />
                       <span className="text-[8px] uppercase tracking-widest font-bold">Звонок</span>
@@ -844,7 +835,6 @@ export function LeadsCardTableView({
                     <button
                       type="button"
                       className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl border border-[rgba(243,209,139,0.3)] bg-[rgba(18,45,36,0.7)] text-[rgba(243,225,188,0.85)] hover:bg-[rgba(18,65,46,0.9)] hover:border-[rgba(243,225,188,0.5)] transition-colors"
-                      title="Написать"
                     >
                       <MessageSquare className="size-4" />
                       <span className="text-[8px] uppercase tracking-widest font-bold">Написать</span>
@@ -852,7 +842,6 @@ export function LeadsCardTableView({
                     <button
                       onClick={() => { setHistoryInitialMode("task"); setHistoryOpen(true) }}
                       className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl border border-[rgba(243,209,139,0.3)] bg-[rgba(18,45,36,0.7)] text-[rgba(243,225,188,0.85)] hover:bg-[rgba(18,65,46,0.9)] hover:border-[rgba(243,225,188,0.5)] transition-colors"
-                      title="Поставить задачу"
                     >
                       <ListTodo className="size-4" />
                       <span className="text-[8px] uppercase tracking-widest font-bold">Задача</span>
@@ -995,20 +984,20 @@ export function LeadsCardTableView({
       {wrapWithDnD(tableContent)}
 
       <Dialog open={historyOpen} onOpenChange={(open) => { setHistoryOpen(open); if (!open) setHistoryInitialMode("comment") }}>
-        <DialogContent className="sm:max-w-5xl w-full h-[90vh] max-h-[900px] flex flex-col p-0 border-none bg-slate-50 shadow-2xl overflow-hidden rounded-xl">
-          <DialogHeader className="shrink-0 px-6 py-5 border-b border-slate-200 bg-white flex flex-row items-center justify-between">
+        <DialogContent className="sm:max-w-5xl w-full h-[90vh] max-h-[900px] flex flex-col p-0 border border-emerald-400/25 bg-[#08251d] shadow-2xl overflow-hidden rounded-xl">
+          <DialogHeader className="shrink-0 px-6 py-5 border-b border-emerald-300/20 bg-[#0b2b22] flex flex-row items-center justify-between">
             <div className="flex flex-col gap-1">
-              <DialogTitle className="text-xl font-bold tracking-tight text-slate-900">
+              <DialogTitle className="text-xl font-bold tracking-tight text-[#f4fff7]">
                 Карточка лида
               </DialogTitle>
-              <DialogDescription className="text-sm font-medium text-slate-500">
+              <DialogDescription className="text-sm font-medium text-[#c8e8d8]">
                 {activeLead?.name ? activeLead.name : "Выберите лида"}
               </DialogDescription>
             </div>
 
             {activeLead && !isManager && (
               <div className="flex items-center gap-3 mr-8">
-                <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <span className="text-xs font-semibold uppercase tracking-wide text-[#f1d99d]">
                   Передать:
                 </span>
                 <Select
@@ -1021,13 +1010,13 @@ export function LeadsCardTableView({
                     setTransferConfirm({ newManagerId, newManagerName })
                   }}
                 >
-                  <SelectTrigger className="h-9 w-[220px] bg-white border-slate-200 text-sm">
+                  <SelectTrigger className="h-9 w-[220px] border-emerald-400/35 bg-[#071c16] text-sm text-[#f4fff7]">
                     <SelectValue placeholder="Выберите менеджера" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="unassigned" className="text-slate-500 italic">Выберите менеджера</SelectItem>
+                  <SelectContent className="border-emerald-400/35 bg-[#0b2b22] text-[#f4fff7]">
+                    <SelectItem value="unassigned" className="text-[#c8e8d8] italic focus:bg-emerald-800/60 focus:text-white">Выберите менеджера</SelectItem>
                     {leadManagers.map((mgr) => (
-                      <SelectItem key={mgr.id} value={mgr.id}>
+                      <SelectItem key={mgr.id} value={mgr.id} className="focus:bg-emerald-800/60 focus:text-white">
                         {mgr.name}
                       </SelectItem>
                     ))}
@@ -1036,7 +1025,7 @@ export function LeadsCardTableView({
               </div>
             )}
           </DialogHeader>
-          <div className="flex-1 min-h-0 bg-slate-50/50">
+          <div className="flex-1 min-h-0 bg-[#08251d]">
              <LeadHistoryTimeline leadId={activeLead?.id ?? null} initialInputType={historyInitialMode} />
           </div>
         </DialogContent>

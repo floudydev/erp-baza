@@ -40,7 +40,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { useAuth } from "@/context/AuthContext"
 import { useRolePermissions } from "@/hooks/useRolePermissions"
 import { EisenhowerChips } from "@/components/shared/EisenhowerChips"
@@ -85,18 +84,18 @@ function getEventColorClass(type: LeadEventType) {
     case "stage_change":
     case "buyer_registration":
     case "task_completed":
-      return "text-emerald-600 bg-emerald-50 border-emerald-200"
+      return "text-emerald-100 bg-emerald-800/85 border-emerald-400/50"
     case "task":
     case "task_created":
     case "call":
     case "assign":
-      return "text-amber-600 bg-amber-50 border-amber-200"
+      return "text-amber-100 bg-amber-800/80 border-amber-300/50"
     case "overdue":
-      return "text-rose-600 bg-rose-50 border-rose-200"
+      return "text-rose-100 bg-rose-800/85 border-rose-300/55"
     case "comment":
-      return "text-sky-600 bg-sky-50 border-sky-200"
+      return "text-cyan-100 bg-teal-800/80 border-cyan-300/45"
     default:
-      return "text-slate-500 bg-slate-50 border-slate-200"
+      return "text-slate-100 bg-slate-700/85 border-slate-300/35"
   }
 }
 
@@ -153,7 +152,7 @@ export function LeadHistoryTimeline({
   const [taskEisenhowerImportant, setTaskEisenhowerImportant] = useState<boolean>(false)
 
   // Фильтр: только задачи
-  const [onlyTasks, setOnlyTasks] = useState(false)
+  const [onlyTasks, setOnlyTasks] = useState(true)
 
   // Состояние правки прямо в списке
   const [editingEventId, setEditingEventId] = useState<string | null>(null)
@@ -166,6 +165,9 @@ export function LeadHistoryTimeline({
     if (!leadId) return
     if (!newComment.trim()) return
     if (inputType === 'task' && !taskDeadline.trim()) return
+    const leadForSubmit = inputType === 'task' ? getLeadWithHistory(leadId) : null
+    const effectiveAssignId = taskAssignee || leadForSubmit?.managerId || currentUser?.id || ''
+    if (inputType === 'task' && !effectiveAssignId) return
 
     const now = new Date().toISOString()
 
@@ -175,8 +177,7 @@ export function LeadHistoryTimeline({
     let submitManagerName = authorName
 
     if (inputType === 'task') {
-      const card = leadId ? getLeadWithHistory(leadId) : null
-      const assignId = taskAssignee || card?.managerId || authorId
+      const assignId = effectiveAssignId || authorId
       submitManagerId = assignId
       const mgr = leadManagers?.find((m) => m.id === assignId)
       if (mgr) submitManagerName = mgr.name
@@ -290,8 +291,14 @@ export function LeadHistoryTimeline({
     if (inputType !== 'task' || !leadId) return
     const l = getLeadWithHistory(leadId)
     if (!l) return
-    setTaskAssignee(l.managerId ?? '')
-  }, [inputType, leadId, getLeadWithHistory])
+    setTaskAssignee(l.managerId ?? currentUser?.id ?? '')
+  }, [inputType, leadId, getLeadWithHistory, currentUser?.id])
+
+  const effectiveTaskAssigneeId = taskAssignee || lead?.managerId || currentUser?.id || ''
+  const submitDisabled =
+    inputType === 'task'
+      ? !newComment.trim() || !taskDeadline.trim() || !effectiveTaskAssigneeId
+      : !newComment.trim()
 
   const groupedEvents = useMemo(() => {
     if (!lead || !lead.history) return []
@@ -333,30 +340,30 @@ export function LeadHistoryTimeline({
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0
     }
-  }, [leadId])
+  }, [leadId, groupedEvents.length])
 
   if (!lead) {
     return (
-      <div className="flex h-full items-center justify-center text-slate-400">
+      <div className="flex h-full items-center justify-center bg-[#08251d] text-[#c8e8d8]">
         Выберите лида для просмотра истории
       </div>
     )
   }
 
   return (
-    <div className="flex h-full flex-col bg-white overflow-hidden font-sans">
+    <div className="flex h-full flex-col overflow-hidden bg-[#08251d] font-sans text-[#edf7ef]">
       {/* Scrollable Timeline Area */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-3 md:p-4 scroll-smooth font-sans lead-history-scroll">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_20%_0%,rgba(30,94,68,0.5),transparent_34%),linear-gradient(180deg,#0d3327_0%,#071c16_100%)] p-4 md:p-5 scroll-smooth font-sans lead-history-scroll">
         <div className="mx-auto pb-3">
           {/* Filter toggle */}
           <div className="flex items-center justify-end mb-2">
             <button
               onClick={() => setOnlyTasks((v) => !v)}
               className={cn(
-                "flex items-center gap-1 px-2 py-1 rounded-full text-[9px] font-normal uppercase tracking-wide border transition-colors",
+                "flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-normal uppercase tracking-wide border transition-colors",
                 onlyTasks
-                  ? "bg-amber-100 text-amber-800 border-amber-300"
-                  : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100"
+                  ? "bg-emerald-500/20 text-emerald-100 border-emerald-300/45"
+                  : "bg-black/24 text-[#c8e8d8] border-emerald-800/60 hover:bg-emerald-900/45"
               )}
             >
               <ListFilter className="size-3" />
@@ -366,24 +373,24 @@ export function LeadHistoryTimeline({
 
           <div className="space-y-4">
             {groupedEvents.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-8 text-slate-400">
+              <div className="flex flex-col items-center justify-center py-10 text-[#b6d5c8]">
                 <MessageSquare className="size-7 mb-2 opacity-50" />
-                <p className="text-[11px] font-medium">История пока пуста</p>
-                <p className="text-[10px]">Оставьте первый комментарий ниже</p>
+                <p className="text-sm font-medium">История пока пуста</p>
+                <p className="text-xs">Оставьте первый комментарий ниже</p>
               </div>
             ) : (
               groupedEvents.map((group) => (
                 <div key={group.dateLabel} className="relative">
                   {/* Date header */}
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[11px] font-normal uppercase tracking-widest text-slate-500 shrink-0 sm:text-xs">
+                    <span className="text-sm font-normal uppercase tracking-widest text-[#f1d99d] shrink-0 sm:text-[15px]">
                       {group.dateLabel}
                     </span>
-                    <div className="flex-1 h-px bg-slate-100" />
+                    <div className="flex-1 h-px bg-emerald-300/20" />
                   </div>
 
                   {/* Timeline Line */}
-                  <div className="absolute left-6 md:left-[36px] top-7 bottom-0 w-px bg-gradient-to-b from-slate-200 to-transparent" />
+                  <div className="absolute left-6 md:left-[36px] top-8 bottom-0 w-px bg-gradient-to-b from-emerald-300/45 to-transparent" />
 
                   <div className="space-y-2.5">
                     {group.events.map((event) => {
@@ -392,38 +399,29 @@ export function LeadHistoryTimeline({
                         <div key={event.id} className="relative flex gap-2 md:gap-3 group">
                           {/* Time */}
                           <div className="w-14 pt-1 text-right shrink-0 sm:w-16">
-                            <span className="text-[12px] font-medium text-slate-500 tabular-nums sm:text-[13px]">
+                            <span className="text-[13px] font-medium text-[#c8e8d8] tabular-nums sm:text-sm">
                               {formatTime(event.timestamp)}
                             </span>
                           </div>
 
                           {/* Icon */}
                           <div className="relative z-10 mt-0.5 flex items-center justify-center">
-                            <TooltipProvider delayDuration={100}>
-                              <Tooltip>
-                                <TooltipTrigger asChild>
-                                  <div className={cn(
-                                    "flex size-6 items-center justify-center rounded-full border bg-white shadow-sm ring-2 ring-white transition-all duration-300 group-hover:scale-110 [&>svg]:size-3",
-                                    getEventColorClass(event.type)
-                                  )}>
-                                    {getEventIcon(event.type)}
-                                  </div>
-                                </TooltipTrigger>
-                                <TooltipContent side="right" className="font-normal px-2 py-0.5 text-[10px]">
-                                  {getEventTypeName(event.type)}
-                                </TooltipContent>
-                              </Tooltip>
-                            </TooltipProvider>
+                            <div className={cn(
+                              "flex size-8 items-center justify-center rounded-full border shadow-[0_8px_18px_rgba(0,0,0,0.34)] ring-2 ring-[#08251d] transition-all duration-300 group-hover:scale-105 [&>svg]:size-4",
+                              getEventColorClass(event.type)
+                            )}>
+                              {getEventIcon(event.type)}
+                            </div>
                           </div>
 
                           {/* Content */}
                           <div className="flex-1 min-w-0 pt-0 pb-0.5">
-                            <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm transition-all hover:border-slate-300 hover:shadow-md">
+                            <div className="rounded-lg border border-emerald-400/22 bg-[#113b2e]/92 px-4 py-3 shadow-[0_10px_26px_rgba(0,0,0,0.24)] transition-all hover:border-emerald-300/45 hover:bg-[#164a39]">
                               <div className="flex items-start justify-between mb-1 gap-1">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <span className={cn(
-                                    "text-[10px] font-normal truncate",
-                                    event.type === 'overdue' ? "text-rose-600" : "text-slate-900"
+                                    "text-[12px] font-normal truncate",
+                                    event.type === 'overdue' ? "text-rose-200" : "text-[#f4fff7]"
                                   )}>
                                     {event.type === 'overdue'
                                       ? 'Просрочка!'
@@ -432,8 +430,8 @@ export function LeadHistoryTimeline({
                                         : event.authorName}
                                   </span>
                                   <span className={cn(
-                                    "text-[8px] uppercase tracking-wider font-normal shrink-0 bg-slate-100 px-1.5 py-0.5 rounded",
-                                    event.type === 'overdue' ? "text-rose-600 bg-rose-50 border-rose-100 border" : "text-slate-500"
+                                    "text-[10px] uppercase tracking-wider font-normal shrink-0 px-2 py-0.5 rounded border",
+                                    event.type === 'overdue' ? "text-rose-100 bg-rose-500/18 border-rose-300/35" : "text-[#dcefe6] bg-emerald-950/45 border-emerald-300/18"
                                   )}>
                                     {getEventTypeName(event.type)}
                                   </span>
@@ -442,7 +440,7 @@ export function LeadHistoryTimeline({
                                 {(event.type === 'comment' || event.type === 'task' || event.type === 'task_created') && (
                                   <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
-                                      <Button variant="ghost" size="icon" className="h-5 w-5 text-slate-400 hover:text-slate-600">
+                                      <Button variant="ghost" size="icon" className="h-6 w-6 text-[#b7d7c6] hover:bg-emerald-950/50 hover:text-white">
                                         <MoreHorizontal className="size-3" />
                                       </Button>
                                     </DropdownMenuTrigger>
@@ -472,17 +470,17 @@ export function LeadHistoryTimeline({
                               </div>
 
                               {isEditing ? (
-                                <div className="space-y-1.5 mt-0.5">
+                                <div className="space-y-2 mt-1">
                                   <Input
                                     value={editTaskName}
                                     onChange={(e) => setEditTaskName(e.target.value)}
                                     onKeyDown={(e) => { if (e.key === 'Enter') handleSaveEdit(event) }}
                                     placeholder="Название задачи"
-                                    className="text-[11px] h-7"
+                                    className="h-8 border-emerald-400/35 bg-[#08251d] text-sm text-[#f4fff7]"
                                     autoFocus
                                   />
                                   <div>
-                                    <p className="text-[9px] uppercase text-slate-500 font-normal tracking-wide mb-1">Срочность и важность</p>
+                                    <p className="text-[11px] uppercase text-[#c8e8d8] font-normal tracking-wide mb-1">Срочность и важность</p>
                                     <EisenhowerChips
                                       urgent={editEisenhowerUrgent}
                                       important={editEisenhowerImportant}
@@ -491,12 +489,12 @@ export function LeadHistoryTimeline({
                                     />
                                   </div>
                                   <div className="flex items-center gap-1.5">
-                                    <span className="text-[9px] uppercase text-slate-500 font-normal tracking-wide shrink-0">Срок:</span>
+                                    <span className="text-[11px] uppercase text-[#c8e8d8] font-normal tracking-wide shrink-0">Срок:</span>
                                     <input
                                       type="datetime-local"
                                       value={editDeadline}
                                       onChange={(e) => setEditDeadline(e.target.value)}
-                                      className="h-7 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] text-slate-700 shadow-sm focus:outline-none focus:ring-1 focus:ring-slate-300"
+                                      className="h-8 rounded-md border border-emerald-400/35 bg-[#08251d] px-2 py-0.5 text-xs text-[#f4fff7] shadow-sm [color-scheme:dark] focus:outline-none focus:ring-1 focus:ring-emerald-300/50"
                                     />
                                   </div>
                                   <div className="flex items-center gap-1.5 pt-0.5">
@@ -509,10 +507,10 @@ export function LeadHistoryTimeline({
                                   </div>
                                 </div>
                               ) : (
-                                <div className="text-[11px] text-slate-700 leading-snug">
+                                <div className="text-sm text-[#d8efe4] leading-relaxed">
                                   {event.type === 'stage_change' ? (
                                     <span>
-                                      → <span className="font-normal text-slate-900">{
+                                      → <span className="font-normal text-[#f6fff8]">{
                                         LEAD_STAGES.find(s => s.id === event.payload.toStage)?.name
                                         || event.payload.toStageName
                                         || event.payload.toStage
@@ -520,13 +518,13 @@ export function LeadHistoryTimeline({
                                     </span>
                                   ) : event.type === 'assign' ? (
                                     <span>
-                                      Менеджер: <span className="font-normal text-slate-900">{event.payload.managerName}</span>
+                                      Менеджер: <span className="font-normal text-[#f6fff8]">{event.payload.managerName}</span>
                                     </span>
                                   ) : event.type === 'created' ? (
                                     <span>Лид поступил в систему</span>
                                   ) : event.type === 'task_created' ? (
                                     <div className="space-y-1.5">
-                                      <span className="text-slate-900 font-medium">{event.payload.taskName}</span>
+                                      <span className="text-[#f6fff8] font-medium">{event.payload.taskName}</span>
                                       {(event.payload.eisenhowerUrgent !== undefined || event.payload.eisenhowerImportant !== undefined) && (
                                         <EisenhowerChips
                                           readOnly
@@ -535,18 +533,18 @@ export function LeadHistoryTimeline({
                                         />
                                       )}
                                       {event.payload.deadline && (
-                                        <div className="flex items-center gap-1 text-[9px] font-medium text-amber-700 bg-amber-50 w-fit px-2 py-0.5 rounded border border-amber-200">
+                                        <div className="flex items-center gap-1 text-xs font-medium text-amber-100 bg-amber-500/18 w-fit px-2 py-1 rounded border border-amber-300/35">
                                           <Clock className="size-3" />
                                           <span>Срок: {formatDateHeader(event.payload.deadline)}, {formatTime(event.payload.deadline)}</span>
                                         </div>
                                       )}
                                     </div>
                                   ) : event.type === 'task_completed' ? (
-                                    <span className="text-slate-500 line-through decoration-2 decoration-slate-500/80 [text-decoration-thickness:2px]">
+                                    <span className="font-semibold text-[#d4e5dc] line-through decoration-rose-300 decoration-[3px]">
                                       {event.payload.taskName}
                                     </span>
                                   ) : event.type === 'overdue' ? (
-                                    <span className="text-rose-600 font-medium">
+                                    <span className="text-rose-200 font-medium">
                                       {event.payload.comment}
                                     </span>
                                   ) : (
@@ -569,8 +567,8 @@ export function LeadHistoryTimeline({
 
       {/* Input bar — comment by default, task form replaces it on toggle */}
       <div className={cn(
-        "shrink-0 border-t bg-white px-3 z-20",
-        inputType === "task" ? "border-amber-200 py-2" : "border-slate-200 py-1.5"
+        "shrink-0 border-t bg-[#0b2b22] px-4 z-20 shadow-[0_-12px_28px_rgba(0,0,0,0.2)]",
+        inputType === "task" ? "border-amber-300/30 py-3" : "border-emerald-300/20 py-2"
       )}>
         {inputType === "comment" ? (
           <div className="flex items-center gap-1.5">
@@ -580,19 +578,20 @@ export function LeadHistoryTimeline({
                 onChange={(e) => setNewComment(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) handleAddEvent() }}
                 placeholder="Комментарий..."
-                className="w-full h-7 rounded-lg border-slate-200 bg-slate-50 px-3 py-1 pr-8 text-[11px] text-slate-900 placeholder:text-slate-400 focus-visible:ring-1 focus-visible:ring-slate-300"
+                className="w-full h-9 rounded-lg border-emerald-400/25 bg-[#071c16] px-3 py-1 pr-10 text-sm text-[#f4fff7] placeholder:text-[#91b9a5] focus-visible:ring-1 focus-visible:ring-emerald-300/50"
               />
               <Button
                 size="sm"
                 onClick={handleAddEvent}
-                className="absolute right-0.5 top-0.5 h-6 w-6 rounded-full p-0 flex items-center justify-center bg-emerald-500 text-white hover:bg-emerald-600 shadow-sm"
+                disabled={submitDisabled}
+                className="absolute right-1 top-1 h-7 w-7 rounded-full p-0 flex items-center justify-center bg-emerald-500 text-white hover:bg-emerald-400 shadow-sm disabled:cursor-not-allowed disabled:bg-emerald-900 disabled:text-emerald-300/40"
               >
                 <Send className="size-3 ml-px" />
               </Button>
             </div>
             <button
               onClick={() => { setInputType("task"); if (!taskDeadline) setTaskDeadline(getDefaultDeadline()) }}
-              className="shrink-0 flex items-center gap-1 px-2 py-1.5 rounded-lg text-[9px] font-normal uppercase tracking-wide border border-slate-200 bg-slate-50 text-slate-500 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-colors"
+              className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-lg text-[11px] font-normal uppercase tracking-wide border border-amber-300/25 bg-amber-500/12 text-amber-100 hover:bg-amber-500/18 hover:border-amber-300/45 transition-colors"
             >
               <Plus className="size-3" />
               Задача
@@ -606,42 +605,43 @@ export function LeadHistoryTimeline({
                 onChange={(e) => setNewComment(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) handleAddEvent() }}
                 placeholder="Опишите задачу..."
-                className="flex-1 h-7 rounded-lg border-amber-200 bg-amber-50/40 px-3 py-1 text-[11px] text-slate-900 placeholder:text-slate-400 focus-visible:ring-1 focus-visible:ring-amber-300"
+                className="flex-1 h-9 rounded-lg border-amber-300/30 bg-[#071c16] px-3 py-1 text-sm text-[#f4fff7] placeholder:text-[#91b9a5] focus-visible:ring-1 focus-visible:ring-amber-300/60"
                 autoFocus
               />
               <Button
                 size="sm"
                 onClick={handleAddEvent}
-                className="shrink-0 h-7 px-3 text-[9px] font-normal uppercase tracking-wide bg-amber-500 text-white hover:bg-amber-600 rounded-lg"
+                disabled={submitDisabled}
+                className="shrink-0 h-9 px-4 text-[11px] font-normal uppercase tracking-wide bg-amber-500 text-[#1f1605] hover:bg-amber-400 rounded-lg disabled:cursor-not-allowed disabled:bg-amber-900/50 disabled:text-amber-100/35"
               >
                 <Send className="size-3 mr-1" />
                 Задача
               </Button>
               <button
                 onClick={() => setInputType("comment")}
-                className="shrink-0 h-7 w-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                className="shrink-0 h-9 w-9 flex items-center justify-center rounded-lg text-[#c8e8d8] hover:text-white hover:bg-emerald-900/50 transition-colors"
               >✕</button>
             </div>
             <div className="flex w-full flex-wrap items-center gap-2.5">
               {!isManager && (
                 <Select value={taskAssignee || undefined} onValueChange={setTaskAssignee}>
-                  <SelectTrigger className="h-8 min-w-[min(30vw,260px)] max-w-full border-slate-300 bg-white text-[12px] font-normal text-slate-900 shadow-sm">
+                  <SelectTrigger className="h-10 min-w-[min(30vw,320px)] max-w-full border-emerald-400/35 bg-[#071c16] text-sm font-normal text-[#f4fff7] shadow-sm">
                     <SelectValue placeholder="Исполнитель" />
                   </SelectTrigger>
-                  <SelectContent className="max-h-72 border-slate-200 bg-white text-slate-900">
+                  <SelectContent className="max-h-72 border-emerald-400/35 bg-[#0b2b22] text-[#f4fff7]">
                     {leadManagers?.map(mgr => (
-                      <SelectItem key={mgr.id} value={mgr.id}>{mgr.name}</SelectItem>
+                      <SelectItem key={mgr.id} value={mgr.id} className="focus:bg-emerald-800/60 focus:text-white">{mgr.name}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               )}
-              <div className="flex min-w-[min(30vw,280px)] max-w-full flex-1 flex-col gap-0.5 sm:min-w-[200px]">
-                <span className="text-[10px] font-normal uppercase tracking-wide text-slate-600">Срок выполнения</span>
+              <div className="flex min-w-[min(30vw,360px)] max-w-full flex-1 flex-col gap-1 sm:min-w-[280px]">
+                <span className="text-xs font-normal uppercase tracking-wide text-[#f1d99d]">Срок выполнения</span>
                 <input
                   type="datetime-local"
                   value={taskDeadline}
                   onChange={(e) => setTaskDeadline(e.target.value)}
-                  className="h-8 w-full rounded-md border border-slate-300 bg-white px-2 text-[12px] text-slate-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-300/80"
+                  className="h-10 w-full rounded-md border border-emerald-400/35 bg-[#071c16] px-3 text-sm text-[#f4fff7] shadow-sm [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-amber-300/70"
                 />
               </div>
               <EisenhowerChips

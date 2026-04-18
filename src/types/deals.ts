@@ -4,6 +4,10 @@ export type DealStage =
   | 'showing'      // Показ
   | 'deposit'      // Задаток получен
   | 'deal'         // Заключен договор
+  | 'golden'       // Золотой фонд
+  | 'check_in'     // Узнал как дела
+  | 'referral'     // Взять рекомендацию
+  | 'new_deals'    // Выявление потребности о новых сделках
 
 export type DealType = 'primary' | 'secondary'
 
@@ -56,10 +60,32 @@ export const STAGE_LABELS: Record<DealStage, string> = {
   showing:   'Показ',
   deposit:   'Задаток получен',
   deal:      'Заключен договор',
+  golden:    'Золотой фонд',
+  check_in:  'Узнал как дела',
+  referral:  'Взять рекомендацию',
+  new_deals: 'Выявление потребности о новых сделках',
 }
 
 export const STAGE_ORDER: DealStage[] = [
   'showing',
   'deposit',
   'deal',
+  'golden',
+  'check_in',
+  'referral',
+  'new_deals',
 ]
+
+export const POST_SALE_STAGES: readonly DealStage[] = [
+  'golden',
+  'check_in',
+  'referral',
+  'new_deals',
+]
+
+export const SUCCESS_DEAL_STAGES: readonly DealStage[] = [
+  'deal',
+  ...POST_SALE_STAGES,
+]
+
+export const SUCCESS_DEAL_STAGE_SET = new Set<DealStage>(SUCCESS_DEAL_STAGES)

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   X,
   MessageSquare,
@@ -86,16 +86,16 @@ const EVENT_ICON: Record<LeadEventType, React.ReactNode> = {
 }
 
 const EVENT_COLOR: Record<LeadEventType, string> = {
-  created: 'bg-emerald-100 text-emerald-600 border-emerald-200',
-  stage_change: 'bg-blue-100 text-blue-600 border-blue-200',
-  comment: 'bg-slate-100 text-slate-500 border-slate-200',
-  buyer_registration: 'bg-amber-100 text-amber-600 border-amber-200',
-  call: 'bg-violet-100 text-violet-600 border-violet-200',
-  task: 'bg-teal-100 text-teal-600 border-teal-200',
-  task_created: 'bg-teal-100 text-teal-600 border-teal-200',
-  task_completed: 'bg-emerald-100 text-emerald-600 border-emerald-200',
-  overdue: 'bg-rose-100 text-rose-600 border-rose-200',
-  assign: 'bg-orange-100 text-orange-600 border-orange-200',
+  created: 'bg-emerald-800 text-emerald-100 border-emerald-400/50',
+  stage_change: 'bg-teal-800 text-teal-100 border-teal-300/45',
+  comment: 'bg-slate-700 text-slate-100 border-slate-300/35',
+  buyer_registration: 'bg-amber-800 text-amber-100 border-amber-300/50',
+  call: 'bg-cyan-800 text-cyan-100 border-cyan-300/45',
+  task: 'bg-teal-800 text-teal-100 border-teal-300/45',
+  task_created: 'bg-teal-800 text-teal-100 border-teal-300/45',
+  task_completed: 'bg-emerald-800 text-emerald-100 border-emerald-400/50',
+  overdue: 'bg-rose-800 text-rose-100 border-rose-300/55',
+  assign: 'bg-amber-800 text-amber-100 border-amber-300/50',
 }
 
 function formatDate(iso: string) {
@@ -149,10 +149,14 @@ export function LeadDetailPanel({
   }
 
   const history = leadWithHistory?.history ?? []
+  const sortedHistory = useMemo(
+    () => [...history].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()),
+    [history],
+  )
   const registrations = leadWithHistory?.registrations ?? []
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="lead-detail-panel-dark flex h-full flex-col bg-[#08251d] text-[#edf7ef]">
       {/* Header */}
       <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-5">
         <div className="min-w-0">
@@ -257,7 +261,7 @@ export function LeadDetailPanel({
           </p>
         )}
 
-        {[...history].map((event) => (
+        {sortedHistory.map((event) => (
           <div key={event.id} className="flex gap-3">
             <div className="flex flex-col items-center">
               <span className={cn(
@@ -335,7 +339,7 @@ export function LeadDetailPanel({
                 </div>
               )}
               {event.type === 'task_completed' && (
-                <p className="text-sm text-slate-500 line-through decoration-2 decoration-slate-400 [text-decoration-thickness:2px]">
+                <p className="text-base font-semibold text-[#d4e5dc] line-through decoration-rose-300 decoration-[3px]">
                   {event.payload.taskName}
                 </p>
               )}

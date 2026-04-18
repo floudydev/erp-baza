@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTheme } from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
@@ -6,6 +7,7 @@ import { DashboardAppRail } from '@/components/layout/DashboardAppRail'
 import { DashboardTopHeader } from '@/components/layout/DashboardTopHeader'
 import { DashboardRouteGuard } from '@/components/layout/DashboardRouteGuard'
 import { WorkspaceDeskScreenProvider } from '@/context/WorkspaceDeskScreenContext'
+import { rememberDashboardRoute } from '@/lib/dashboard-route-history'
 
 export default function App() {
   const { isFeltStyle } = useTheme()
@@ -14,6 +16,10 @@ export default function App() {
   const isPokerRoute = location.pathname === '/dashboard/leads/poker'
   const isNewBuildRegistrationsRoute = location.pathname === '/dashboard/new-buildings/registration'
   const isStretchRoute = isPokerRoute || isNewBuildRegistrationsRoute
+
+  useEffect(() => {
+    rememberDashboardRoute(location.pathname, location.search)
+  }, [location.pathname, location.search])
 
   return (
     <SidebarRailProvider>

@@ -47,7 +47,9 @@ const COLS: ColDef[] = [
   { id: 'success',     name: 'Золотой фонд', accent: 'border-amber-500',   badge: 'bg-amber-500 text-amber-950' },
 ]
 
-function stagesOf(c: FunnelColumnId) { return LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === c) }
+function stagesOf(c: FunnelColumnId) {
+  return LEAD_STAGES.filter((s) => LEAD_STAGE_COLUMN[s.id] === c).reverse()
+}
 
 function deckLayers(count: number): number {
   if (count >= 7) return 3

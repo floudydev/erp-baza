@@ -1,68 +1,53 @@
 import { useMemo, useState } from 'react'
-import { AlertTriangle, ArrowDownCircle, ArrowUpCircle, Filter, Wallet } from 'lucide-react'
+import { Briefcase, Filter, Wallet } from 'lucide-react'
 import { DashboardShell } from '@/components/layout/DashboardShell'
+import { DEALS_MOCK } from '@/data/deals-mock'
+import { STAGE_LABELS, STAGE_ORDER, SUCCESS_DEAL_STAGE_SET, type Deal, type DealStage, type DealType } from '@/types/deals'
 
-type FinanceOp = {
-  id: string
-  date: string
-  type: 'income' | 'expense'
-  category: string
-  amount: number
-  note: string
-  manager: string
-  status: 'posted' | 'pending'
-}
-
-const FINANCE_OPS_SEED: FinanceOp[] = [
-  { id: 'fo-1', date: '2026-04-07', type: 'income', category: 'Комиссия по сделке', amount: 312000, note: 'Сделка deal-12', manager: 'Анна Первичкина', status: 'posted' },
-  { id: 'fo-2', date: '2026-04-06', type: 'expense', category: 'Маркетинг', amount: 118000, note: 'Трафик по лидам', manager: 'Дмитрий Коваль', status: 'posted' },
-  { id: 'fo-3', date: '2026-04-06', type: 'income', category: 'Аванс партнёра', amount: 145000, note: 'Первичный рынок', manager: 'Анна Первичкина', status: 'pending' },
-  { id: 'fo-4', date: '2026-04-05', type: 'expense', category: 'Операционные', amount: 51000, note: 'Офис и сервисы', manager: 'Лариса Морозова', status: 'posted' },
-  { id: 'fo-5', date: '2026-04-05', type: 'income', category: 'Комиссия по сделке', amount: 286000, note: 'Сделка deal-6', manager: 'Дмитрий Коваль', status: 'posted' },
-  { id: 'fo-6', date: '2026-04-04', type: 'expense', category: 'Выплаты агентам', amount: 164000, note: 'Период 01–31.03', manager: 'Анна Первичкина', status: 'posted' },
-  { id: 'fo-7', date: '2026-04-04', type: 'income', category: 'Консультации', amount: 48000, note: 'Юр. сопровождение', manager: 'Лариса Морозова', status: 'posted' },
-  { id: 'fo-8', date: '2026-04-03', type: 'expense', category: 'MLS и подписки', amount: 22000, note: 'Квартальное продление', manager: 'Дмитрий Коваль', status: 'posted' },
-  { id: 'fo-9', date: '2026-04-03', type: 'income', category: 'Комиссия по сделке', amount: 198000, note: 'Аренда коммерция', manager: 'Анна Первичкина', status: 'pending' },
-  { id: 'fo-10', date: '2026-04-02', type: 'expense', category: 'Обучение', amount: 36000, note: 'Курс для новичков', manager: 'Лариса Морозова', status: 'posted' },
-  { id: 'fo-11', date: '2026-04-01', type: 'income', category: 'Комиссия по сделке', amount: 421000, note: 'Новостройка, эскроу', manager: 'Дмитрий Коваль', status: 'posted' },
-  { id: 'fo-12', date: '2026-04-01', type: 'expense', category: 'Налоги и взносы', amount: 87000, note: 'Аванс по кварталу', manager: 'Анна Первичкина', status: 'pending' },
-]
+const DEALS_STORAGE_KEY = 'agency-new.deals.kanban'
 
 const money = new Intl.NumberFormat('ru-RU')
 
-export default function FinancePanelPage() {
-  const [ops, setOps] = useState<FinanceOp[]>(() => [...FINANCE_OPS_SEED])
-  const [typeFilter, setTypeFilter] = useState<'all' | 'income' | 'expense'>('all')
-  const [manager, setManager] = useState<string>('all')
-  const [pendingOnly, setPendingOnly] = useState(false)
+const TYPE_LABEL: Record<DealType, string> = {
+  primary: 'Первичка',
+  secondary: 'Вторичка',
+}
 
-  const managerOptions = useMemo(() => Array.from(new Set(ops.map((o) => o.manager))).sort(), [ops])
-
-  const postOperation = (id: string) => {
-    setOps((prev) => prev.map((o) => (o.id === id ? { ...o, status: 'posted' } : o)))
+function readDealsSnapshot(): Deal[] {
+  if (typeof window === 'undefined') return DEALS_MOCK
+  try {
+    const raw = window.localStorage.getItem(DEALS_STORAGE_KEY)
+    if (!raw) return DEALS_MOCK
+    const parsed = JSON.parse(raw) as unknown
+    return Array.isArray(parsed) ? (parsed as Deal[]) : DEALS_MOCK
+  } catch {
+    return DEALS_MOCK
   }
+}
+
+export default function FinancePanelPage() {
+  const deals = useMemo(() => readDealsSnapshot(), [])
+  const [stage, setStage] = useState<'all' | DealStage>('all')
+  const [type, setType] = useState<'all' | DealType>('all')
 
   const filtered = useMemo(() => {
-    let rows = [...ops]
-    if (typeFilter !== 'all') rows = rows.filter((o) => o.type === typeFilter)
-    if (manager !== 'all') rows = rows.filter((o) => o.manager === manager)
-    if (pendingOnly) rows = rows.filter((o) => o.status === 'pending')
-    return rows.sort((a, b) => b.date.localeCompare(a.date))
-  }, [manager, ops, pendingOnly, typeFilter])
+    let rows = [...deals]
+    if (stage !== 'all') rows = rows.filter((deal) => deal.stage === stage)
+    if (type !== 'all') rows = rows.filter((deal) => deal.type === type)
+    return rows
+  }, [deals, stage, type])
 
   const kpi = useMemo(() => {
-    const income = filtered.filter((o) => o.type === 'income').reduce((s, o) => s + o.amount, 0)
-    const expense = filtered.filter((o) => o.type === 'expense').reduce((s, o) => s + o.amount, 0)
-    const pendingIn = ops.filter((o) => o.status === 'pending' && o.type === 'income').reduce((s, o) => s + o.amount, 0)
-    const pendingOut = ops.filter((o) => o.status === 'pending' && o.type === 'expense').reduce((s, o) => s + o.amount, 0)
-    const postedIncome = ops.filter((o) => o.type === 'income' && o.status === 'posted').reduce((s, o) => s + o.amount, 0)
-    const postedExpense = ops.filter((o) => o.type === 'expense' && o.status === 'posted').reduce((s, o) => s + o.amount, 0)
-    return { income, expense, balance: income - expense, pendingIn, pendingOut, postedIncome, postedExpense }
-  }, [filtered, ops])
+    const active = filtered.filter((deal) => !SUCCESS_DEAL_STAGE_SET.has(deal.stage)).length
+    const completed = filtered.length - active
+    const commission = filtered.reduce((sum, deal) => sum + deal.commission, 0)
+    const volume = filtered.reduce((sum, deal) => sum + deal.price, 0)
+    return { active, completed, commission, volume }
+  }, [filtered])
 
-  const pendingQueue = useMemo(
-    () => ops.filter((o) => o.status === 'pending').sort((a, b) => b.date.localeCompare(a.date)),
-    [ops],
+  const latestDeals = useMemo(
+    () => [...filtered].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 8),
+    [filtered],
   )
 
   return (
@@ -70,13 +55,9 @@ export default function FinancePanelPage() {
       <div className="min-h-0 flex-1 overflow-y-auto p-6">
         <div className="mx-auto w-full max-w-6xl space-y-4">
           <div>
-            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Панель управления финансами</h1>
+            <h1 className="text-xl font-normal text-[color:var(--theme-accent-heading)]">Сделки и комиссии</h1>
             <p className="mt-1 text-sm text-[color:var(--app-text-muted)]">
-              Операции, проводки и очередь на подтверждение в одном контуре.
-            </p>
-            <p className="mt-2 rounded-md border border-[color:var(--workspace-row-border)] bg-[rgba(59,130,246,0.08)] px-3 py-2 text-xs leading-relaxed text-[color:var(--workspace-text-muted)]">
-              Набор данных демонстрационный. Кнопка «Провести» меняет статус локально; синхронизация с бухучётом и REST
-              проводок подключается на бэкенде.
+              Короткий экран по текущим сделкам: этап, сумма объекта и комиссия агентства.
             </p>
           </div>
 
@@ -85,166 +66,77 @@ export default function FinancePanelPage() {
               <Filter className="size-4 text-[color:var(--gold)]" />
               <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фильтры</h2>
             </div>
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
               <select
-                value={typeFilter}
-                onChange={(e) => setTypeFilter(e.target.value as 'all' | 'income' | 'expense')}
-                className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-2 text-sm text-[color:var(--workspace-text)]"
+                value={stage}
+                onChange={(e) => setStage(e.target.value as 'all' | DealStage)}
+                className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]"
               >
-                <option value="all">Тип: все операции</option>
-                <option value="income">Только доходы</option>
-                <option value="expense">Только расходы</option>
-              </select>
-              <select
-                value={manager}
-                onChange={(e) => setManager(e.target.value)}
-                className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-2 text-sm text-[color:var(--workspace-text)]"
-              >
-                <option value="all">Ответственный: все</option>
-                {managerOptions.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
+                <option value="all">Этап: все</option>
+                {STAGE_ORDER.map((stageId) => (
+                  <option key={stageId} value={stageId}>{STAGE_LABELS[stageId]}</option>
                 ))}
               </select>
-              <label className="flex cursor-pointer items-center gap-2 rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-2 text-sm text-[color:var(--workspace-text)]">
-                <input type="checkbox" checked={pendingOnly} onChange={(e) => setPendingOnly(e.target.checked)} className="rounded border-[var(--workspace-row-border)]" />
-                Только ожидают проводки
-              </label>
+              <select
+                value={type}
+                onChange={(e) => setType(e.target.value as 'all' | DealType)}
+                className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-2 py-2 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]"
+              >
+                <option value="all">Тип: все</option>
+                <option value="primary">{TYPE_LABEL.primary}</option>
+                <option value="secondary">{TYPE_LABEL.secondary}</option>
+              </select>
             </div>
           </section>
 
-          <section className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+          <section className="grid grid-cols-2 gap-2 md:grid-cols-4">
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Доходы (фильтр)</p>
-              <p className="text-xl font-normal text-emerald-400">{money.format(kpi.income)} $</p>
+              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Сделок</p>
+              <p className="text-xl font-normal text-[color:var(--workspace-text)]">{filtered.length}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Расходы (фильтр)</p>
-              <p className="text-xl font-normal text-red-400">{money.format(kpi.expense)} $</p>
+              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Активные</p>
+              <p className="text-xl font-normal text-sky-300">{kpi.active}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Сальдо (фильтр)</p>
-              <p className={kpi.balance >= 0 ? 'text-xl font-normal text-[color:var(--theme-accent-heading)]' : 'text-xl font-normal text-red-300'}>
-                {money.format(kpi.balance)} $
-              </p>
+              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Закрытые</p>
+              <p className="text-xl font-normal text-emerald-300">{kpi.completed}</p>
             </div>
             <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">К проводке +</p>
-              <p className="text-xl font-normal text-amber-300">{money.format(kpi.pendingIn)} $</p>
-            </div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">К проводке −</p>
-              <p className="text-xl font-normal text-amber-300">{money.format(kpi.pendingOut)} $</p>
-            </div>
-            <div className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Итого проведено</p>
-              <p className="text-xs text-[color:var(--workspace-text-muted)]">
-                +{money.format(kpi.postedIncome)} / −{money.format(kpi.postedExpense)} $
-              </p>
+              <p className="text-[10px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">Комиссия</p>
+              <p className="text-xl font-normal text-[color:var(--gold)]">{money.format(kpi.commission)} $</p>
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
             <div className="mb-3 flex items-center gap-2">
-              <Wallet className="size-4 text-[color:var(--gold)]" />
-              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Журнал операций</h2>
+              <Briefcase className="size-4 text-[color:var(--gold)]" />
+              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Ближайшие сделки</h2>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[800px] border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-[color:var(--workspace-row-border)] text-left text-[11px] uppercase tracking-wide text-[color:var(--app-text-subtle)]">
-                    <th className="px-2 py-2">Дата</th>
-                    <th className="px-2 py-2">Тип</th>
-                    <th className="px-2 py-2">Категория</th>
-                    <th className="px-2 py-2">Сумма</th>
-                    <th className="px-2 py-2">Ответственный</th>
-                    <th className="px-2 py-2">Статус</th>
-                    <th className="px-2 py-2 w-[140px]">Действие</th>
-                    <th className="px-2 py-2">Комментарий</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.map((op) => (
-                    <tr key={op.id} className="border-b border-[color:var(--workspace-row-border)]">
-                      <td className="px-2 py-2 text-[color:var(--workspace-text)]">{op.date}</td>
-                      <td className="px-2 py-2">
-                        <span className="inline-flex items-center gap-1">
-                          {op.type === 'income' ? (
-                            <ArrowUpCircle className="size-3.5 text-emerald-300" />
-                          ) : (
-                            <ArrowDownCircle className="size-3.5 text-red-300" />
-                          )}
-                          <span className={op.type === 'income' ? 'text-emerald-300' : 'text-red-300'}>
-                            {op.type === 'income' ? 'Доход' : 'Расход'}
-                          </span>
-                        </span>
-                      </td>
-                      <td className="px-2 py-2 font-medium text-[color:var(--workspace-text)]">{op.category}</td>
-                      <td className={op.type === 'income' ? 'px-2 py-2 font-normal text-emerald-300' : 'px-2 py-2 font-normal text-red-300'}>
-                        {op.type === 'income' ? '+' : '−'} {money.format(op.amount)} $
-                      </td>
-                      <td className="px-2 py-2 text-[color:var(--workspace-text-muted)]">{op.manager}</td>
-                      <td className="px-2 py-2">
-                        <span className={op.status === 'posted' ? 'text-[color:var(--workspace-text-muted)]' : 'text-amber-300'}>
-                          {op.status === 'posted' ? 'Проведено' : 'Ожидает'}
-                        </span>
-                      </td>
-                      <td className="px-2 py-2">
-                        {op.status === 'pending' ? (
-                          <button
-                            type="button"
-                            onClick={() => postOperation(op.id)}
-                            className="rounded-md border border-emerald-600/50 bg-emerald-950/30 px-2 py-1 text-[11px] font-normal text-emerald-200 transition-colors hover:bg-emerald-900/40"
-                          >
-                            Провести
-                          </button>
-                        ) : (
-                          <span className="text-[11px] text-[color:var(--app-text-subtle)]">—</span>
-                        )}
-                      </td>
-                      <td className="max-w-[220px] truncate px-2 py-2 text-xs text-[color:var(--workspace-text-muted)]" title={op.note}>
-                        {op.note}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="space-y-2">
+              {latestDeals.map((deal) => (
+                <div key={deal.id} className="grid gap-2 rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2 text-sm md:grid-cols-[minmax(0,1.7fr)_140px_140px_140px] md:items-center">
+                  <div className="min-w-0">
+                    <p className="truncate font-normal text-[color:var(--workspace-text)]">{deal.clientName}</p>
+                    <p className="truncate text-xs text-[color:var(--workspace-text-muted)]">{deal.propertyAddress}</p>
+                  </div>
+                  <span className="text-[color:var(--workspace-text-muted)]">{STAGE_LABELS[deal.stage]}</span>
+                  <span className="text-[color:var(--workspace-text)]">{money.format(deal.price)} $</span>
+                  <span className="text-[color:var(--gold)]">{money.format(deal.commission)} $</span>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
-            <div className="mb-2 flex items-center gap-2">
-              <AlertTriangle className="size-4 text-amber-400" />
-              <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Очередь на проводку</h2>
-            </div>
-            {pendingQueue.length === 0 ? (
-              <p className="text-sm text-[color:var(--app-text-muted)]">Нет операций в статусе «ожидает».</p>
-            ) : (
-              <ul className="space-y-2">
-                {pendingQueue.map((op) => (
-                  <li
-                    key={op.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[color:var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2 text-sm"
-                  >
-                    <span className="font-medium text-[color:var(--workspace-text)]">{op.category}</span>
-                    <span className={op.type === 'income' ? 'text-emerald-300' : 'text-red-300'}>
-                      {op.type === 'income' ? '+' : '−'} {money.format(op.amount)} $
-                    </span>
-                    <span className="text-xs text-[color:var(--workspace-text-muted)]">
-                      {op.date} · {op.manager}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => postOperation(op.id)}
-                      className="rounded-md border border-emerald-600/50 bg-emerald-950/30 px-2 py-1 text-[11px] font-normal text-emerald-200 transition-colors hover:bg-emerald-900/40"
-                    >
-                      Провести
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <p className="flex items-center gap-2 text-sm font-normal text-[color:var(--theme-accent-heading)]">
+              <Wallet className="size-4 text-[color:var(--gold)]" />
+              Объём по выборке
+            </p>
+            <p className="mt-2 text-sm text-[color:var(--workspace-text-muted)]">
+              Сумма объектов: <span className="text-[color:var(--workspace-text)]">{money.format(kpi.volume)} $</span>.
+              В выборке учитываются только сделки, суммы объектов и комиссия агентства.
+            </p>
           </section>
         </div>
       </div>

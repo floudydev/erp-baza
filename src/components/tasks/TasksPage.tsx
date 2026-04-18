@@ -39,6 +39,26 @@ const EISENHOWER_PRIORITY_LABELS: Record<Task['priority'], string> = {
   low: 'Не срочно и не важно',
 }
 
+function taskSortValue(task: Task) {
+  const created = new Date(task.createdAt).getTime()
+  if (!Number.isNaN(created)) return created
+  return 0
+}
+
+function sortTasksNewestFirst(items: Task[]) {
+  return [...items].sort((a, b) => taskSortValue(b) - taskSortValue(a))
+}
+
+function formatTaskDate(date: string, time?: string) {
+  const value = new Date(`${date}T${time || '12:00'}`)
+  if (Number.isNaN(value.getTime())) return `${date}${time ? ` ${time}` : ''}`
+  return value.toLocaleDateString('ru-RU', {
+    weekday: 'short',
+    day: '2-digit',
+    month: 'short',
+  }) + (time ? ` · ${time}` : '')
+}
+
 export function TasksPage() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -64,22 +84,30 @@ export function TasksPage() {
     const isPersonalTask = (t: Task) => t.taskCategory === 'personal' || t.entityType === 'none'
     const isMyScope = (t: Task) =>
       isPersonalTask(t) || t.assignedToId === currentUser?.id
+    let result: Task[]
     switch (filter) {
       case 'my':
-        return tasks.filter(t => isMyScope(t) && t.status !== 'done')
+        result = tasks.filter(t => isMyScope(t) && t.status !== 'done')
+        break
       case 'today':
-        return tasks.filter(t => isMyScope(t) && t.dueDate === today && t.status !== 'done')
+        result = tasks.filter(t => isMyScope(t) && t.dueDate === today && t.status !== 'done')
+        break
       case 'overdue':
-        return tasks.filter(t => isMyScope(t) && (t.status === 'overdue' || (t.dueDate < today && t.status !== 'done')))
+        result = tasks.filter(t => isMyScope(t) && (t.status === 'overdue' || (t.dueDate < today && t.status !== 'done')))
+        break
       case 'team':
-        return tasks.filter(t => t.status !== 'done')
+        result = tasks.filter(t => t.status !== 'done')
+        break
       case 'auto':
-        return tasks.filter(t => isMyScope(t) && t.isAutomatic && t.status !== 'done')
+        result = tasks.filter(t => isMyScope(t) && t.isAutomatic && t.status !== 'done')
+        break
       case 'archive':
-        return tasks.filter(t => isMyScope(t) && t.status === 'done')
+        result = tasks.filter(t => isMyScope(t) && t.status === 'done')
+        break
       default:
-        return tasks
+        result = tasks
     }
+    return sortTasksNewestFirst(result)
   }, [filter, tasks, currentUser?.id, today])
 
   useEffect(() => {
@@ -206,7 +234,7 @@ export function TasksPage() {
           style={{
             minHeight: 'calc(100vh - 220px)',
             display: 'grid',
-            gridTemplateColumns: 'minmax(0,2.5fr) minmax(300px,1fr)',
+            gridTemplateColumns: 'minmax(0,1fr) minmax(30vw,440px)',
             gap: 12,
             alignItems: 'start',
           }}
@@ -323,15 +351,17 @@ function TaskRow({
 
   return (
     <div style={{
-      background: 'var(--green-card)',
-      border: `1px solid ${isOverdue ? 'rgba(248,113,113,0.2)' : 'var(--green-border)'}`,
+      background: active
+        ? 'linear-gradient(180deg, rgba(22,74,56,0.98) 0%, rgba(13,48,37,0.98) 100%)'
+        : 'linear-gradient(180deg, rgba(15,58,44,0.94) 0%, rgba(8,34,27,0.96) 100%)',
+      border: `1px solid ${isOverdue ? 'rgba(248,113,113,0.46)' : 'rgba(110,231,183,0.2)'}`,
       borderLeft: `3px solid ${accentColor}`,
       borderRadius: 8,
       padding: '14px 16px',
       display: 'flex',
       alignItems: 'flex-start',
       gap: 12,
-      boxShadow: active ? 'inset 0 0 0 1px rgba(201,168,76,0.45)' : 'none',
+      boxShadow: active ? 'inset 0 0 0 1px rgba(201,168,76,0.55), 0 12px 30px rgba(0,0,0,0.24)' : '0 8px 22px rgba(0,0,0,0.16)',
       cursor: onOpen ? 'pointer' : 'default',
     }}>
       {/* Done toggle */}
@@ -345,8 +375,10 @@ function TaskRow({
           <div style={{
             fontSize: 14,
             fontWeight: 400,
-            color: task.status === 'done' ? 'rgba(255,255,255,0.35)' : '#ffffff',
+            color: task.status === 'done' ? 'rgba(224,242,232,0.58)' : '#ffffff',
             textDecoration: task.status === 'done' ? 'line-through' : 'none',
+            textDecorationColor: task.status === 'done' ? '#fda4af' : undefined,
+            textDecorationThickness: task.status === 'done' ? 3 : undefined,
           }}>
             {task.isAutomatic && <Zap size={12} color="#fb923c" style={{ display: 'inline', marginRight: 5 }} />}
             {task.title}
@@ -378,21 +410,21 @@ function TaskRow({
           )}
 
           {/* Assignee */}
-          <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)' }}>
+          <span style={{ fontSize: 12, color: 'rgba(216,239,228,0.78)' }}>
             👤 {task.assignedToName}
           </span>
 
           {task.startDate && (
-            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', gap: 4 }}>
-              <Clock size={10} />
-              Начало: {task.startDate}{task.startTime ? ` ${task.startTime}` : ''}
+            <span style={{ fontSize: 13, color: 'rgba(216,239,228,0.78)', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 400 }}>
+              <Clock size={12} />
+              Начало: {formatTaskDate(task.startDate, task.startTime)}
             </span>
           )}
 
           {/* Due date */}
-          <span style={{ fontSize: 11, color: isOverdue ? '#f87171' : 'rgba(255,255,255,0.45)', display: 'flex', alignItems: 'center', gap: 3 }}>
-            {isOverdue && <AlertTriangle size={10} />}
-            До: {task.dueDate}{task.dueTime ? ` ${task.dueTime}` : ''}
+          <span style={{ fontSize: 13, color: isOverdue ? '#fca5a5' : '#f1d99d', display: 'flex', alignItems: 'center', gap: 4, fontWeight: 400 }}>
+            {isOverdue && <AlertTriangle size={12} />}
+            До: {formatTaskDate(task.dueDate, task.dueTime)}
           </span>
 
           {task.subtasks && task.subtasks.length > 0 && (
@@ -506,21 +538,21 @@ function TaskDetailsPanel({
 
   const isOverdue = task.status === 'overdue' || (task.dueDate < today && task.status !== 'done')
   return (
-    <div style={{ minWidth: 0, border: '1px solid var(--green-border)', borderRadius: 10, background: 'var(--green-card)', padding: 12, display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 440, overflowY: 'auto' }}>
+    <div style={{ minWidth: 0, border: '1px solid rgba(110,231,183,0.22)', borderRadius: 10, background: 'linear-gradient(180deg, rgba(13,51,39,0.98) 0%, rgba(7,28,22,0.98) 100%)', padding: 14, display: 'flex', flexDirection: 'column', gap: 10, maxHeight: '72vh', overflowY: 'auto', boxShadow: '0 14px 34px rgba(0,0,0,0.22)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <div style={{ fontSize: 16, fontWeight: 400, color: '#fff' }}>Карточка задачи</div>
-        <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)' }}>В списке: {total}</span>
+        <span style={{ fontSize: 12, color: 'rgba(216,239,228,0.72)' }}>В списке: {total}</span>
       </div>
 
-      <div style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: 10, background: 'rgba(0,0,0,0.12)' }}>
+      <div style={{ border: '1px solid rgba(110,231,183,0.16)', borderRadius: 8, padding: 12, background: 'rgba(0,0,0,0.18)' }}>
         <div style={{ fontSize: 14, fontWeight: 400, color: '#fff', marginBottom: 5 }}>{task.title}</div>
-        {task.description && <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', marginBottom: 8 }}>{task.description}</div>}
+        {task.description && <div style={{ fontSize: 13, color: 'rgba(216,239,228,0.78)', marginBottom: 10 }}>{task.description}</div>}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <Meta label="Статус" value={STATUS_LABELS[task.status]} warn={isOverdue} />
           <Meta label="Приоритет" value={EISENHOWER_PRIORITY_LABELS[task.priority]} />
           <Meta label="Исполнитель" value={task.assignedToName} />
           <Meta label="Создал" value={task.createdByName} />
-          <Meta label="Срок" value={`${task.dueDate}${task.dueTime ? ` ${task.dueTime}` : ''}`} warn={isOverdue} />
+          <Meta label="Срок" value={formatTaskDate(task.dueDate, task.dueTime)} warn={isOverdue} />
           <Meta label="Тип" value={task.isAutomatic ? 'Автоматическая' : 'Ручная'} />
         </div>
       </div>
@@ -532,9 +564,9 @@ function TaskDetailsPanel({
       )}
 
       {task.subtasks && task.subtasks.length > 0 && (
-        <div style={{ border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, padding: 10 }}>
+        <div style={{ border: '1px solid rgba(110,231,183,0.16)', borderRadius: 8, padding: 10 }}>
           <div style={{ fontSize: 12, fontWeight: 400, color: '#fff', marginBottom: 6 }}>Подзадачи</div>
-          <ul style={{ margin: 0, paddingLeft: 16, color: 'rgba(255,255,255,0.72)', fontSize: 12 }}>
+          <ul style={{ margin: 0, paddingLeft: 16, color: 'rgba(216,239,228,0.82)', fontSize: 13 }}>
             {task.subtasks.map(st => <li key={st.id}>{st.title}</li>)}
           </ul>
         </div>
@@ -545,9 +577,9 @@ function TaskDetailsPanel({
 
 function Meta({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
   return (
-    <div style={{ border: '1px solid rgba(255,255,255,0.07)', borderRadius: 7, padding: '7px 8px', background: 'rgba(255,255,255,0.02)' }}>
-      <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.45)' }}>{label}</div>
-      <div style={{ fontSize: 12, color: warn ? '#f87171' : 'rgba(255,255,255,0.9)', fontWeight: 400 }}>{value}</div>
+    <div style={{ border: '1px solid rgba(110,231,183,0.14)', borderRadius: 7, padding: '8px 9px', background: 'rgba(255,255,255,0.035)' }}>
+      <div style={{ fontSize: 11, color: 'rgba(241,217,157,0.76)' }}>{label}</div>
+      <div style={{ fontSize: label === 'Срок' ? 14 : 12, color: warn ? '#fca5a5' : 'rgba(255,255,255,0.92)', fontWeight: 400 }}>{value}</div>
     </div>
   )
 }

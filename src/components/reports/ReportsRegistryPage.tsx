@@ -96,8 +96,8 @@ const REPORT_GROUPS: ReportGroup[] = [
     icon: <CircleDollarSign className="size-4 text-[color:var(--gold)]" />,
     cards: [
       {
-        title: 'Отчет по финансам',
-        description: 'Доходы, расходы, комиссии и выплаты.',
+        title: 'Отчет по сделкам',
+        description: 'Сделки, этапы, менеджеры и комиссия агентства.',
         route: '/dashboard/finance/report',
       },
     ],

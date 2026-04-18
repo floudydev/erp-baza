@@ -10,14 +10,14 @@ export default function FinanceHubPage() {
       sections={[
         {
           icon: <Wallet size={20} color="#c9a84c" />,
-          title: 'Финансы',
-          description: 'Доходы, расходы, комиссии, выплаты, задолженности',
+          title: 'Сделки и комиссии',
+          description: 'Текущие сделки, этапы, суммы и комиссия агентства',
           route: '/dashboard/finance/panel',
         },
         {
           icon: <BarChart3 size={20} color="#c9a84c" />,
-          title: 'Отчёт по финансам',
-          description: 'Прибыль, рентабельность, доход по направлениям',
+          title: 'Отчёт по сделкам',
+          description: 'Сводка по закрытым сделкам, менеджерам и комиссии',
           route: '/dashboard/finance/report',
         },
       ]}

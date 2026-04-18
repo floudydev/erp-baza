@@ -37,6 +37,7 @@ const DYNAMIC_LABELS: Partial<Record<keyof DynamicKpi, string>> = {
 
 const defaultSortColumn: SortColumn = "leadsAdded";
 const defaultSortDirection: SortDirection = "desc";
+const ALL_MANAGERS_ID = "all";
 
 type ReportMode = "team" | "manager";
 
@@ -200,15 +201,21 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
     const [selectedActivityMarker, setSelectedActivityMarker] = useState<ActivityMarker | null>(null);
     const [sortColumn, setSortColumn] = useState<SortColumn>(defaultSortColumn);
     const [sortDirection, setSortDirection] = useState<SortDirection>(defaultSortDirection);
-    const [selectedManagerId, setSelectedManagerId] = useState("");
+    const [selectedManagerId, setSelectedManagerId] = useState(ALL_MANAGERS_ID);
 
     const managerBaseData = useMemo(
         () => getManagerAnalyticsData(globalPeriod, "all"),
         [globalPeriod]
     );
     const managerOptions = managerBaseData.managers;
-    const activeManagerId = selectedManagerId || managerOptions[0]?.id || "";
-    const selectedManager = managerOptions.find((manager) => manager.id === activeManagerId) ?? managerOptions[0];
+    const isAllManagersSelected = isManagerMode && selectedManagerId === ALL_MANAGERS_ID;
+    const activeManagerId =
+        selectedManagerId && selectedManagerId !== ALL_MANAGERS_ID
+            ? selectedManagerId
+            : managerOptions[0]?.id || "";
+    const selectedManager = !isAllManagersSelected
+        ? managerOptions.find((manager) => manager.id === activeManagerId) ?? managerOptions[0]
+        : undefined;
     const selectedManagerPlan = selectedManager ? MOCK_KPI[selectedManager.id]?.plan ?? 0 : 0;
 
     const teamGlobalData = useMemo(
@@ -216,51 +223,56 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
         [branchFilter, globalPeriod]
     );
     const managerGlobalData = useMemo(
-        () => selectedManager
+        () => !isAllManagersSelected && selectedManager
             ? buildFocusedManagerData(managerBaseData, selectedManager, selectedManagerPlan)
             : managerBaseData,
-        [managerBaseData, selectedManager, selectedManagerPlan]
+        [isAllManagersSelected, managerBaseData, selectedManager, selectedManagerPlan]
     );
     const globalData = isManagerMode ? managerGlobalData : teamGlobalData;
     const todayData = useMemo(() => getManagerAnalyticsData("week", branchFilter), [branchFilter]);
     const managerTodayData = useMemo(() => {
         const base = getManagerAnalyticsData("week", "all");
+        if (isAllManagersSelected) return base;
         const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
         return manager ? buildFocusedManagerData(base, manager, MOCK_KPI[manager.id]?.plan ?? 0) : base;
-    }, [activeManagerId]);
+    }, [activeManagerId, isAllManagersSelected]);
     const activeTodayData = isManagerMode ? managerTodayData : todayData;
     const leadsData = useMemo(() => {
         const base = getManagerAnalyticsData(leadsPeriod, isManagerMode ? "all" : branchFilter);
         if (!isManagerMode) return base;
+        if (isAllManagersSelected) return base;
         const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
         return manager ? buildFocusedManagerData(base, manager, MOCK_KPI[manager.id]?.plan ?? 0) : base;
-    }, [activeManagerId, branchFilter, isManagerMode, leadsPeriod]);
+    }, [activeManagerId, branchFilter, isAllManagersSelected, isManagerMode, leadsPeriod]);
     const activityData = useMemo(
         () => {
             const base = getManagerAnalyticsData(activityPeriod, isManagerMode ? "all" : branchFilter);
             if (!isManagerMode) return base;
+            if (isAllManagersSelected) return base;
             const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
             return manager ? buildFocusedManagerData(base, manager, MOCK_KPI[manager.id]?.plan ?? 0) : base;
         },
-        [activeManagerId, activityPeriod, branchFilter, isManagerMode]
+        [activeManagerId, activityPeriod, branchFilter, isAllManagersSelected, isManagerMode]
     );
     const topManagers = useMemo(
         () => {
             const base = getManagerAnalyticsData(topManagersPeriod, isManagerMode ? "all" : branchFilter);
             if (!isManagerMode) return base.managers;
+            if (isAllManagersSelected) return base.managers;
             const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
             return manager ? [manager] : [];
         },
-        [activeManagerId, branchFilter, isManagerMode, topManagersPeriod]
+        [activeManagerId, branchFilter, isAllManagersSelected, isManagerMode, topManagersPeriod]
     );
     const engagementManagers = useMemo(
         () => {
             const base = getManagerAnalyticsData(engagementPeriod, isManagerMode ? "all" : branchFilter);
             if (!isManagerMode) return base.managers;
+            if (isAllManagersSelected) return base.managers;
             const manager = base.managers.find((item) => item.id === activeManagerId) ?? base.managers[0];
             return manager ? [manager] : [];
         },
-        [activeManagerId, branchFilter, engagementPeriod, isManagerMode]
+        [activeManagerId, branchFilter, engagementPeriod, isAllManagersSelected, isManagerMode]
     );
 
     const filteredManagers = useMemo(() => {
@@ -337,7 +349,7 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
                                 </h1>
                                 <p className="mt-1 max-w-3xl text-sm text-[color:var(--app-text-muted)]">
                                     {isManagerMode
-                                        ? "Та же BI-структура, что в командном отчёте: лиды, активность, воронки, конверсии и KPI по выбранному сотруднику."
+                                        ? "Та же BI-структура, что в командном отчёте: лиды, активность, воронки, конверсии и KPI по выбранному сотруднику или всем менеджерам."
                                         : "Лиды, звонки, чаты, подборки, движение по этапам и выполнение плана по команде."}
                                 </p>
                             </div>
@@ -345,10 +357,11 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
                         <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
                             {isManagerMode ? (
                                 <select
-                                    value={activeManagerId}
+                                    value={selectedManagerId}
                                     onChange={(event) => setSelectedManagerId(event.target.value)}
                                     className="h-10 min-w-[260px] rounded-md border border-[var(--hub-card-border)] bg-[color-mix(in_srgb,var(--rail-bg)_82%,transparent)] px-3 text-sm text-[color:var(--workspace-text)] [color-scheme:dark]"
                                 >
+                                    <option value={ALL_MANAGERS_ID}>Все менеджеры</option>
                                     {managerOptions.map((manager) => (
                                         <option key={manager.id} value={manager.id}>
                                             {manager.name}
@@ -375,9 +388,13 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
                     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                         <SummaryTile
                             icon={Users}
-                            label={isManagerMode ? "Сотрудник" : "Команда"}
+                            label={isManagerMode && !isAllManagersSelected ? "Сотрудник" : "Команда"}
                             value={formatNumber(globalData.summary.managersCount)}
-                            meta={isManagerMode ? selectedManager?.name ?? "не выбран" : `${formatNumber(globalData.summary.activeManagersCount)} активных сейчас`}
+                            meta={
+                                isManagerMode && !isAllManagersSelected
+                                    ? selectedManager?.name ?? "не выбран"
+                                    : `${formatNumber(globalData.summary.activeManagersCount)} активных сейчас`
+                            }
                             tone="bg-emerald-500/10 text-emerald-300"
                         />
                         <SummaryTile
@@ -407,11 +424,15 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
                         <section className="rounded-lg border border-[var(--hub-card-border)] bg-[var(--hub-card-bg)] p-3">
                             <div className="mb-3 flex items-center gap-2">
                                 <Target className="size-4 text-[color:var(--gold)]" />
-                                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">Фокус менеджера</h2>
+                                <h2 className="text-sm font-normal text-[color:var(--theme-accent-heading)]">
+                                    {isAllManagersSelected ? "Сводка по всем менеджерам" : "Фокус менеджера"}
+                                </h2>
                             </div>
                             <div className="grid gap-2 md:grid-cols-4">
                                 <div className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
-                                    <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">План</p>
+                                    <p className="text-[10px] uppercase text-[color:var(--app-text-subtle)]">
+                                        {isAllManagersSelected ? "Средний план" : "План"}
+                                    </p>
                                     <p className="text-lg font-normal text-[color:var(--workspace-text)]">{globalData.summary.avgPlanPercent}%</p>
                                 </div>
                                 <div className="rounded-md border border-[var(--workspace-row-border)] bg-[var(--workspace-row-bg)] px-3 py-2">
@@ -479,7 +500,7 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
                         <aside className="space-y-4">
                             <StaticKpiCards
                                 data={globalData.staticKpi}
-                                referralsLabel={isManagerMode ? "Менеджер" : "Менеджеры"}
+                                referralsLabel={isManagerMode && !isAllManagersSelected ? "Менеджер" : "Менеджеры"}
                                 secondMetric={{ label: "Активные задачи", value: globalData.staticKpi.totalListings }}
                             />
                             <DynamicKpiCards
@@ -521,8 +542,12 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
                                     partners={topManagers}
                                     period={topManagersPeriod}
                                     onPeriodChange={setTopManagersPeriod}
-                                    title={isManagerMode ? "Лиды выбранного менеджера" : "Топ-5 менеджеров по лидам"}
-                                    totalLabel={isManagerMode ? "Лидов" : "Лидов у топа"}
+                                    title={
+                                        isManagerMode && !isAllManagersSelected
+                                            ? "Лиды выбранного менеджера"
+                                            : "Топ-5 менеджеров по лидам"
+                                    }
+                                    totalLabel={isManagerMode && !isAllManagersSelected ? "Лидов" : "Лидов у топа"}
                                 />
                                 <FunnelKanban funnels={reportFunnels} />
                             </div>
@@ -535,7 +560,7 @@ export function TeamAnalyticsReport({ mode = "team" }: TeamAnalyticsReportProps)
                                 sortDirection={sortDirection}
                                 onSortChange={handleSortChange}
                                 onResetFilters={handleResetFilters}
-                                title={isManagerMode ? "Карточка менеджера" : "Рейтинг менеджеров"}
+                                title={isManagerMode && !isAllManagersSelected ? "Карточка менеджера" : "Рейтинг менеджеров"}
                                 participantLabel="Менеджер"
                                 commissionLabel="Выручка, $M"
                                 formatCommission={(value) => `$${formatDecimal(value)}M`}

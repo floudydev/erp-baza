@@ -3,6 +3,8 @@
  * Порталы модалок не влияют — ориентируемся на pathname + search + state.
  */
 
+import { getPreviousDashboardRoute } from '@/lib/dashboard-route-history'
+
 export type DashboardBackNavigation = { pathname: string; search?: string }
 
 function normalizePath(pathname: string): string {
@@ -43,6 +45,9 @@ export function resolveDashboardBackNavigation(
 
   const explicit = safeExplicitBackTo(state)
   if (explicit) return explicit
+
+  const previousRoute = getPreviousDashboardRoute(pathname, search)
+  if (previousRoute) return previousRoute
 
   if (p === '/dashboard/access-denied') {
     return { pathname: '/dashboard' }
