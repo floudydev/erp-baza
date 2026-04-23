@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
 /* Единый шрифт продукта ALPHABASE.sale — Montserrat (подключение в main.tsx) */
 @theme {
@@ -116,6 +117,12 @@ html {
 
   /* Главные CTA в разделах — радиус «как у платёжной карты» */
   --section-cta-radius: 1.125rem;
+
+  /* CRM цвета */
+  --color-berega-primary: oklch(0.527 0.154 150.069);
+  --color-berega-secondary: oklch(0.982 0.018 155.826);
+  --color-dream-primary: oklch(0.5853 0.1956 141.72);
+  --color-dream-secondary: oklch(0.9683 0.017 128.66);
 }
 
 /* Форсируем тёмный нативный вид form-контролов, чтобы убрать системный серо-синий фон Windows. */
@@ -471,8 +478,8 @@ html {
 
 :root:not([data-theme='light']) .network-analytics-theme.team-report-theme [data-slot='card'],
 :root:not([data-theme='light']) .network-analytics-theme.team-report-theme section,
-:root:not([data-theme='light']) .network-analytics-theme.team-report-theme aside > *,
-:root:not([data-theme='light']) .network-analytics-theme.team-report-theme main > * {
+:root:not([data-theme='light']) .network-analytics-theme.team_report-theme aside > *,
+:root:not([data-theme='light']) .network-analytics-theme.team_report-theme main > * {
   background-color: rgba(4, 26, 18, 0.93) !important;
 }
 
@@ -546,7 +553,7 @@ html {
 }
 
 :root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-300,
-:root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-400,
+:root:not([data-theme='light']) .network-analytics-theme.team_report-theme .text-amber-400,
 :root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-600,
 :root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-700,
 :root:not([data-theme='light']) .network-analytics-theme.team-report-theme .text-amber-800 {

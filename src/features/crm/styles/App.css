@@ -1,0 +1,455 @@
+/* CRM-специфичные стили — тёмно-зелёная тема ALPHABASE.sale */
+@import "./design-tokens.css";
+@import "tailwindcss";
+
+/* CRM-цвета — тёмная тема */
+@theme {
+  --color-berega-primary: #c9a84c; /* gold */
+  --color-berega-secondary: #163824; /* green-card-hover */
+  --color-dream-primary: #c9a84c; /* gold */
+  --color-dream-secondary: #112d1c; /* green-card */
+}
+
+html {
+  color-scheme: dark !important;
+}
+
+/* CRM-шрифт Comfortaa — тёмная тема */
+.crm-app {
+  font-family: 'Comfortaa', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: var(--foreground);
+  background-color: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Фон страницы отчётов — тёмный */
+:root {
+  --reports-page-bg-original: #0d2818;
+  --reports-page-bg: #112d1c;
+}
+.bg-reports-page {
+  background-color: var(--reports-page-bg);
+}
+
+/* Отчёты: базовый размер шрифта +2px */
+.reports-font-larger {
+  font-size: 18px;
+}
+.reports-font-larger .text-xs { font-size: 0.875rem; }
+.reports-font-larger .text-sm { font-size: 1rem; }
+.reports-font-larger .text-base { font-size: 1.125rem; }
+.reports-font-larger .text-lg { font-size: 1.25rem; }
+.reports-font-larger .text-xl { font-size: 1.5rem; }
+.reports-font-larger .text-2xl { font-size: 1.875rem; }
+.reports-font-larger .text-3xl { font-size: 2rem; }
+
+/* Анимации */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-fade-in {
+  animation: modal-fade-in 0.5s ease forwards;
+}
+
+@keyframes filters-slide-in {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.filters-slide-in {
+  animation: filters-slide-in 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.success-modal-backdrop {
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+.success-modal-content {
+  animation: fadeInScale 0.3s ease-in-out forwards;
+}
+
+/* Map popup стили */
+.apartment-counter-popup .maplibregl-popup-content {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.apartment-counter-popup .maplibregl-popup-tip {
+  display: none;
+}
+.apartment-counter-popup-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 2px 2px;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.counter-circle {
+  width: 18px;
+  height: 18px;
+  background: #640064;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+.counter-circle.highlighted {
+  background: #000099;
+}
+.price-text {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000099;
+}
+
+/* Badge marker */
+.badge-marker {
+  padding: 0px;
+  position: relative;
+}
+.badge-marker::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: rgba(255, 255, 255, 0.4);
+}
+
+/* CRM responsive layout */
+@media (min-width: 768px) {
+  .crm-main-container {
+    flex-direction: row !important;
+  }
+  .crm-left-col {
+    width: 19.5rem !important;
+    flex-shrink: 0 !important;
+  }
+  .crm-right-col {
+    flex: 1 1 0% !important;
+  }
+  .crm-inner-row {
+    flex-direction: row !important;
+  }
+  .crm-menu-row {
+    flex-direction: row !important;
+  }
+}
+
+/* Scroll UX: основной скролл внутри CRM, панели “держатся” */
+@media (min-width: 768px) {
+  .crm-left-col {
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+  }
+
+  .crm-inner-row {
+    position: sticky;
+    top: 20px;
+    z-index: 20;
+    background-color: var(--background);
+    padding-top: 4px;
+    padding-bottom: 8px;
+  }
+}
+
+/* Scrollbar стили — тёмная тема */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d2818;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e4a2a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e6a3e;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease-in;
+}
+
+.animate-fade-in {
+  animation: fadeInSmooth 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeInSmooth {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Переопределение стандартных Tailwind цветов на тёмно-зелёную CRM тему */
+#crm-root {
+  --background: #031712;
+  --foreground: #ffffff;
+  --card: #112d1c;
+  --secondary: #163824;
+  --muted: #0d2818;
+  --muted-foreground: rgba(255, 255, 255, 0.55);
+  --border: #1e4a2a;
+  --input: #0d2818;
+  --primary: #c9a84c;
+  --tw-white: var(--background);
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100%;
+}
+
+#crm-root,
+#crm-root .crm-app,
+#crm-root .crm-main-container,
+#crm-root .crm-left-col,
+#crm-root .crm-right-col {
+  background-color: var(--background);
+}
+
+#crm-root .bg-white {
+  background-color: var(--card) !important;
+}
+
+#crm-root .text-gray-900,
+#crm-root .text-gray-800,
+#crm-root .text-gray-700 {
+  color: var(--foreground) !important;
+}
+
+#crm-root .text-gray-600 {
+  color: color-mix(in srgb, var(--foreground) 82%, transparent) !important;
+}
+
+#crm-root .text-gray-500,
+#crm-root .text-gray-400 {
+  color: var(--muted-foreground) !important;
+}
+
+#crm-root .text-black {
+  color: var(--foreground) !important;
+}
+
+#crm-root .bg-gray-100,
+#crm-root .bg-gray-200 {
+  background-color: var(--muted) !important;
+}
+
+#crm-root .bg-gray-50 {
+  background-color: var(--secondary) !important;
+}
+
+#crm-root .bg-gray-300 {
+  background-color: var(--muted) !important;
+}
+
+/* Убираем случайные светлые utility-фоны внутри CRM */
+#crm-root [class*="bg-[#F"],
+#crm-root [class*="bg-[#f"],
+#crm-root [class*="bg-slate-50"],
+#crm-root [class*="bg-slate-100"],
+#crm-root [class*="bg-zinc-50"],
+#crm-root [class*="bg-zinc-100"],
+#crm-root [class*="bg-neutral-50"],
+#crm-root [class*="bg-neutral-100"] {
+  background-color: var(--secondary) !important;
+}
+
+#crm-root .border-gray-200,
+#crm-root .border-gray-300 {
+  border-color: var(--border) !important;
+}
+
+#crm-root .border-gray-100 {
+  border-color: var(--border) !important;
+}
+
+#crm-root .text-blue-600 {
+  color: var(--accent) !important;
+}
+
+/* Модалки — тёмный фон */
+#crm-root .modal-fade-in > div > div,
+#crm-root .fixed > div[class*="rounded"] {
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
+}
+
+/* Инпуты — тёмная тема */
+#crm-root input,
+#crm-root textarea,
+#crm-root select {
+  background-color: var(--input) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+
+#crm-root input::placeholder,
+#crm-root textarea::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+/* Дополнительные переопределения для читаемости */
+#crm-root .bg-dream-secondary {
+  background-color: var(--card) !important;
+}
+
+#crm-root .text-dream-primary {
+  color: var(--primary) !important;
+}
+
+#crm-root .border-dream-primary {
+  border-color: var(--primary) !important;
+}
+
+/* Карточки и контейнеры */
+#crm-root .rounded-2xl,
+#crm-root .rounded-xl,
+#crm-root .rounded-lg {
+  border-color: var(--border) !important;
+}
+
+/* Таблицы */
+#crm-root table {
+  color: var(--foreground) !important;
+}
+
+#crm-root th {
+  color: var(--foreground) !important;
+  background-color: var(--muted) !important;
+}
+
+#crm-root td {
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+
+/* Кнопки */
+#crm-root button:not([class*="bg-"]) {
+  color: var(--foreground) !important;
+}
+
+/* Ссылки */
+#crm-root a {
+  color: var(--primary) !important;
+}
+
+/* Базовая типографика в CRM, без агрессивных глобальных перетираний */
+#crm-root {
+  color: var(--foreground);
+}
+
+#crm-root h1,
+#crm-root h2,
+#crm-root h3,
+#crm-root h4,
+#crm-root h5,
+#crm-root h6 {
+  color: var(--foreground);
+}
+
+#crm-root small,
+#crm-root .text-muted,
+#crm-root .text-secondary {
+  color: var(--muted-foreground) !important;
+}
+
+#crm-root [class*="bg-white"] {
+  background-color: var(--card) !important;
+}
+
+#crm-root .text-white {
+  color: #fff !important;
+}
+
+/* CRM: точечные dark-фиксы для Leads / Library / Notes / NewTask */
+#crm-root .bg-white\/90,
+#crm-root .bg-white\/80,
+#crm-root .bg-white\/70,
+#crm-root .bg-white\/60 {
+  background-color: color-mix(in srgb, var(--card) 92%, transparent) !important;
+}
+
+#crm-root .bg-blue-50,
+#crm-root .bg-blue-100,
+#crm-root .bg-indigo-50,
+#crm-root .bg-green-50,
+#crm-root .bg-yellow-50,
+#crm-root .bg-purple-50,
+#crm-root .bg-red-50 {
+  background-color: var(--secondary) !important;
+}
+
+#crm-root [class*="bg-[#EBF2FF]"],
+#crm-root [class*="bg-[#D5E5FF]"],
+#crm-root [class*="bg-[#E8F9F0]"],
+#crm-root [class*="bg-[#D1F3E1]"],
+#crm-root [class*="bg-[#F3E8FF]"],
+#crm-root [class*="bg-[#E5D1FF]"] {
+  background-color: var(--secondary) !important;
+}
+
+#crm-root .shadow-2xl,
+#crm-root .shadow-xl,
+#crm-root .shadow-lg {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+#crm-root .text-gray-500,
+#crm-root .text-gray-600 {
+  color: var(--muted-foreground) !important;
+}
+
+#crm-root .text-gray-700,
+#crm-root .text-gray-800,
+#crm-root .text-gray-900,
+#crm-root [class*="text-black"] {
+  color: var(--foreground) !important;
+}
+
+#crm-root [style*="color: #151515"],
+#crm-root [style*="color:#151515"],
+#crm-root [style*="color: #000000"],
+#crm-root [style*="color:#000000"] {
+  color: var(--foreground) !important;
+}
+ 

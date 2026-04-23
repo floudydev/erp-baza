@@ -1,0 +1,137 @@
+"use client";
+// [DOC-RU]
+// Если ты меняешь этот файл, сначала держи прежний смысл метрик и полей, чтобы UI не разъехался.
+// Смысл файла: график лидов по периодам; если ты меняешь агрегацию, проверяй совместимость с period week/month/allTime.
+// После правок ты проверяешь экран руками и сверяешь ключевые цифры/периоды.
+
+
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
+    type ChartConfig,
+} from "@/components/ui/chart";
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import type { LeadsTimeseriesPoint, AnalyticsPeriod } from "@/types/analytics";
+
+interface LeadsChartProps {
+    data: LeadsTimeseriesPoint[];
+    period: AnalyticsPeriod;
+    onPeriodChange: (period: AnalyticsPeriod) => void;
+}
+
+const chartConfig = {
+    leads: {
+        label: "Лиды",
+        color: "hsl(142, 76%, 36%)",
+    },
+} satisfies ChartConfig;
+
+const periods: { value: AnalyticsPeriod; label: string }[] = [
+    { value: "week", label: "Неделя" },
+    { value: "month", label: "Месяц" },
+    { value: "allTime", label: "За всё время" },
+];
+
+function getAllTimeFallback(): LeadsTimeseriesPoint[] {
+    const now = new Date();
+    const year = now.getFullYear();
+    const endMonth = now.getMonth();
+    const out: LeadsTimeseriesPoint[] = [];
+    for (let m = 0; m <= endMonth; m += 1) {
+        const monthKey = `${year}-${String(m + 1).padStart(2, "0")}`;
+        out.push({ date: `${monthKey}-01`, leads: 0 });
+    }
+    return out.length > 0 ? out : [{ date: `${year}-01-01`, leads: 0 }];
+}
+
+export function LeadsChart({ data, period, onPeriodChange }: LeadsChartProps) {
+    const chartData = period === "allTime" && data.length === 0 ? getAllTimeFallback() : data;
+    const totalLeads = chartData.reduce((sum, point) => sum + point.leads, 0);
+
+    return (
+        <Card className="w-full">
+            <CardHeader className="px-4 pb-2 pt-3">
+                <div className="flex flex-col items-center gap-2">
+                    <CardTitle className="text-center text-base">Динамика лидов</CardTitle>
+                    <div className="flex items-center justify-center gap-2">
+                        <Tabs
+                            value={period}
+                            onValueChange={(v) => onPeriodChange(v as AnalyticsPeriod)}
+                            className="h-auto"
+                        >
+                            <TabsList className="h-auto w-full flex-wrap justify-center p-0.5">
+                                {periods.map((p) => (
+                                    <TabsTrigger
+                                        key={p.value}
+                                        value={p.value}
+                                        className="h-7 px-2 text-center text-sm font-normal whitespace-normal leading-tight data-[state=active]:bg-background sm:whitespace-nowrap"
+                                    >
+                                        {p.label}
+                                    </TabsTrigger>
+                                ))}
+                            </TabsList>
+                        </Tabs>
+                    </div>
+                </div>
+                <div className="mt-1 text-center">
+                    <span className="text-2xl font-medium">{totalLeads.toLocaleString("ru-RU")}</span>
+                </div>
+            </CardHeader>
+            <CardContent className="px-4 pb-4 pt-2">
+                <ChartContainer config={chartConfig} className="h-[220px] w-full">
+                    <AreaChart accessibilityLayer data={chartData} margin={{ left: 0, right: 0, top: 0, bottom: 0 }}>
+                        <defs>
+                            <linearGradient id="leadsGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="5%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0.4} />
+                                <stop offset="95%" stopColor="hsl(142, 76%, 36%)" stopOpacity={0.05} />
+                            </linearGradient>
+                        </defs>
+                        <CartesianGrid
+                            vertical={false}
+                            strokeDasharray="3 3"
+                            stroke="rgba(144, 164, 174, 0.3)"
+                        />
+                        <XAxis
+                            dataKey="date"
+                            tickLine={false}
+                            tickMargin={10}
+                            axisLine={false}
+                            fontSize={11}
+                            minTickGap={30}
+                            tickFormatter={
+                                period === "allTime"
+                                    ? (value) => {
+                                          const d = new Date(value);
+                                          return isNaN(d.getTime()) ? value : d.toLocaleDateString("ru-RU", { month: "short" });
+                                      }
+                                    : undefined
+                            }
+                        />
+                        <YAxis
+                            tickLine={false}
+                            axisLine={false}
+                            tickMargin={10}
+                            fontSize={11}
+                            width={30}
+                            allowDecimals={false}
+                            tickFormatter={(value) => Number(value).toFixed(0)}
+                            domain={totalLeads === 0 ? [0, 1] : undefined}
+                        />
+                        <ChartTooltip content={<ChartTooltipContent />} />
+                        <Area
+                            type="monotone"
+                            dataKey="leads"
+                            stroke="hsl(142, 76%, 36%)"
+                            strokeWidth={3}
+                            fill="url(#leadsGradient)"
+                            fillOpacity={1}
+                        />
+                    </AreaChart>
+                </ChartContainer>
+            </CardContent>
+        </Card>
+    );
+}

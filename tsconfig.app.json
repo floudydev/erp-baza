@@ -19,6 +19,11 @@
     "noUncheckedSideEffectImports": true,
     "baseUrl": ".",
     "paths": {
+      "@/components/*": ["./src/features/crm/components/*", "./src/components/*"],
+      "@/pages/*": ["./src/features/crm/pages/*", "./src/pages/*"],
+      "@/services/*": ["./src/features/crm/services/*", "./src/services/*"],
+      "@/types/*": ["./src/features/crm/types/*", "./src/types/*"],
+      "@/hooks/*": ["./src/features/crm/hooks/*", "./src/hooks/*"],
       "@/*": ["./src/*"]
     }
   },
